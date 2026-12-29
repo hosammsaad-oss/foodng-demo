@@ -12,6 +12,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 /* FOODNG brand (design/tokens.json, brand book v1.0 DRAFT). Light theme only, as decided for the brand. */
 :root{--red:#FF3131;--deep:#B3121B;--ink:#1B1D21;--yellow:#FFC93C;--green:#1F9D57;--green-t:#167A43;--white:#fff;--warm:#F7F4EF;--line:#E6E4E0;--mid:#6B6E75;
@@ -210,10 +214,65 @@ textarea.input{resize:vertical;min-height:70px}
 .toast{position:absolute;left:16px;right:16px;bottom:76px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;z-index:30;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .empty{text-align:center;padding:40px 16px;color:var(--mid)}
 .empty svg{width:80px;height:80px;color:var(--line)}
+.stock{font-weight:700}
+.stock.low{color:var(--deep)}
+.stock.out{color:var(--mid)}
+.add.notify{background:#fff;color:var(--ink);border:1.5px solid var(--ink);font-size:15px}
+.add.notify[aria-pressed=true]{background:var(--ink);color:#fff}
+.sugg{background:#fff;border-radius:12px;margin-top:6px;overflow:hidden;color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.sugg button{display:flex;width:100%;gap:10px;align-items:center;border:0;background:none;padding:8px 12px;border-bottom:1px solid var(--line);text-align:start;min-height:52px}
+.sugg button.all{justify-content:center;font-weight:700;color:var(--deep)}
+.mini{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+.mini svg{width:24px;height:24px}
+.hrail{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+.hrail::-webkit-scrollbar{display:none}
+.hrail .card{flex:0 0 46%}
+.plusb{background:var(--yellow);color:var(--ink);font:800 12px var(--num);border-radius:6px;padding:1px 7px;letter-spacing:.04em;white-space:nowrap}
+.plus-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;border-radius:16px;padding:14px 16px;background:var(--ink);color:#fff;text-align:start;margin-bottom:4px}
+.plus-banner b{font:800 17px var(--num);letter-spacing:.05em;display:block}
+.plus-banner small{opacity:.85;font-size:13px}
+.tier{border-radius:18px;padding:16px;color:#fff;margin-bottom:12px}
+.tier.silver{background:linear-gradient(135deg,#4f5259,#8a8d94)}
+.tier.gold{background:linear-gradient(135deg,#6b4a00,#a87a00)}
+.tier.plat{background:linear-gradient(135deg,#1B1D21,#3d4048)}
+.tier small{opacity:.85;font-size:13px}
+.kvrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 8px}
+.kvrow span{background:rgba(255,255,255,.1);border-radius:12px;padding:8px}
+.kvrow small{display:block}
+.kvrow b{font:800 17px var(--num)}
+.ben{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ben li{display:flex;gap:10px;align-items:center}
+.ben svg{width:24px;height:24px;color:var(--green-t);flex:none}
+.menu-row{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;width:100%;border:0;text-align:start;min-height:56px}
+.menu-row svg{width:24px;height:24px;flex:none}
+.menu-row b{flex:1}
+.trackmap{height:220px;border-radius:14px;overflow:hidden;position:relative;z-index:0;isolation:isolate;direction:ltr;margin-bottom:12px;background:var(--line)}
+.trackmap>div{width:100%;height:100%}
+.drv span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--red);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.drv svg{width:20px;height:20px}
+.driver{display:flex;gap:12px;align-items:center}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--warm);display:grid;place-items:center;flex:none}
+.avatar svg{width:26px;height:26px}
+.swap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;text-align:center}
+.inv{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.inv th,.inv td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:start}
+.inv td:last-child,.inv th:last-child{text-align:end}
+.qrbox{display:grid;place-items:center;margin:12px 0}
+.qrbox img,.qrbox canvas{width:140px;height:140px}
+#splash{position:fixed;inset:0;background:var(--red);display:grid;place-items:center;z-index:100;transition:opacity .45s}
+#splash.hide{opacity:0;pointer-events:none}
+#splash .logo{color:#fff;font-size:36px}
+.fly{position:fixed;z-index:60;width:48px;height:48px;pointer-events:none;transition:transform .6s cubic-bezier(.5,-.3,.7,1),opacity .6s}
+.fly svg{width:100%;height:100%}
+@keyframes pop{50%{transform:scale(1.45)}}
+.badge-dot.pop{animation:pop .4s}
+.btn:active,.add:active,.chip:active,.cat:active{transform:scale(.97)}
+@media print{body{background:#fff}#shell{display:block;padding:0}#app{max-width:none;height:auto;box-shadow:none;border-radius:0;overflow:visible}.demo,nav.tabs,.bar,main,.no-print,.toast{display:none!important}.scrim{position:static;background:none}.sheet{max-height:none;border-radius:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="logo"><span>فودينج</span><span class="l">FOODNG</span></div></div>
 <div id="shell"><div id="app" aria-live="polite"><div class="demo">نسخة تجريبية · بيانات وأسعار وهمية · لا يتم أي دفع حقيقي</div><main><div class="pad">جارٍ التحميل…</div></main></div></div>
 <script>
 {
@@ -375,10 +434,52 @@ const T = {
   added:'Added to cart',back:'Back',close:'Close',today:'Today',tomorrow:'Tomorrow',sar:'SAR',results:'Search results',noResults:'No results',addHome:'Tip: choose "Add to Home Screen" in your browser menu.'},
 };
 
+/* Golden pack: demo data */
+Object.assign(I, {
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6" stroke-linecap="round"/></svg>',
+  wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16 15h2" stroke-linecap="round"/><path d="M6 6l9-3 1 3"/></svg>',
+  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor"/></svg>',
+  crown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
+  map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+});
+const TPL = [
+  {id:'t-week', ar:'مقاضي الأسبوع', en:'Weekly shop', items:{p6:2,p8:1,p10:2,p11:1,p1:1,p4:1,p2:1,p13:1,p16:1}},
+  {id:'t-bf', ar:'فطور العائلة', en:'Family breakfast', items:{p8:1,p9:1,p31:1,p11:1,p17:1,p7:1}},
+  {id:'t-guest', ar:'ضيافة', en:'Hosting guests', items:{p18:1,p27:1,p41:1,p26:1,p17:2,p16:1}},
+];
+const TOGETHER = {p10:['p9','p8','p6'], p11:['p9','p8','p31'], p6:['p11','p40','p26'], p13:['p19','p20','p30'], p14:['p30','p1','p19'], p19:['p20','p13','p30'],
+  p1:['p4','p30','p29'], p16:['p28','p41'], p35:['p37','p17'], p18:['p26','p27'], p23:['p25','p24'], p42:['p44','p43'], p8:['p10','p9','p6'], p2:['p31','p6']};
+const TIERS = [{id:'silver',ar:'فضي',en:'Silver',min:0,mult:1,cls:'silver'},{id:'gold',ar:'ذهبي',en:'Gold',min:50000,mult:1.5,cls:'gold'},{id:'plat',ar:'بلاتيني',en:'Platinum',min:150000,mult:2,freeDel:true,cls:'plat'}];
+const PLUS = {price:1900};
+const DRIVERS = ['عبدالله','فيصل','سعد','خالد','ماجد','تركي'];
+Object.assign(T.ar, {stLow:'كمية محدودة',stOut:'غير متوفر',notifyMe:'أبلغني عند توفره',notifyOn:'سنبلغك عند توفره',notifyToast:'سنرسل لك إشعارًا عند توفر المنتج',allResults:'كل النتائج',nResults:'{x} نتيجة',
+  usual:'مشترياتك المعتادة',listsT:'قوائم التسوق',ready:'جاهزة',listHint:'احفظ سلتك كقائمة من صفحة السلة لتعيد طلبها بضغطة.',addAll:'أضف الكل إلى السلة',delList:'حذف القائمة',listNamePh:'اسم القائمة، مثل: مقاضي الشهر',saveList:'احفظ كقائمة',listSaved:'حُفظت القائمة',addedList:'أُضيفت منتجات القائمة إلى السلة',skippedOut:'تخطينا المنتجات غير المتوفرة',alsoNeed:'قد تحتاج أيضًا',togetherT:'عادة يُشترى معه',
+  plusPitch:'توصيل مجاني لكل طلباتك ونقاط مضاعفة',plusTry:'اشترك',perMonth:'ر.س شهريًا',plusBen:'مزايا الاشتراك',plusB1:'توصيل مجاني لكل الطلبات مهما كانت قيمتها (فوق الحد الأدنى)',plusB2:'نقاط ولاء مضاعفة ×2 على كل طلب',plusB3:'أولوية في مواعيد التوصيل وقت الذروة',plusB4:'عروض حصرية للأعضاء',plusActive:'أنت مشترك في FOODNG PLUS. مزاياك مفعّلة على كل طلب.',plusCancel:'إلغاء الاشتراك',plusJoin:'اشترك الآن',plusDemo:'اشتراك تجريبي: لا يُخصم أي مبلغ.',plusOn:'تم تفعيل FOODNG PLUS',plusOff:'تم إلغاء الاشتراك',
+  walletT:'محفظة فودينج',walletBal:'رصيد المحفظة',refT:'ادعُ أصدقاءك',refP:'شارك كودك: يحصل صديقك على 10 ر.س في محفظته عند أول طلب، وتحصل أنت على 10 ر.س.',share:'مشاركة',refUseT:'لديك كود دعوة من صديق؟',refDone:'استخدمت كود دعوة، وأُضيفت 10 ر.س إلى محفظتك.',refBad:'الكود غير صحيح. الكود يبدأ بـ FD ثم 4 أرقام',refOwn:'لا يمكنك استخدام كودك أنت',refOk:'أُضيفت 10 ر.س إلى محفظتك',walletHow:'كيف يُشحن رصيد المحفظة؟',walletHowP:'من دعوة الأصدقاء، ومن قيمة المنتجات غير المتوفرة أو البدائل المرفوضة، ومن المرتجعات. تستخدمه عند الدفع.',shareMsg:'جرّب تطبيق فودينج واستخدم كودي {x} لتحصل على 10 ر.س:',copied:'نُسخ الكود ورسالة الدعوة',signFirst:'سجّل الدخول لاستخدام هذه الميزة',
+  savedAddr:'عناوينك المحفوظة',aHome:'البيت',aWork:'العمل',aFamily:'بيت الأهل',saveAs:'احفظ العنوان باسم:',addrSaved:'حُفظ العنوان',addresses:'عناويني',noAddr:'لا توجد عناوين محفوظة. احفظها من صفحة الدفع.',del:'حذف',
+  recvT:'الاستلام',door:'اترك الطلب عند الباب',doorS:'بدون تواصل مباشر مع المندوب',forOther:'الطلب لشخص آخر',forOtherS:'يستلمه شخص آخر على هذا العنوان',rName:'اسم المستلم',rPhone:'جوال المستلم',needRecv:'أدخل اسم المستلم ورقم جواله',
+  tipT:'إكرامية للمندوب',tipP:'تذهب كاملة للمندوب. اختيارية.',noTip:'بدون',tipL:'إكرامية المندوب',useWallet:'ادفع من رصيد محفظتي',walletL:'من المحفظة',coveredNote:'سيُدفع الطلب بالكامل من رصيد محفظتك.',walletPay:'المحفظة',
+  demoDriver:'مندوب تجريبي',assigned:'تم تعيينه لطلبك',onWay:'في الطريق إليك',delivered:'سلّم الطلب',call:'اتصال',callToast:'الاتصال بالمندوب متاح في النسخة الحقيقية',noDriverYet:'سيظهر المندوب على الخريطة عند خروج الطلب من الفرع.',recvBy:'المستلم',
+  subT:'المنتجات غير المتوفرة',subCallMsg:'{x} غير متوفر حاليًا. سيتصل بك فريق الفرع للاتفاق على البديل.',subRemMsg:'{x} غير متوفر، فحذفناه وأعدنا قيمته إلى محفظتك:',subReview:'راجع البديل المقترح',accept:'موافق',reject:'لا أريده',subAccepted:'وافقت على البديل: {x}',subRejected:'رفضت البديل، وأُعيد ثمن {x} إلى محفظتك:',
+  invoice:'الفاتورة الضريبية',invT:'فاتورة ضريبية مبسطة',invSample:'نموذج — غير معتمدة',legalName:'الاسم القانوني للشركة',vatNo:'الرقم الضريبي',tbd:'يُضاف عند الاعتماد',invNo:'رقم الفاتورة',invDate:'التاريخ',item:'الصنف',qty:'الكمية',amount:'المبلغ',exVat:'الإجمالي غير شامل الضريبة',vatL:'ضريبة القيمة المضافة 15%',inclVat:'الإجمالي شامل الضريبة',print:'طباعة / حفظ PDF',
+  tierL:'مستوى العضوية',earnRate:'معدل النقاط',toNext:'أنفق {x} ر.س إضافية لتصل إلى',topTier:'أنت في أعلى مستوى. شكرًا لولائك!',tierInfo:'فضي: نقطة لكل ريال · ذهبي (من 500 ر.س مشتريات): نقاط ×1.5 · بلاتيني (من 1,500 ر.س): نقاط ×2 وتوصيل مجاني.'});
+Object.assign(T.en, {stLow:'Limited stock',stOut:'Out of stock',notifyMe:'Notify me',notifyOn:'We’ll notify you',notifyToast:'We’ll notify you when it’s back',allResults:'All results',nResults:'{x} results',
+  usual:'Your usual items',listsT:'Shopping lists',ready:'Ready-made',listHint:'Save your cart as a list from the cart page to reorder it in one tap.',addAll:'Add all to cart',delList:'Delete list',listNamePh:'List name, e.g. Monthly shop',saveList:'Save as list',listSaved:'List saved',addedList:'The list’s items were added to your cart',skippedOut:'Out-of-stock items were skipped',alsoNeed:'You may also need',togetherT:'Often bought together',
+  plusPitch:'Free delivery on every order and double points',plusTry:'Join',perMonth:'SAR / month',plusBen:'Membership benefits',plusB1:'Free delivery on every order (above the minimum)',plusB2:'Double loyalty points ×2 on every order',plusB3:'Priority delivery slots at peak times',plusB4:'Members-only offers',plusActive:'You are a FOODNG PLUS member. Your benefits apply to every order.',plusCancel:'Cancel membership',plusJoin:'Join now',plusDemo:'Demo membership: nothing is charged.',plusOn:'FOODNG PLUS activated',plusOff:'Membership cancelled',
+  walletT:'FOODNG wallet',walletBal:'Wallet balance',refT:'Invite your friends',refP:'Share your code: your friend gets SAR 10 in their wallet on their first order, and so do you.',share:'Share',refUseT:'Have a friend’s invite code?',refDone:'You used an invite code; SAR 10 was added to your wallet.',refBad:'Invalid code. Codes start with FD and 4 digits',refOwn:'You can’t use your own code',refOk:'SAR 10 added to your wallet',walletHow:'How is the wallet topped up?',walletHowP:'From inviting friends, refunds for out-of-stock items or rejected replacements, and returns. Use it at checkout.',shareMsg:'Try the FOODNG app and use my code {x} to get SAR 10:',copied:'Code and invite message copied',signFirst:'Sign in to use this feature',
+  savedAddr:'Your saved addresses',aHome:'Home',aWork:'Work',aFamily:'Family',saveAs:'Save address as:',addrSaved:'Address saved',addresses:'My addresses',noAddr:'No saved addresses. Save them at checkout.',del:'Delete',
+  recvT:'Receiving',door:'Leave at the door',doorS:'No direct contact with the driver',forOther:'Order for someone else',forOtherS:'Someone else receives it at this address',rName:'Recipient name',rPhone:'Recipient mobile',needRecv:'Enter the recipient’s name and mobile number',
+  tipT:'Tip for the driver',tipP:'Goes in full to the driver. Optional.',noTip:'None',tipL:'Driver tip',useWallet:'Pay from my wallet balance',walletL:'From wallet',coveredNote:'Your wallet balance covers this whole order.',walletPay:'Wallet',
+  demoDriver:'demo driver',assigned:'Assigned to your order',onWay:'On the way to you',delivered:'Delivered your order',call:'Call',callToast:'Calling the driver works in the real app',noDriverYet:'The driver appears on the map when the order leaves the branch.',recvBy:'Recipient',
+  subT:'Unavailable items',subCallMsg:'{x} is currently unavailable. The branch team will call you to agree a replacement.',subRemMsg:'{x} is unavailable, so we removed it and refunded its value to your wallet:',subReview:'Review the suggested replacement',accept:'Accept',reject:'Don’t want it',subAccepted:'You accepted the replacement: {x}',subRejected:'You declined the replacement; the price of {x} was refunded to your wallet:',
+  invoice:'Tax invoice',invT:'Simplified tax invoice',invSample:'Sample — not valid',legalName:'Company legal name',vatNo:'VAT number',tbd:'Added once approved',invNo:'Invoice no.',invDate:'Date',item:'Item',qty:'Qty',amount:'Amount',exVat:'Total excluding VAT',vatL:'VAT 15%',inclVat:'Total including VAT',print:'Print / save PDF',
+  tierL:'Membership level',earnRate:'Points rate',toNext:'Spend SAR {x} more to reach',topTier:'You’re at the top level. Thanks for your loyalty!',tierInfo:'Silver: 1 point per SAR · Gold (from SAR 500 spent): points ×1.5 · Platinum (from SAR 1,500): points ×2 and free delivery.'});
+
 /* ── State (kept in this browser only) ── */
 const KEY = 'foodng.proto.v2';
-const fresh = () => ({lang:'ar',screen:'welcome',stack:[],loc:null,mode:'delivery',pickupB:null,cart:{},favs:{},user:null,phone:'',otpFor:null,cat:null,q:'',pq:'',street:'',notes:'',slot:'asap',sched:null,pay:'mada',subst:'similar',coupon:null,couponIn:'',usePoints:false,points:0,bonus:false,orders:[],orderId:null,rate:0,rcomment:''});
-const TRANSIENT = {sheet:null,gw:null,error:null,cpErr:null,places:null,searching:false,locating:false,locErr:null};
+const fresh = () => ({lang:'ar',screen:'welcome',stack:[],loc:null,mode:'delivery',pickupB:null,cart:{},favs:{},notify:{},lists:[],addrs:[],user:null,phone:'',otpFor:null,cat:null,q:'',pq:'',street:'',notes:'',slot:'asap',sched:null,pay:'mada',subst:'similar',coupon:null,couponIn:'',usePoints:false,useWallet:false,points:0,wallet:0,bonus:false,plus:null,refUsed:false,refIn:'',tip:0,door:false,forOther:false,rName:'',rPhone:'',listName:'',listId:null,orders:[],orderId:null,rate:0,rcomment:''});
+const TRANSIENT = {sheet:null,gw:null,inv:null,error:null,cpErr:null,places:null,searching:false,locating:false,locErr:null};
 let S = {...fresh(), ...TRANSIENT};
 try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) S = {...S, ...saved, ...TRANSIENT}; } catch {}
 const save = () => { try { const o = {...S}; Object.keys(TRANSIENT).forEach(k=>delete o[k]); localStorage.setItem(KEY, JSON.stringify(o)); } catch {} };
@@ -398,6 +499,9 @@ const locate = (lat,lng) => { let best=BR[0], bd=Infinity; for (const b of BR) {
 /* ── Money ── */
 const cartCount = () => Object.values(S.cart).reduce((a,b)=>a+b,0);
 const subtotal = () => Object.entries(S.cart).reduce((a,[id,q])=>a+(byId[id]?.price||0)*q,0);
+const spent = () => S.orders.reduce((a,o)=>a+o.sub-(o.disc||0),0);
+const tier = () => [...TIERS].reverse().find(x=>spent()>=x.min);
+const nextTier = () => TIERS.find(x=>x.min>spent());
 const coupon = () => { const c = S.coupon && COUPONS[S.coupon]; if (!c) return {disc:0, ship:false}; const sub = subtotal();
   if (c.first && S.orders.length) return {disc:0, ship:false, err:t('cpFirst')};
   if (sub < c.min) return {disc:0, ship:false, err:t('cpMin', c.min/100)};
@@ -405,37 +509,72 @@ const coupon = () => { const c = S.coupon && COUPONS[S.coupon]; if (!c) return {
   if (c.type==='amt') return {disc:Math.min(c.v, sub), ship:false};
   return {disc:0, ship:true}; };
 const shipBase = () => { const l = S.loc; if (!l || S.mode==='pickup' || !l.ring) return 0; return RULES.fee[l.ring]; };
-const fee = () => (subtotal() >= RULES.freeOver || coupon().ship) ? 0 : shipBase();
+const freeShip = () => !!S.plus || !!tier().freeDel;
+const fee = () => (subtotal() >= RULES.freeOver || coupon().ship || freeShip()) ? 0 : shipBase();
 const ptsValue = () => { if (!S.usePoints || !S.user) return 0; const room = subtotal() - coupon().disc; const blocks = Math.min(Math.floor(S.points/RULES.ptsBlock), Math.floor(room/RULES.ptsValue)); return Math.max(0, blocks) * RULES.ptsValue; };
-const total = () => subtotal() - coupon().disc - ptsValue() + fee();
+const goods = () => subtotal() - coupon().disc - ptsValue() + fee();
+const tipAmt = () => S.mode==='pickup' ? 0 : S.tip;
+const walletUse = () => S.useWallet && S.user ? Math.min(S.wallet, goods() + tipAmt()) : 0;
+const total = () => goods() + tipAmt() - walletUse();
 const vatOf = h => Math.round(h - h/(1+RULES.vat));
-const earnOf = () => Math.floor((subtotal() - coupon().disc - ptsValue())/100);
+const earnOf = () => Math.floor((subtotal() - coupon().disc - ptsValue())/100 * tier().mult * (S.plus ? 2 : 1));
 
 /* ── Navigation ── */
 const go = (screen, extra={}) => { S.stack.push(S.screen); Object.assign(S, extra, {screen}); S.error=null; render(); app.querySelector('main')?.scrollTo(0,0); };
 const back = () => { S.screen = S.stack.pop() || 'home'; S.error=null; render(); };
 const tab = s => { S.stack=[]; S.screen=s; S.error=null; render(); app.querySelector('main')?.scrollTo(0,0); };
 
+/* ── Smart search: Arabic normalising, synonyms, typo tolerance ── */
+const norm = s => String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim();
+const words = s => norm(s).split(/[\s،,()×]+/).map(w=>w.replace(/^ال(?=..)/,'')).filter(Boolean);
+const SYN = {'رز':'ارز','عيش':'خبز','تماتم':'طماطم','طماطه':'طماطم','بندوره':'طماطم','بطاطا':'بطاطس','شيبس':'رقايق','جبن':'جبنه','ماء':'مياه','مويه':'مياه','مويا':'مياه','دجاجه':'دجاج','فراخ':'دجاج','لحمه':'لحم','شكولاته':'شوكولاته','شوكلت':'شوكولاته','كاكاو':'شوكولاته','ايسكريم':'ايس','ايسكريمات':'ايس','صابونه':'صابون','لبنه':'لبن','زبادى':'زبادي','بيضه':'بيض','tomato':'tomatoes','rice':'rice','chips':'chips','water':'water'};
+const lev = (a,b) => { if (Math.abs(a.length-b.length)>2) return 9; const d = Array.from({length:a.length+1}, (_,i)=>[i]); for (let j=1;j<=b.length;j++) d[0][j]=j;
+  for (let i=1;i<=a.length;i++) for (let j=1;j<=b.length;j++) d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)); return d[a.length][b.length]; };
+const searchP = q => { const qs = words(q).map(w=>SYN[w]||w); if (!qs.length) return [];
+  return P.map(p => { const c = CATS.find(c=>c.id===p.cat); const pw = [...words(p.ar), ...words(p.en), ...words(c.ar), ...words(c.en)]; let score = 0;
+    for (const w of qs) { let best = 0;
+      for (const x of pw) { if (x===w) best = Math.max(best,3); else if (x.startsWith(w) || (w.startsWith(x) && x.length>2)) best = Math.max(best,2); else if (w.length>3 && lev(w,x) <= (w.length>5?2:1)) best = Math.max(best,1); }
+      if (!best) return null; score += best; }
+    return {p, score}; }).filter(Boolean).sort((a,b)=>b.score-a.score).map(r=>r.p); };
+
+/* ── Stock per branch (demo: derived from the branch and product) ── */
+const hash = s => { let h = 7; for (const c of String(s)) h = (h*31 + c.charCodeAt(0)) >>> 0; return h; };
+const curBranch = () => S.mode==='pickup' ? S.pickupB : (S.loc?.b || S.loc?.near);
+const stockOf = id => { const b = curBranch(); if (!b) return 'in'; const v = hash(b+':'+id) % 11; return v===0 ? 'out' : v<=2 ? 'low' : 'in'; };
+
 /* ── Pieces ── */
-const pic = (p, cls='pic') => { const c = CATS.find(c=>c.id===p.cat); return `<button class="${cls}" style="background:${c.bg}" data-a="open" data-id="${p.id}" aria-label="${esc(nm(p))}">${ART[p.cat]}</button>`; };
+const catOf = p => CATS.find(c=>c.id===p.cat);
+const unitOf = p => S.lang==='ar' ? p.uAr : p.uEn;
+const pic = (p, cls='pic') => `<button class="${cls}" style="background:${catOf(p).bg}" data-a="open" data-id="${p.id}" aria-label="${esc(nm(p))}">${ART[p.cat]}</button>`;
 const stepper = id => `<div class="stepper"><button data-a="dec" data-id="${id}" aria-label="−">−</button><span>${S.cart[id]}</span><button data-a="inc" data-id="${id}" aria-label="+">+</button></div>`;
 const favBtn = id => `<button class="fav" data-a="fav" data-id="${id}" aria-pressed="${!!S.favs[id]}" aria-label="${t('fav')}">${I.heart}</button>`;
+const stockTag = id => { const st = stockOf(id); return st==='in' ? '' : ` · <span class="stock ${st}">${t(st==='low'?'stLow':'stOut')}</span>`; };
+const buyBtn = (p, big) => stockOf(p.id)==='out'
+  ? `<button class="add notify" ${big?'style="width:100%;min-height:54px"':''} data-a="notify" data-id="${p.id}" aria-pressed="${!!S.notify[p.id]}">${S.notify[p.id]?t('notifyOn'):t('notifyMe')}</button>`
+  : S.cart[p.id] ? stepper(p.id) : `<button class="add" ${big?'style="width:100%;min-height:54px"':''} data-a="inc" data-id="${p.id}">${t('add')}</button>`;
 const card = p => `<div class="card">${p.was?`<span class="off">-${Math.round(100-p.price*100/p.was)}%</span>`:''}${favBtn(p.id)}${pic(p)}
-  <div class="name">${esc(nm(p))}</div><div class="unit">${esc(S.lang==='ar'?p.uAr:p.uEn)}</div>
-  <div class="price"><span class="now">${money(p.price)}</span>${p.was?`<span class="was">${money(p.was)}</span>`:''}</div>
-  ${S.cart[p.id] ? stepper(p.id) : `<button class="add" data-a="inc" data-id="${p.id}">${t('add')}</button>`}</div>`;
+  <div class="name">${esc(nm(p))}</div><div class="unit">${esc(unitOf(p))}${stockTag(p.id)}</div>
+  <div class="price"><span class="now">${money(p.price)}</span>${p.was?`<span class="was">${money(p.was)}</span>`:''}</div>${buyBtn(p)}</div>`;
 const bar = title => `<div class="bar"><button class="icon-btn back" data-a="back" aria-label="${t('back')}">${I.back}</button><h1>${esc(title)}</h1></div>`;
 const plainBar = title => `<div class="bar"><h1 style="padding:0 8px">${esc(title)}</h1></div>`;
 const tabs = () => { const it=[['home','home',I.home],['cats','catsTab',I.grid],['cart','cartTab',I.cart],['orders','orders',I.bag],['account','account',I.user]];
-  const cur = {home:'home',cats:'cats',category:'cats',search:'home',cart:'cart',orders:'orders',track:'orders',account:'account',favs:'account'}[S.screen];
+  const cur = {home:'home',search:'home',lists:'home',list:'home',cats:'cats',category:'cats',cart:'cart',orders:'orders',track:'orders',account:'account',favs:'account',plus:'account',wallet:'account'}[S.screen];
   return `<nav class="tabs">${it.map(([s,k,ic])=>`<button data-a="tab" data-s="${s}" ${cur===s?'aria-current="page"':''}>${ic}<span>${t(k)}</span>${s==='cart'&&cartCount()?`<span class="badge-dot">${cartCount()}</span>`:''}</button>`).join('')}</nav>`; };
 const whereBtn = () => { const l = S.loc; return `<button class="where" data-a="loc">${I.pin}<span style="flex:1"><small>${S.mode==='pickup'?t('pickup'):t('where')}</small><b>${l ? esc(S.mode==='pickup' ? nm(byB[S.pickupB]) : nm(l)) : t('pick')}</b></span>${I.down}</button>`; };
-const summary = () => { const cp = coupon(), pv = ptsValue(), f = fee();
+const summary = () => { const cp = coupon(), pv = ptsValue(), f = fee(), wu = walletUse(), tip = tipAmt();
   return `<div class="sum"><div><span>${t('subtotal')} (${t('items',cartCount())})</span>${money(subtotal())}</div>
    ${cp.disc?`<div class="save"><span>${t('discount')} · <span class="num">${S.coupon}</span></span><span>−${money(cp.disc)}</span></div>`:''}
    ${pv?`<div class="save"><span>${t('ptsDisc')}</span><span>−${money(pv)}</span></div>`:''}
-   <div><span>${t('delivery')}</span>${S.mode==='pickup'?`<b>${t('pickup')}</b>`:f?money(f):`<b style="color:var(--green-t)">${t('free')}</b>`}</div>
-   <div class="total"><span>${t('total')}</span>${money(total())}</div><div class="small muted"><span>${t('vatIncl')}</span>${money(vatOf(total()))}</div></div>`; };
+   <div><span>${t('delivery')}${!f&&shipBase()&&freeShip()?` <span class="plusb">${S.plus?'PLUS':esc(nm(tier()))}</span>`:''}</span>${S.mode==='pickup'?`<b>${t('pickup')}</b>`:f?money(f):`<b style="color:var(--green-t)">${t('free')}</b>`}</div>
+   ${tip?`<div><span>${t('tipL')}</span>${money(tip)}</div>`:''}
+   ${wu?`<div class="save"><span>${t('walletL')}</span><span>−${money(wu)}</span></div>`:''}
+   <div class="total"><span>${t('total')}</span>${money(total())}</div><div class="small muted"><span>${t('vatIncl')}</span>${money(vatOf(goods()))}</div></div>`; };
+const allLists = () => [...S.lists, ...TPL];
+const listName = l => l.ar ? nm(l) : l.name;
+const usualItems = () => { const c = {}; S.orders.forEach(o=>Object.entries(o.items).forEach(([id,q])=>{ c[id]=(c[id]||0)+q; })); return Object.keys(c).filter(id=>byId[id]).sort((a,b)=>c[b]-c[a]).slice(0,8).map(id=>byId[id]); };
+const together = ids => { const set = new Set(); ids.forEach(id => (TOGETHER[id] || P.filter(p=>p.cat===byId[id].cat && p.id!==id).slice(0,2).map(p=>p.id)).forEach(x => { if (!S.cart[x] && byId[x] && !ids.includes(x)) set.add(x); })); return [...set].slice(0,6).map(id=>byId[id]); };
+const myCode = () => 'FD' + String(S.user||'0000').slice(-4);
+const dateStr = at => new Date(at).toLocaleString('en-GB', {year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
 
 /* ── Map (Leaflet + OpenStreetMap). Kept alive between renders. ── */
 let map = null, mapEl = null, pinMk = null, brMarks = [], mapCentred = false;
@@ -464,6 +603,23 @@ async function reverseName(lat, lng) {
   try { const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=16&accept-language=${S.lang}`);
     const a = (await r.json()).address || {}; const n = a.neighbourhood || a.suburb || a.quarter || a.city_district || a.residential || a.road || a.city || a.town;
     if (n && S.loc && S.loc.lat===lat && S.loc.lng===lng) { S.loc.ar = S.loc.en = n; render(); } } catch {}
+}
+
+/* ── Delivery tracking map ── */
+let tMap = null, tEl = null, tFor = null, tDrv = null, tLayers = [];
+const drvIcon = () => L.divIcon({className:'drv', html:`<span>${I.bag.replace('stroke="currentColor"','stroke="#fff"')}</span>`, iconSize:[36,36], iconAnchor:[18,18]});
+const driverPos = o => { const s = (Date.now()-o.at)/1000; const k = s < STAGES[3] ? 0 : s >= STAGES[4] ? 1 : (s-STAGES[3])/(STAGES[4]-STAGES[3]); return [o.from[0]+(o.dest[0]-o.from[0])*k, o.from[1]+(o.dest[1]-o.from[1])*k]; };
+function mountTrack(slot, o) {
+  if (!window.L) return;
+  if (!tMap) { tEl = document.createElement('div'); slot.appendChild(tEl); tMap = L.map(tEl, {zoomControl:false}).setView(o.dest, 14);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'&copy; OpenStreetMap contributors'}).addTo(tMap); }
+  else slot.appendChild(tEl);
+  if (tFor !== o.id) { tLayers.forEach(l=>l.remove());
+    tDrv = L.marker(driverPos(o), {icon:drvIcon(), zIndexOffset:1000});
+    tLayers = [L.polyline([o.from,o.dest], {color:'#1B1D21', weight:3, dashArray:'6 8', opacity:.6}), L.marker(o.from, {icon:L.divIcon({className:'bm', html:'<span></span>', iconSize:[18,18]})}), L.marker(o.dest, {icon:pinIcon()}), tDrv];
+    tLayers.forEach(l=>l.addTo(tMap)); tFor = o.id; tMap._fit = null; }
+  tDrv.setLatLng(driverPos(o));
+  requestAnimationFrame(() => { tMap.invalidateSize(); if (tMap._fit !== o.id) { tMap.fitBounds([o.from, o.dest], {padding:[40,40], maxZoom:15}); tMap._fit = o.id; } });
 }
 
 /* ── Screens ── */
@@ -499,6 +655,7 @@ V.location = () => {
     ${hasMap?`<div class="mapbox" id="mapslot"></div><div class="legend"><span><i style="background:#1B1D21"></i>${t('legendB')}</span><span><i style="background:rgba(255,49,49,.25)"></i>${t('legendZ')}</span><span><i style="background:#FF3131;border-radius:50%"></i>${t('legendP')}</span></div><p class="small muted" style="margin:4px 0 0">${t('demoBranches')}</p>`:''}
     <div class="mapbar"><button class="btn dark" data-a="gps" ${S.locating?'disabled':''}>${I.gps} ${S.locating?t('locating'):t('gps')}</button></div>
     ${S.locErr?`<p class="err" role="alert" style="margin:0 0 8px">${S.locErr}</p>`:''}
+    ${S.addrs.length?`<p class="small muted" style="margin:4px 0 6px">${t('savedAddr')}</p><div class="chips" style="margin-bottom:6px">${S.addrs.map(a=>`<button class="chip" data-a="useaddr" data-id="${a.id}">${t(a.label)} · ${esc(a.name)}</button>`).join('')}</div>`:''}
     ${info}
     <h2>${t('searchPlace')}</h2>
     <form data-f="place" class="search" style="border:1.5px solid var(--line);margin:0">${I.search}<input id="pq" value="${esc(S.pq)}" placeholder="${t('searchPh')}" enterkeyhint="search" aria-label="${t('searchPlace')}"></form>
@@ -507,39 +664,58 @@ V.location = () => {
   </div></main>`;
 };
 
-V.home = () => `<div class="top"><div class="top-row"><span class="logo"><span>فودينج</span><span class="l">FOODNG</span></span><span class="spacer"></span><button class="icon-btn" data-a="lang" aria-label="${t('lang')}" style="font-weight:700;font-size:15px;width:auto;padding:0 8px">${t('lang')}</button></div>
-  ${whereBtn()}<form data-f="psearch" class="search">${I.search}<input id="q" value="${esc(S.q)}" placeholder="${t('search')}" aria-label="${t('search')}" enterkeyhint="search"></form></div>
+V.home = () => { const usual = usualItems(), showSugg = S.q.trim().length >= 2, sug = showSugg ? searchP(S.q).slice(0,5) : [];
+  return `<div class="top"><div class="top-row"><span class="logo"><span>فودينج</span><span class="l">FOODNG</span></span>${S.plus?'<span class="plusb">PLUS</span>':''}<span class="spacer"></span><button class="icon-btn" data-a="lang" aria-label="${t('lang')}" style="font-weight:700;font-size:15px;width:auto;padding:0 8px">${t('lang')}</button></div>
+  ${whereBtn()}<form data-f="psearch" class="search">${I.search}<input id="q" value="${esc(S.q)}" placeholder="${t('search')}" aria-label="${t('search')}" enterkeyhint="search" autocomplete="off"></form>
+  ${showSugg?`<div class="sugg">${sug.length?sug.map(p=>`<button data-a="open" data-id="${p.id}"><span class="mini" style="background:${catOf(p).bg}">${ART[p.cat]}</span><span style="flex:1">${esc(nm(p))}<br><span class="small muted">${esc(unitOf(p))}</span></span>${money(p.price)}</button>`).join('')+`<button class="all" data-a="dosearch">${t('allResults')}</button>`:`<div class="muted" style="padding:12px">${t('noResults')}</div>`}</div>`:''}</div>
   <main><div class="pad">
-   <h2 style="margin-top:4px">${t('offers')}</h2>
+   ${S.plus?'':`<button class="plus-banner" data-a="goplus"><span><b>FOODNG PLUS</b><small>${t('plusPitch')}</small></span><span class="plusb">${t('plusTry')}</span></button>`}
+   <h2 style="margin-top:12px">${t('offers')}</h2>
    <div class="rail">
      <button class="promo r" data-a="cat" data-c="fresh"><div><h3>${t('promo1')}</h3><p>${t('promo1p')}</p><span class="tag">-20%</span></div><div class="art">${ART.fresh}</div></button>
      <button class="promo" data-a="tab" data-s="cart"><div><h3>${t('promo2')}</h3><p>${t('promo2p')}</p><span class="tag">150+</span></div><div class="art">${I.bag.replace('stroke="currentColor"','stroke="#fff"')}</div></button>
      <button class="promo r" data-a="tab" data-s="cart"><div><h3>${t('promo3')}</h3><p>${t('promo3p')}</p><span class="tag">-15</span></div><div class="art">${ART.pantry}</div></button>
    </div>
+   ${usual.length?`<h2>${t('usual')}</h2><div class="hrail">${usual.map(card).join('')}</div>`:''}
+   <div class="row-head"><h2>${t('listsT')}</h2><button class="link" data-a="lists">${t('all')}</button></div>
+   <div class="chips">${allLists().slice(0,4).map(l=>`<button class="chip" data-a="openlist" data-id="${l.id}">${I.list.replace('<svg ','<svg width="18" height="18" style="vertical-align:-4px" ')} ${esc(listName(l))}</button>`).join('')}</div>
    <div class="row-head"><h2>${t('cats')}</h2><button class="link" data-a="tab" data-s="cats">${t('all')}</button></div>
    <div class="cats">${CATS.slice(0,8).map(c=>`<button class="cat" data-a="cat" data-c="${c.id}"><span class="ic" style="background:${c.bg}">${ART[c.id]}</span>${esc(nm(c))}</button>`).join('')}</div>
    <h2>${t('popular')}</h2><div class="grid">${['p13','p6','p10','p1','p16','p8','p19','p35'].map(id=>card(byId[id])).join('')}</div>
    <p class="muted small" style="text-align:center;margin:20px 0 4px">${t('addHome')}</p>
-  </div></main>${tabs()}`;
-
+  </div></main>${tabs()}`; };
 V.cats = () => `${plainBar(t('cats'))}<main><div class="pad"><div class="cats" style="grid-template-columns:repeat(3,minmax(0,1fr))">${CATS.map(c=>`<button class="cat" data-a="cat" data-c="${c.id}" style="min-height:120px"><span class="ic" style="background:${c.bg};width:64px;height:64px">${ART[c.id]}</span>${esc(nm(c))}</button>`).join('')}</div></div></main>${tabs()}`;
 V.category = () => { const c = CATS.find(c=>c.id===S.cat); return `${bar(nm(c))}<main><div class="pad"><div class="chips" style="flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:0 16px">${CATS.map(x=>`<button class="chip" style="flex:none" data-a="cat" data-c="${x.id}" data-replace="1" aria-pressed="${x.id===S.cat}">${esc(nm(x))}</button>`).join('')}</div>
   <div class="grid">${P.filter(p=>p.cat===S.cat).map(card).join('')}</div></div></main>${tabs()}`; };
-V.search = () => { const q = S.q.trim().toLowerCase(); const r = P.filter(p=>p.ar.includes(S.q.trim()) || p.en.toLowerCase().includes(q));
-  return `${bar(t('results'))}<main><div class="pad"><form data-f="psearch" class="search" style="border:1.5px solid var(--line);margin:0 0 12px">${I.search}<input id="q" value="${esc(S.q)}" placeholder="${t('search')}" aria-label="${t('search')}"></form>
-  ${r.length?`<div class="grid">${r.map(card).join('')}</div>`:`<div class="empty">${I.search}<p>${t('noResults')}</p></div>`}</div></main>${tabs()}`; };
+V.search = () => { const r = searchP(S.q);
+  return `${bar(t('results'))}<main><div class="pad"><form data-f="psearch" class="search" style="border:1.5px solid var(--line);margin:0 0 12px">${I.search}<input id="q" value="${esc(S.q)}" placeholder="${t('search')}" aria-label="${t('search')}" autocomplete="off"></form>
+  ${r.length?`<p class="small muted" style="margin:0 0 10px">${t('nResults', r.length)}</p><div class="grid">${r.map(card).join('')}</div>`:`<div class="empty">${I.search}<p>${t('noResults')}</p></div>`}</div></main>${tabs()}`; };
 V.favs = () => { const r = P.filter(p=>S.favs[p.id]); return `${bar(t('favs'))}<main><div class="pad">${r.length?`<div class="grid">${r.map(card).join('')}</div>`:`<div class="empty">${I.heart}<p>${t('noFavs')}</p></div>`}</div></main>${tabs()}`; };
+V.lists = () => `${bar(t('listsT'))}<main><div class="pad">${allLists().map(l=>`<button class="menu-row" data-a="openlist" data-id="${l.id}">${I.list}<b>${esc(listName(l))}<br><span class="small muted" style="font-weight:400">${t('items', Object.values(l.items).reduce((a,b)=>a+b,0))}</span></b>${l.ar?`<span class="pill ok">${t('ready')}</span>`:''}</button>`).join('')}<p class="small muted">${t('listHint')}</p></div></main>${tabs()}`;
+V.list = () => { const l = allLists().find(x=>x.id===S.listId); if (!l) return V.lists(); const ids = Object.keys(l.items).filter(id=>byId[id]); const tot = ids.reduce((a,id)=>a+byId[id].price*l.items[id],0);
+  return `${bar(listName(l))}<main><div class="pad"><div class="panel" style="padding-block:4px">${ids.map(id=>{const p=byId[id];return `<div class="line" style="grid-template-columns:56px minmax(0,1fr) auto"><span class="pic" style="background:${catOf(p).bg}">${ART[p.cat]}</span><div><div style="font-weight:600;line-height:1.35">${esc(nm(p))}</div><div class="small muted"><span class="num">× ${l.items[id]}</span>${stockTag(id)}</div></div>${money(p.price*l.items[id])}</div>`;}).join('')}</div>
+  <button class="btn" data-a="addlist" data-id="${l.id}">${t('addAll')} · ${money(tot)}</button>${l.ar?'':`<button class="btn ghost" style="margin-top:10px" data-a="dellist" data-id="${l.id}">${t('delList')}</button>`}</div></main>${tabs()}`; };
+V.plus = () => `${bar('FOODNG PLUS')}<main><div class="pad"><div class="tier plat" style="text-align:center"><b style="font:800 26px var(--num);letter-spacing:.06em">FOODNG PLUS</b><div style="margin-top:6px"><span class="num" style="font-size:28px;font-weight:800">${sar(PLUS.price)}</span> ${t('perMonth')}</div></div>
+  <div class="panel"><h3>${t('plusBen')}</h3><ul class="ben">${['plusB1','plusB2','plusB3','plusB4'].map(k=>`<li>${I.check}<span>${t(k)}</span></li>`).join('')}</ul></div>
+  ${S.plus?`<div class="note" style="margin-bottom:12px">${t('plusActive')}</div><button class="btn ghost" data-a="plusoff">${t('plusCancel')}</button>`:`<button class="btn" data-a="pluson">${t('plusJoin')}</button><p class="small muted" style="text-align:center">${t('plusDemo')}</p>`}</div></main>${tabs()}`;
+V.wallet = () => !S.user ? `${bar(t('walletT'))}<main><div class="pad"><div class="note" style="margin-bottom:12px">${t('signFirst')}</div><button class="btn" data-a="login">${t('signIn')}</button></div></main>${tabs()}`
+  : `${bar(t('walletT'))}<main><div class="pad"><div class="points"><span class="coin">${I.wallet.replace('<svg ','<svg width="28" height="28" ')}</span><span><small>${t('walletBal')}</small><b>${sar(S.wallet)}</b><small>${t('sar')}</small></span></div>
+  <div class="panel"><h3>${t('refT')}</h3><p class="small" style="margin:0 0 10px">${t('refP')}</p><div class="row2"><div class="input num" style="display:flex;align-items:center;justify-content:center;font-size:20px;letter-spacing:.1em">${myCode()}</div><button class="btn dark" data-a="share">${t('share')}</button></div></div>
+  <div class="panel"><h3>${t('refUseT')}</h3>${S.refUsed?`<p class="small" style="margin:0;color:var(--green-t);font-weight:700">${t('refDone')}</p>`:`<form data-f="ref" class="row2"><input id="refIn" class="input" placeholder="FD1234" value="${esc(S.refIn)}" autocapitalize="characters" autocomplete="off"><button class="btn dark">${t('apply')}</button></form>${S.error?`<p class="err" style="margin:8px 0 0">${S.error}</p>`:''}`}</div>
+  <div class="panel"><h3>${t('walletHow')}</h3><p class="small" style="margin:0">${t('walletHowP')}</p></div></div></main>${tabs()}`;
 
 const waText = () => [t('waHead'), ...Object.entries(S.cart).map(([id,q])=>`${q} × ${nm(byId[id])}`), `${t('total')}: ${sar(total())} ${t('sar')}`, `${S.mode==='pickup'?t('pickup'):t('where')}: ${S.loc?(S.mode==='pickup'?nm(byB[S.pickupB]):nm(S.loc)):''}`].join('\n');
 V.cart = () => { const ids = Object.keys(S.cart);
   if (!ids.length) return `${plainBar(t('cart'))}<main><div class="empty">${I.cart}<p>${t('emptyCart')}</p><button class="btn" style="max-width:260px;margin:auto" data-a="tab" data-s="home">${t('browse')}</button></div></main>${tabs()}`;
-  const sub = subtotal(), minLeft = RULES.minOrder - sub, freeLeft = RULES.freeOver - sub;
+  const sub = subtotal(), minLeft = RULES.minOrder - sub, freeLeft = RULES.freeOver - sub, tg = together(ids);
   return `${plainBar(t('cart'))}<main><div class="pad">
-   <div class="panel" style="padding-block:4px">${ids.map(id=>{const p=byId[id];const c=CATS.find(c=>c.id===p.cat);return `<div class="line"><span class="pic" style="background:${c.bg}">${ART[p.cat]}</span><div><div style="font-weight:600;line-height:1.35">${esc(nm(p))}</div><div class="small muted">${esc(S.lang==='ar'?p.uAr:p.uEn)}</div><div>${money(p.price*S.cart[id])}</div></div>${stepper(id)}</div>`;}).join('')}</div>
+   <div class="panel" style="padding-block:4px">${ids.map(id=>{const p=byId[id];return `<div class="line"><span class="pic" style="background:${catOf(p).bg}">${ART[p.cat]}</span><div><div style="font-weight:600;line-height:1.35">${esc(nm(p))}</div><div class="small muted">${esc(unitOf(p))}${stockTag(id)}</div><div>${money(p.price*S.cart[id])}</div></div>${stepper(id)}</div>`;}).join('')}</div>
+   ${tg.length?`<h2 style="margin-top:4px">${t('alsoNeed')}</h2><div class="hrail" style="margin-bottom:12px">${tg.map(card).join('')}</div>`:''}
    <div class="panel">${minLeft>0?`<b>${t('minNeed',sar(minLeft))}</b><div class="progress warn"><i style="width:${Math.min(100,sub*100/RULES.minOrder)}%"></i></div>`
-     : S.mode==='pickup'?'' : freeLeft>0?`<b>${t('freeNeed',sar(freeLeft))}</b><div class="progress"><i style="width:${Math.min(100,sub*100/RULES.freeOver)}%"></i></div>`:`<b style="color:var(--green-t)">${t('freeGot')}</b>`}
+     : S.mode==='pickup'||freeShip()?'' : freeLeft>0?`<b>${t('freeNeed',sar(freeLeft))}</b><div class="progress"><i style="width:${Math.min(100,sub*100/RULES.freeOver)}%"></i></div>`:`<b style="color:var(--green-t)">${t('freeGot')}</b>`}
      <div style="margin-top:10px">${summary()}</div></div>
    <button class="btn" data-a="checkout" ${minLeft>0?'disabled':''}>${t('checkout')} · ${money(total())}</button>
+   <form data-f="savelist" class="row2" style="margin-top:12px"><input id="listName" class="input" placeholder="${t('listNamePh')}" value="${esc(S.listName)}" autocomplete="off"><button class="btn dark">${t('saveList')}</button></form>
    <a class="btn ghost" style="margin-top:10px" href="https://wa.me/?text=${encodeURIComponent(waText())}" target="_blank" rel="noopener">${I.chat} ${t('wa')}</a>
    <p class="small muted" style="margin:6px 2px 0">${t('waNote')}</p>
   </div></main>${tabs()}`; };
@@ -554,13 +730,18 @@ V.login = () => S.otpFor ? `${bar(t('codeT'))}<main><div class="pad"><p>${t('cod
 
 const slots = () => { const n = new Date(); const out = []; for (let day=0; day<2; day++) for (let h=9; h<=22; h+=2) { const s = new Date(n); s.setDate(n.getDate()+day); s.setHours(h,0,0,0); if (s - n > 90*60000) out.push({id:`${day}-${h}`,day,h}); } return out.slice(0,8); };
 const radio = (a, v, cur, title, sub, mark='') => `<button class="choice" role="radio" aria-checked="${cur===v}" data-a="${a}" data-v="${v}"><span class="dot"></span><span><b>${title}</b>${sub?`<small>${sub}</small>`:''}</span>${mark?`<span class="pm">${mark}</span>`:''}</button>`;
-V.checkout = () => { const l = S.loc, pick = S.mode==='pickup', b = pick ? byB[S.pickupB] : byB[l.b], cp = coupon();
+const check = (a, on, title, sub, dis) => `<button class="choice" role="checkbox" aria-checked="${!!on}" data-a="${a}" ${dis?'disabled':''}><span class="dot"></span><span><b>${title}</b>${sub?`<small>${sub}</small>`:''}</span></button>`;
+V.checkout = () => { const l = S.loc, pick = S.mode==='pickup', b = pick ? byB[S.pickupB] : byB[l.b], cp = coupon(), covered = total()===0;
   const methods = [['mada','mada','madaS','mada'],['apple','apple','appleS','Apple Pay'],['stc','stc','stcS','STC Pay'],['card','card','cardS','VISA · MC'],['cod','cod','codS','']];
   return `${bar(t('coT'))}<main><div class="pad">
    <div class="panel"><div class="row-head"><h3>${pick?t('pickup'):t('addr')}</h3><button class="link" data-a="loc">${t('change')}</button></div>
+     ${!pick&&S.addrs.length?`<div class="chips" style="margin-bottom:10px">${S.addrs.map(a=>`<button class="chip" data-a="useaddr" data-id="${a.id}" aria-pressed="${a.loc.lat===l.lat&&a.loc.lng===l.lng}">${t(a.label)}</button>`).join('')}</div>`:''}
      <p style="margin:0 0 10px"><b>${esc(pick?nm(b):nm(l))}</b>${pick?'':` · <span class="muted">${esc(nm(b))}</span>`}</p>
      ${pick?'':`<label class="f">${t('street')}<input id="street" class="input" value="${esc(S.street)}" autocomplete="street-address"></label>
-     <label class="f" style="margin:0">${t('notes')}<input id="notes" class="input" value="${esc(S.notes)}"></label>`}</div>
+     <label class="f">${t('notes')}<input id="notes" class="input" value="${esc(S.notes)}"></label>
+     <div class="small muted" style="margin-bottom:6px">${t('saveAs')}</div><div class="chips">${['aHome','aWork','aFamily'].map(k=>`<button class="chip" data-a="saveaddr" data-v="${k}">${t(k)}</button>`).join('')}</div>`}</div>
+   ${pick?'':`<div class="panel"><h3>${t('recvT')}</h3>${check('door', S.door, t('door'), t('doorS'))}${check('forother', S.forOther, t('forOther'), t('forOtherS'))}
+     ${S.forOther?`<label class="f">${t('rName')}<input id="rName" class="input" value="${esc(S.rName)}" autocomplete="off"></label><label class="f" style="margin:0">${t('rPhone')}<div class="phone"><span>+966</span><input id="rPhone" inputmode="tel" placeholder="5X XXX XXXX" value="${esc(S.rPhone)}" maxlength="12" autocomplete="off"></div></label>`:''}</div>`}
    <div class="panel"><h3>${t('slot')}</h3>
      ${radio('slot','asap',S.slot,t('asap'),t('asapS', pick?'20–30':RULES.eta[l.ring]))}
      ${radio('slot','sched',S.slot,t('sched'))}
@@ -570,52 +751,87 @@ V.checkout = () => { const l = S.loc, pick = S.mode==='pickup', b = pick ? byB[S
      ${S.coupon?`<div class="row-head"><span><b class="num">${S.coupon}</b> ${cp.err?`<span class="err" style="display:block;margin:4px 0 0">${cp.err}</span>`:`<span style="color:var(--green-t);font-weight:700">· ${t('cpOn')}</span>`}</span><button class="link" data-a="cpoff">${t('remove')}</button></div>`
      :`<form data-f="coupon" class="row2"><input id="coupon" class="input" placeholder="${t('cpPh')}" value="${esc(S.couponIn)}" autocapitalize="characters" autocomplete="off"><button class="btn dark">${t('apply')}</button></form>${S.cpErr?`<p class="err" style="margin:8px 0 0">${S.cpErr}</p>`:''}
        <p class="small muted" style="margin:10px 0 6px">${t('cpAvail')}</p><div class="chips">${Object.entries(COUPONS).map(([k,c])=>`<button class="chip" data-a="cpick" data-v="${k}"><span class="num">${k}</span> · ${esc(S.lang==='ar'?c.ar:c.en)}</button>`).join('')}</div>`}</div>
-   <div class="panel"><h3>${t('ptsT')}</h3><button class="choice" role="checkbox" aria-checked="${S.usePoints}" data-a="pts" ${S.points<RULES.ptsBlock?'disabled':''}><span class="dot"></span><span><b>${t('ptsUse')}</b><small>${S.points<RULES.ptsBlock?t('ptsLow')+' · ':''}${t('ptsHave', S.points)}</small></span></button>
+   <div class="panel"><h3>${t('ptsT')}</h3>${check('pts', S.usePoints, t('ptsUse'), (S.points<RULES.ptsBlock?t('ptsLow')+' · ':'')+t('ptsHave', S.points), S.points<RULES.ptsBlock)}
+     ${check('usewallet', S.useWallet, t('useWallet'), `${t('walletBal')}: ${money(S.wallet)}`, S.wallet<=0)}
      <p class="small" style="margin:4px 2px 0;color:var(--green-t);font-weight:600">${t('ptsEarn', earnOf())}</p></div>
-   <div class="panel"><h3>${t('payT')}</h3>${methods.map(([id,k,s,mark])=>radio('pay',id,S.pay,t(k),t(s),mark)).join('')}</div>
+   ${pick?'':`<div class="panel"><h3>${t('tipT')}</h3><p class="small muted" style="margin:0 0 8px">${t('tipP')}</p><div class="chips">${[0,500,1000,1500].map(v=>`<button class="chip" data-a="tip" data-v="${v}" aria-pressed="${S.tip===v}">${v?money(v):t('noTip')}</button>`).join('')}</div></div>`}
+   ${covered?`<div class="note" style="margin-bottom:12px">${t('coveredNote')}</div>`:`<div class="panel"><h3>${t('payT')}</h3>${methods.map(([id,k,s,mark])=>radio('pay',id,S.pay,t(k),t(s),mark)).join('')}</div>`}
    <div class="panel"><h3>${t('orderSum')}</h3>${summary()}</div>
    ${S.error?`<p class="err" role="alert" style="margin:0 0 12px">${S.error}</p>`:''}
-   <button class="btn" data-a="place">${S.pay==='cod'?t('placeCod'):t('place',sar(total()))}</button>
+   <button class="btn" data-a="place">${covered||S.pay==='cod'?t('placeCod'):t('place',sar(total()))}</button>
   </div></main>`; };
 
 const STAGES = [0, 10, 25, 40, 60]; // seconds after placing (sped up for the demo)
 const lastStage = o => o.mode==='pickup' ? 2 : 4;
 const stageOf = o => { const s = (Date.now()-o.at)/1000; let i=0; STAGES.forEach((v,k)=>{ if (s>=v) i=k; }); return Math.min(i, lastStage(o)); };
 const stageNames = o => o.mode==='pickup' ? ['st0','st1','st2'] : ['st0','st1','st2','st3','st4'];
-V.track = () => { const o = S.orders.find(o=>o.id===S.orderId); if (!o) return V.orders(); const st = stageOf(o), b = byB[o.b], done = st===lastStage(o);
+const subPanel = o => { const s = o.swap, f = byId[s.from], to = byId[s.to];
+  if (o.subst==='call') return `<div class="panel"><h3>${t('subT')}</h3><p style="margin:0">${t('subCallMsg', esc(nm(f)))}</p></div>`;
+  if (o.subst==='remove') return `<div class="panel"><h3>${t('subT')}</h3><p style="margin:0">${t('subRemMsg', esc(nm(f)))} ${money(s.refund)}</p></div>`;
+  if (s.state==='pending') return `<div class="panel" style="border:2px solid var(--ink)"><h3>${t('subReview')}</h3><div class="swap"><span>${esc(nm(f))}<br><span class="small stock out">${t('stOut')}</span></span><span style="font-size:24px">${S.lang==='ar'?'←':'→'}</span><span><b>${esc(nm(to))}</b><br>${money(to.price)}</span></div><div class="row2" style="margin-top:12px"><button class="btn green" style="flex:1" data-a="subok" data-id="${o.id}">${t('accept')}</button><button class="btn ghost" style="flex:1" data-a="subno" data-id="${o.id}">${t('reject')}</button></div></div>`;
+  return `<div class="panel"><h3>${t('subT')}</h3><p style="margin:0">${s.state==='ok'?t('subAccepted', esc(nm(to)))+(s.refund?` · ${t('walletL')}: ${money(s.refund)}`:''):t('subRejected', esc(nm(f)))+' '+money(s.refund)}</p></div>`; };
+V.track = () => { const o = S.orders.find(o=>o.id===S.orderId); if (!o) return V.orders(); const st = stageOf(o), b = byB[o.b], done = st===lastStage(o), deliv = o.mode!=='pickup';
   const subst = {call:'subCall',similar:'subSim',remove:'subDel'}[o.subst];
   return `${bar(t('order')+' '+o.id)}<main><div class="pad">
    <div class="hero-ok">${I.check}<h2>${t('okT')}</h2><div>${t('okP')}: <span class="num">${o.id}</span></div>${o.earned?`<div style="margin-top:4px">${t('earned', o.earned)}</div>`:''}</div>
-   <div class="panel" style="margin-top:12px"><h3>${t('trackT')}</h3><ol class="steps">${stageNames(o).map((k,i)=>`<li class="${i<st||done&&i===st?'done':i===st?'now':''}"><span class="s">${i<st||done&&i===st?'✓':i+1}</span><span><b>${t(k)}</b><small>${i===0?t('st0s')+' '+esc(nm(b)):(o.mode==='pickup'&&k==='st2')?t('st2p'):t(k+'s')}</small></span></li>`).join('')}</ol></div>
+   ${deliv?`<div class="panel" style="margin-top:12px"><div class="trackmap" id="trackslot"></div>
+     ${st>=2?`<div class="driver"><span class="avatar">${I.user}</span><span style="flex:1"><b>${esc(o.driver)}</b> <span class="small muted">(${t('demoDriver')})</span><br><span class="small"><span class="num">★ ${o.drate}</span> · ${t(st>=4?'delivered':st===3?'onWay':'assigned')}</span></span><button class="icon-btn" style="background:var(--ink);color:#fff" data-a="call" aria-label="${t('call')}">${I.phone}</button></div>`:`<p class="small muted" style="margin:0">${t('noDriverYet')}</p>`}
+     ${o.door?`<p class="small" style="margin:8px 0 0"><b>${t('door')}</b></p>`:''}${o.rName?`<p class="small" style="margin:4px 0 0">${t('recvBy')}: <b>${esc(o.rName)}</b> · <span class="num">+966 ${esc(o.rPhone)}</span></p>`:''}</div>`:''}
+   ${o.swap && st>=1 ? subPanel(o) : ''}
+   <div class="panel" style="${deliv?'':'margin-top:12px'}"><h3>${t('trackT')}</h3><ol class="steps">${stageNames(o).map((k,i)=>`<li class="${i<st||done&&i===st?'done':i===st?'now':''}"><span class="s">${i<st||done&&i===st?'✓':i+1}</span><span><b>${t(k)}</b><small>${i===0?t('st0s')+' '+esc(nm(b)):(o.mode==='pickup'&&k==='st2')?t('st2p'):t(k+'s')}</small></span></li>`).join('')}</ol></div>
    ${done && !o.rating ? `<div class="panel"><h3 style="text-align:center">${t('rateT')}</h3><div class="stars">${[1,2,3,4,5].map(n=>`<button data-a="star" data-v="${n}" aria-pressed="${S.rate>=n}" aria-label="${n}">★</button>`).join('')}</div>
      <textarea id="rcomment" class="input" rows="2" placeholder="${t('rateC')}">${esc(S.rcomment)}</textarea><button class="btn dark" style="margin-top:10px" data-a="rate" ${S.rate?'':'disabled'}>${t('rateSend')}</button></div>`
      : o.rating ? `<div class="panel" style="text-align:center"><b>${t('rateThanks')}</b><div class="stars" style="margin:6px 0 0">${[1,2,3,4,5].map(n=>`<button aria-pressed="${o.rating>=n}" tabindex="-1" aria-hidden="true">★</button>`).join('')}</div></div>` : ''}
-   <div class="panel"><div class="sum"><div><span>${t('subtotal')}</span>${money(o.sub)}</div>${o.disc?`<div class="save"><span>${t('discount')} · <span class="num">${o.coupon}</span></span><span>−${money(o.disc)}</span></div>`:''}${o.pts?`<div class="save"><span>${t('ptsDisc')}</span><span>−${money(o.pts)}</span></div>`:''}<div><span>${t('delivery')}</span>${o.mode==='pickup'?t('pickup'):o.fee?money(o.fee):t('free')}</div><div class="total"><span>${t('total')}</span>${money(o.total)}</div>
+   <div class="panel"><div class="sum"><div><span>${t('subtotal')}</span>${money(o.sub)}</div>${o.disc?`<div class="save"><span>${t('discount')} · <span class="num">${o.coupon}</span></span><span>−${money(o.disc)}</span></div>`:''}${o.pts?`<div class="save"><span>${t('ptsDisc')}</span><span>−${money(o.pts)}</span></div>`:''}<div><span>${t('delivery')}</span>${o.mode==='pickup'?t('pickup'):o.fee?money(o.fee):t('free')}</div>${o.tip?`<div><span>${t('tipL')}</span>${money(o.tip)}</div>`:''}${o.wallet?`<div class="save"><span>${t('walletL')}</span><span>−${money(o.wallet)}</span></div>`:''}<div class="total"><span>${t('total')}</span>${money(o.total)}</div>
    <div><span class="muted">${t('payT')}</span><b>${t(o.pay)} · ${o.pay==='cod'?t('payOnDel'):t('paid')}</b></div><div><span class="muted">${t('substLbl')}</span><b>${t(subst)}</b></div></div></div>
-   <button class="btn" data-a="reorder" data-id="${o.id}">${I.redo} ${t('reorder')}</button>
+   <button class="btn ghost" data-a="invoice" data-id="${o.id}">${I.doc} ${t('invoice')}</button>
+   <button class="btn" style="margin-top:10px" data-a="reorder" data-id="${o.id}">${I.redo} ${t('reorder')}</button>
    <button class="btn dark" style="margin-top:10px" data-a="tab" data-s="home">${t('backHome')}</button></div></main>${tabs()}`; };
 
 V.orders = () => `${plainBar(t('orders'))}<main><div class="pad">${S.orders.length ? S.orders.map(o=>{const st=stageOf(o), done=st===lastStage(o);return `<button class="order-row" data-a="track" data-id="${o.id}"><span style="flex:1"><b class="num">${o.id}</b><br><span class="small muted">${esc(o.dName)} · ${t('items',o.n)}</span></span><span style="text-align:end">${money(o.total)}<br><span class="pill ${done?'ok':'go'}">${t(stageNames(o)[st])}</span></span></button>`;}).join('') : `<div class="empty">${I.bag}<p>${t('noOrders')}</p></div>`}</div></main>${tabs()}`;
 
-V.account = () => `${plainBar(t('accT'))}<main><div class="pad">
+V.account = () => { const tr = tier(), nx = nextTier(), sp = spent();
+  return `${plainBar(t('accT'))}<main><div class="pad">
   <div class="panel" style="display:flex;align-items:center;gap:12px"><span style="width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center">${I.user}</span><span style="flex:1"><b>${S.user?`<span class="num">+966 ${esc(S.user)}</span>`:t('guest')}</b></span>${S.user?`<button class="link" data-a="logout">${t('signOut')}</button>`:`<button class="link" data-a="login">${t('signIn')}</button>`}</div>
-  ${S.user?`<div class="points"><span class="coin">${I.check.replace('stroke="currentColor"','stroke="#1B1D21"').replace('<svg ','<svg width="28" height="28" ')}</span><span><small>${t('ptsBal')}</small><b>${S.points}</b><small style="opacity:.85">≈ ${money(Math.floor(S.points/RULES.ptsBlock)*RULES.ptsValue)} · ${t('ptsRule')}</small></span></div>`:`<div class="note" style="margin-bottom:12px">${t('ptsSign')}</div>`}
-  <button class="order-row" data-a="favs">${I.heart.replace('<svg ','<svg width="24" height="24" ')}<b style="flex:1">${t('favs')}</b><span class="num muted">${Object.keys(S.favs).length}</span></button>
+  ${S.user?`<div class="tier ${tr.cls}"><div class="row-head"><span><small>${t('tierL')}</small><b style="display:block;font-size:24px;font-weight:900">${esc(nm(tr))}</b></span>${S.plus?'<span class="plusb">PLUS</span>':''}</div>
+    <div class="kvrow"><span><small>${t('ptsBal')}</small><b>${S.points}</b></span><span><small>${t('walletBal')}</small><b>${sar(S.wallet)}</b></span><span><small>${t('earnRate')}</small><b>×${tr.mult*(S.plus?2:1)}</b></span></div>
+    ${nx?`<div class="progress" style="background:rgba(255,255,255,.25)"><i style="width:${Math.min(100,(sp-tr.min)*100/(nx.min-tr.min))}%;background:#fff"></i></div><small>${t('toNext', sar(nx.min-sp))} ${esc(nm(nx))}</small>`:`<small>${t('topTier')}</small>`}
+    <p style="margin:8px 0 0;font-size:12px;opacity:.85">${t('tierInfo')}</p></div>`:`<div class="note" style="margin-bottom:12px">${t('ptsSign')}</div>`}
+  <button class="menu-row" data-a="goplus">${I.crown}<b>FOODNG PLUS</b>${S.plus?'<span class="pill ok">✓</span>':`<span class="plusb">${t('plusTry')}</span>`}</button>
+  <button class="menu-row" data-a="wallet">${I.wallet}<b>${t('walletT')}</b><span class="num muted">${sar(S.wallet)}</span></button>
+  <button class="menu-row" data-a="lists">${I.list}<b>${t('listsT')}</b><span class="num muted">${allLists().length}</span></button>
+  <button class="menu-row" data-a="favs">${I.heart}<b>${t('favs')}</b><span class="num muted">${Object.keys(S.favs).length}</span></button>
+  <div class="panel"><h3>${t('addresses')}</h3>${S.addrs.length?S.addrs.map(a=>`<div class="row-head" style="padding:4px 0"><span><b>${t(a.label)}</b> · ${esc(a.name)}<br><span class="small muted">${esc(a.street)}</span></span><button class="link" data-a="deladdr" data-id="${a.id}">${t('del')}</button></div>`).join(''):`<p class="small muted" style="margin:0">${t('noAddr')}</p>`}</div>
   <div class="panel"><div class="row-head"><h3 style="margin:0">${t('myArea')}</h3><button class="link" data-a="loc">${t('change')}</button></div><p style="margin:4px 0 0">${S.loc?esc(S.mode==='pickup'?t('pickup')+': '+nm(byB[S.pickupB]):nm(S.loc)):'—'}</p></div>
   <div class="panel"><div class="row-head"><h3 style="margin:0">${t('language')}</h3><button class="link" data-a="lang">${t('lang')}</button></div></div>
   <div class="panel"><h3>${t('about')}</h3><p class="small" style="margin:0">${t('aboutP')}</p></div>
-  <button class="btn ghost" data-a="reset">${t('reset')}</button></div></main>${tabs()}`;
+  <button class="btn ghost" data-a="reset">${t('reset')}</button></div></main>${tabs()}`; };
+
+/* ZATCA-style QR (TLV, base64). Sample only: the legal name and VAT number are placeholders until approved. */
+const zatcaQR = o => { const enc = new TextEncoder(); const parts = [[1,'FOODNG'],[2,'000000000000000'],[3,new Date(o.at).toISOString()],[4,sar(o.goods)],[5,sar(o.vat)]];
+  const bytes = []; parts.forEach(([tag,val]) => { const v = enc.encode(val); bytes.push(tag, v.length, ...v); }); return btoa(String.fromCharCode(...bytes)); };
+const invoiceHtml = o => { const lines = Object.entries(o.items).filter(([id])=>byId[id]);
+  return `<div class="scrim" data-a="close"><div class="sheet invoice" role="dialog" aria-label="${t('invT')}"><div class="grip no-print"></div>
+   <div class="row-head"><h3 style="margin:0">${t('invT')}</h3><span class="gw-test">${t('invSample')}</span></div>
+   <p class="small" style="line-height:1.8"><b>FOODNG · فودينج</b><br>${t('legalName')}: <i class="muted">${t('tbd')}</i><br>${t('vatNo')}: <i class="muted">${t('tbd')}</i><br>${t('invNo')}: <span class="num">${o.id}</span><br>${t('invDate')}: <span class="num">${dateStr(o.at)}</span></p>
+   <table class="inv"><thead><tr><th>${t('item')}</th><th>${t('qty')}</th><th>${t('amount')}</th></tr></thead><tbody>${lines.map(([id,q])=>`<tr><td>${esc(nm(byId[id]))}</td><td class="num">${q}</td><td>${money(byId[id].price*q)}</td></tr>`).join('')}
+   ${o.disc?`<tr><td>${t('discount')}</td><td></td><td>−${money(o.disc)}</td></tr>`:''}${o.pts?`<tr><td>${t('ptsDisc')}</td><td></td><td>−${money(o.pts)}</td></tr>`:''}${o.fee?`<tr><td>${t('delivery')}</td><td></td><td>${money(o.fee)}</td></tr>`:''}</tbody></table>
+   <div class="sum"><div><span>${t('exVat')}</span>${money(o.goods-o.vat)}</div><div><span>${t('vatL')}</span>${money(o.vat)}</div><div class="total"><span>${t('inclVat')}</span>${money(o.goods)}</div>${o.tip?`<div class="small muted"><span>${t('tipL')}</span>${money(o.tip)}</div>`:''}</div>
+   <div id="qr" class="qrbox" data-text="${zatcaQR(o)}"></div>
+   <div class="row2 no-print"><button class="btn dark" style="flex:1" data-a="print">${t('print')}</button><button class="btn ghost" style="flex:1" data-a="close">${t('close')}</button></div></div></div>`; };
 
 const sheetHtml = () => {
   if (S.gw) { return `<div class="scrim"><div class="sheet" role="dialog" aria-label="${t('gwT')}"><div class="grip"></div>
     <div class="gw"><span class="gw-test">${t('gwTest')}</span><h3 style="margin:12px 0 0">${t('gwT')} · ${t(S.pay)}</h3><div class="amt">${money(total())}</div>
     ${S.gw==='wait'?`<div class="spin" role="status" aria-label="${t('gwWait')}"></div><p>${t('gwWait')}</p>`:`<p class="small muted">${t('gwP')}</p>
     <div style="display:grid;gap:10px;margin-top:12px"><button class="btn" data-a="gwok">${t('gwOk')}</button><button class="btn ghost" data-a="gwfail">${t('gwFail')}</button><button class="link" data-a="gwcancel">${t('gwCancel')}</button></div>`}</div></div></div>`; }
-  if (S.sheet) { const p = byId[S.sheet], c = CATS.find(c=>c.id===p.cat);
+  if (S.inv) { const o = S.orders.find(x=>x.id===S.inv); if (o) return invoiceHtml(o); }
+  if (S.sheet) { const p = byId[S.sheet], c = catOf(p), tg = together([p.id]).slice(0,4);
     return `<div class="scrim" data-a="close"><div class="sheet" role="dialog" aria-label="${esc(nm(p))}"><div class="grip"></div>
-      <div class="pic" style="background:${c.bg};position:relative">${ART[p.cat]}${favBtn(p.id)}</div><h2 style="margin:0 0 4px">${esc(nm(p))}</h2><div class="muted">${esc(S.lang==='ar'?p.uAr:p.uEn)} · ${esc(nm(c))}</div>
+      <div class="pic" style="background:${c.bg};position:relative">${ART[p.cat]}${favBtn(p.id)}</div><h2 style="margin:0 0 4px">${esc(nm(p))}</h2><div class="muted">${esc(unitOf(p))} · ${esc(nm(c))}${stockTag(p.id)}</div>
       <div class="price" style="margin:10px 0 16px"><span class="now" style="font-size:24px">${money(p.price)}</span>${p.was?`<span class="was">${money(p.was)}</span><span class="off" style="position:static">-${Math.round(100-p.price*100/p.was)}%</span>`:''}</div>
-      ${S.cart[p.id]?stepper(p.id):`<button class="add" style="width:100%;min-height:54px" data-a="inc" data-id="${p.id}">${t('add')}</button>`}
+      ${buyBtn(p, true)}
+      ${tg.length?`<h3 style="margin:18px 0 8px">${t('togetherT')}</h3><div class="hrail">${tg.map(card).join('')}</div>`:''}
       <button class="btn ghost" style="margin-top:10px" data-a="close">${t('close')}</button></div></div>`; }
   return '';
 };
@@ -624,27 +840,43 @@ let toastTimer;
 const toast = msg => { clearTimeout(toastTimer); app.querySelector('.toast')?.remove(); const el = document.createElement('div'); el.className='toast'; el.setAttribute('role','status'); el.textContent=msg; app.appendChild(el); toastTimer = setTimeout(()=>el.remove(), 2400); };
 
 let lastScreen = null;
+const tick = () => { for (const o of S.orders) { const s = o.swap; if (s && o.subst==='remove' && !s.credited && stageOf(o) >= 1) { S.wallet += s.refund; s.credited = true; } } };
 function render() {
+  tick();
   document.documentElement.lang = S.lang; document.documentElement.dir = S.lang==='ar' ? 'rtl' : 'ltr';
   if (!S.loc && !['welcome','location'].includes(S.screen)) S.screen = 'location';
   const v = (V[S.screen] || V.home)();
   const ae = document.activeElement, focusId = ae?.id, pos = ae?.selectionStart;
-  const same = S.screen === lastScreen, y = app.querySelector('main')?.scrollTop || 0, rx = app.querySelector('.rail')?.scrollLeft || 0;
-  if (mapEl && mapEl.parentNode) mapEl.parentNode.removeChild(mapEl);
+  const same = S.screen === lastScreen, y = app.querySelector('main')?.scrollTop || 0, rx = app.querySelector('.rail')?.scrollLeft || 0, sy = app.querySelector('.sheet')?.scrollTop || 0;
+  [mapEl, tEl].forEach(el => { if (el && el.parentNode) el.parentNode.removeChild(el); });
   app.innerHTML = `<div class="demo">${t('demo')}</div>${v}${sheetHtml()}`;
   const slot = app.querySelector('#mapslot'); if (slot) mountMap(slot);
-  if (same) { app.querySelector('main')?.scrollTo(0, y); const r = app.querySelector('.rail'); if (r) r.scrollLeft = rx; }
+  const ts = app.querySelector('#trackslot'); if (ts) { const o = S.orders.find(x=>x.id===S.orderId); if (o) mountTrack(ts, o); }
+  const qe = app.querySelector('#qr'); if (qe && window.QRCode) { try { new QRCode(qe, {text:qe.dataset.text, width:280, height:280, correctLevel:QRCode.CorrectLevel.M}); } catch {} }
+  if (same) { app.querySelector('main')?.scrollTo(0, y); const r = app.querySelector('.rail'); if (r) r.scrollLeft = rx; const sh = app.querySelector('.sheet'); if (sh) sh.scrollTop = sy; }
   lastScreen = S.screen;
   if (focusId) { const el = document.getElementById(focusId); if (el) { el.focus({preventScroll:true}); try { el.setSelectionRange(pos,pos); } catch {} } }
   save();
 }
+const fly = (p, r) => { const tgt = app.querySelector('nav.tabs [data-s="cart"]'); if (!tgt || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const tr = tgt.getBoundingClientRect(), x0 = r.left + r.width/2 - 24, y0 = r.top + r.height/2 - 24;
+  const el = document.createElement('div'); el.className = 'fly'; el.innerHTML = ART[p.cat]; el.style.left = x0+'px'; el.style.top = y0+'px'; document.body.appendChild(el);
+  requestAnimationFrame(() => requestAnimationFrame(() => { el.style.transform = `translate(${tr.left+tr.width/2-24-x0}px, ${tr.top+tr.height/2-24-y0}px) scale(.35)`; el.style.opacity = '.3'; }));
+  setTimeout(() => { el.remove(); app.querySelector('nav.tabs .badge-dot')?.classList.add('pop'); }, 650); };
 
 /* ── Actions ── */
-const placeOrder = () => { const l = S.loc, cp = coupon(), pv = ptsValue(), earned = earnOf(), id = 'FD-' + String(Date.now()).slice(-6);
-  S.orders.unshift({id, at:Date.now(), dName: S.mode==='pickup' ? nm(byB[S.pickupB]) : nm(l), b: S.mode==='pickup' ? S.pickupB : l.b, mode:S.mode, n:cartCount(), sub:subtotal(), disc:cp.disc, coupon:cp.disc?S.coupon:null, pts:pv, fee:fee(), total:total(), pay:S.pay, subst:S.subst, earned, items:{...S.cart}});
-  S.points = S.points - pv/RULES.ptsValue*RULES.ptsBlock + earned;
-  S.cart = {}; S.gw = null; S.coupon = null; S.couponIn = ''; S.usePoints = false; S.rate = 0; S.rcomment = '';
-  S.stack = []; S.orderId = id; S.screen = 'track'; render(); };
+const toLatin = s => String(s).replace(/[\u0660-\u0669]/g, c => c.charCodeAt(0)-0x660);
+const placeOrder = () => { const l = S.loc, pick = S.mode==='pickup', cp = coupon(), pv = ptsValue(), earned = earnOf(), wu = walletUse(), g = goods(), tip = tipAmt(), tot = total(), id = 'FD-' + String(Date.now()).slice(-6);
+  const bId = pick ? S.pickupB : l.b, br = byB[bId], ids = Object.keys(S.cart);
+  const swapId = ids.find(i=>stockOf(i)==='low') || (ids.length>=3 ? ids[1] : null); let swap = null;
+  if (swapId) { const f = byId[swapId], alts = P.filter(p=>p.cat===f.cat && p.id!==f.id && !S.cart[p.id]).sort((a,b)=>Math.abs(a.price-f.price)-Math.abs(b.price-f.price)), to = alts.find(p=>p.price<=f.price) || alts[0];
+    if (to) { const q = S.cart[swapId]; swap = {from:f.id, to:to.id, qty:q, state:S.subst==='similar'?'pending':'info', refund:S.subst==='remove' ? f.price*q : 0}; } }
+  S.orders.unshift({id, at:Date.now(), dName: pick ? nm(br) : nm(l), b:bId, mode:S.mode, n:cartCount(), sub:subtotal(), disc:cp.disc, coupon:cp.disc?S.coupon:null, pts:pv, fee:fee(), tip, wallet:wu, goods:g, vat:vatOf(g), total:tot,
+    pay: tot===0 ? 'walletPay' : S.pay, subst:S.subst, earned, items:{...S.cart}, from:[br.lat,br.lng], dest: pick ? [br.lat,br.lng] : [l.lat,l.lng],
+    driver: DRIVERS[hash(id)%DRIVERS.length], drate:(4.7+(hash(id)%3)/10).toFixed(1), door:!pick&&S.door, rName:!pick&&S.forOther?S.rName.trim():'', rPhone:!pick&&S.forOther?toLatin(S.rPhone).replace(/\D/g,'').replace(/^0/,''):'', swap});
+  S.points = S.points - pv/RULES.ptsValue*RULES.ptsBlock + earned; S.wallet -= wu;
+  Object.assign(S, {cart:{}, gw:null, coupon:null, couponIn:'', usePoints:false, useWallet:false, tip:0, forOther:false, rName:'', rPhone:'', rate:0, rcomment:'', stack:[], orderId:id, screen:'track'}); render(); };
+const findOrder = id => S.orders.find(o=>o.id===id);
 const A = {
   start: () => go('location'), lang: () => { S.lang = S.lang==='ar'?'en':'ar'; if (S.loc && !S.loc.named) reverseName(S.loc.lat, S.loc.lng); render(); }, back, tab: e => tab(e.dataset.s),
   loc: () => go('location', {places:null}),
@@ -655,17 +887,35 @@ const A = {
   place: e => { const p = S.places[+e.dataset.i]; setPin(p.lat, p.lng, p.name, true); },
   atb: e => { const b = byB[e.dataset.id]; setPin(b.lat, b.lng, nm(b)); },
   setloc: e => { S.mode = e.dataset.mode; if (S.mode==='pickup') S.pickupB = S.loc.near; S.stack=[]; S.screen='home'; render(); },
+  useaddr: e => { const a = S.addrs.find(x=>x.id===e.dataset.id); if (!a) return; S.loc = {...a.loc}; S.street = a.street; S.mode = 'delivery'; if (S.screen==='location') { S.stack=[]; S.screen='home'; } render(); },
+  saveaddr: e => { if (S.street.trim().length < 3) { S.error = t('needStreet'); render(); return; } const label = e.dataset.v;
+    S.addrs = S.addrs.filter(a=>a.label!==label); S.addrs.push({id:'a'+Date.now(), label, name:nm(S.loc), loc:{...S.loc}, street:S.street.trim()}); S.error = null; render(); toast(t('addrSaved')); },
+  deladdr: e => { S.addrs = S.addrs.filter(a=>a.id!==e.dataset.id); render(); },
   cat: e => { if (e.dataset.replace) { S.cat = e.dataset.c; render(); } else go('category', {cat:e.dataset.c}); },
   open: e => { S.sheet = e.dataset.id; render(); },
+  dosearch: () => go('search'),
   fav: e => { const id = e.dataset.id; if (S.favs[id]) delete S.favs[id]; else S.favs[id] = 1; render(); },
-  favs: () => go('favs'),
-  inc: e => { const id = e.dataset.id, first = !S.cart[id]; S.cart[id] = (S.cart[id]||0)+1; render(); if (first) toast(t('added')); },
+  favs: () => go('favs'), lists: () => go('lists'), wallet: () => go('wallet'), goplus: () => go('plus'),
+  openlist: e => go('list', {listId:e.dataset.id}),
+  addlist: e => { const l = allLists().find(x=>x.id===e.dataset.id); if (!l) return; let skipped = 0;
+    Object.entries(l.items).forEach(([id,q]) => { if (!byId[id]) return; if (stockOf(id)==='out') { skipped++; return; } S.cart[id] = (S.cart[id]||0)+q; });
+    tab('cart'); toast(t('addedList') + (skipped ? ' · ' + t('skippedOut') : '')); },
+  dellist: e => { S.lists = S.lists.filter(l=>l.id!==e.dataset.id); back(); },
+  notify: e => { const id = e.dataset.id; if (S.notify[id]) delete S.notify[id]; else { S.notify[id] = 1; toast(t('notifyToast')); } render(); },
+  inc: e => { const id = e.dataset.id, first = !S.cart[id], src = (e.closest('.card') || e.closest('.sheet'))?.querySelector('.pic')?.getBoundingClientRect();
+    S.cart[id] = (S.cart[id]||0)+1; render(); if (first) { toast(t('added')); if (src) fly(byId[id], src); } },
   dec: e => { const id = e.dataset.id; if (S.cart[id] > 1) S.cart[id]--; else delete S.cart[id]; render(); },
   checkout: () => S.user ? go('checkout') : go('login', {otpFor:null, next:'checkout'}),
   login: () => go('login', {otpFor:null, next:null}),
-  logout: () => { S.user = null; S.usePoints = false; render(); },
+  logout: () => { S.user = null; S.usePoints = false; S.useWallet = false; render(); },
+  pluson: () => { S.plus = {since:Date.now()}; render(); toast(t('plusOn')); }, plusoff: () => { S.plus = null; render(); toast(t('plusOff')); },
+  share: async () => { const text = t('shareMsg', myCode()) + ' ' + location.href.split('#')[0];
+    try { if (navigator.share) { await navigator.share({text}); return; } await navigator.clipboard.writeText(text); toast(t('copied')); } catch {} },
   slot: e => { S.slot = e.dataset.v; if (S.slot==='sched' && !S.sched) S.sched = slots()[0]?.id; render(); }, sched: e => { S.sched = e.dataset.v; render(); },
   subst: e => { S.subst = e.dataset.v; render(); },
+  door: () => { S.door = !S.door; render(); }, forother: () => { S.forOther = !S.forOther; render(); },
+  tip: e => { S.tip = +e.dataset.v; render(); },
+  usewallet: () => { S.useWallet = !S.useWallet; render(); },
   pay: e => { S.pay = e.dataset.v; S.error=null; render(); },
   cpick: e => { S.coupon = e.dataset.v; S.cpErr = null; render(); }, cpoff: () => { S.coupon = null; render(); },
   pts: () => { S.usePoints = !S.usePoints; render(); },
@@ -673,25 +923,32 @@ const A = {
   gwfail: () => { S.gw = 'wait'; render(); setTimeout(()=>{ S.gw = null; S.error = t('payFailed'); render(); }, 1400); },
   gwcancel: () => { S.gw = null; render(); },
   track: e => go('track', {orderId:e.dataset.id, rate:0, rcomment:''}),
+  call: () => toast(t('callToast')),
+  subok: e => { const o = findOrder(e.dataset.id), s = o?.swap; if (!s) return; s.state = 'ok'; const diff = (byId[s.from].price - byId[s.to].price) * s.qty; if (diff > 0) { s.refund = diff; S.wallet += diff; } render(); },
+  subno: e => { const o = findOrder(e.dataset.id), s = o?.swap; if (!s) return; s.state = 'no'; s.refund = byId[s.from].price * s.qty; S.wallet += s.refund; render(); },
+  invoice: e => { S.inv = e.dataset.id; render(); },
+  print: () => window.print(),
   star: e => { S.rate = +e.dataset.v; render(); },
-  rate: () => { const o = S.orders.find(o=>o.id===S.orderId); if (!o || !S.rate) return; o.rating = S.rate; o.comment = S.rcomment; S.rate = 0; S.rcomment = ''; render(); toast(t('rateThanks')); },
-  reorder: e => { const o = S.orders.find(o=>o.id===e.dataset.id); if (!o) return; Object.entries(o.items).forEach(([id,q])=>{ if (byId[id]) S.cart[id] = (S.cart[id]||0)+q; }); tab('cart'); toast(t('reordered')); },
-  reset: () => { const lang = S.lang; S = {...fresh(), ...TRANSIENT, lang}; try { localStorage.removeItem(KEY); } catch {} if (pinMk) { pinMk.remove(); pinMk = null; } mapCentred = false; render(); toast(t('resetDone')); },
+  rate: () => { const o = findOrder(S.orderId); if (!o || !S.rate) return; o.rating = S.rate; o.comment = S.rcomment; S.rate = 0; S.rcomment = ''; render(); toast(t('rateThanks')); },
+  reorder: e => { const o = findOrder(e.dataset.id); if (!o) return; Object.entries(o.items).forEach(([id,q])=>{ if (byId[id] && stockOf(id)!=='out') S.cart[id] = (S.cart[id]||0)+q; }); tab('cart'); toast(t('reordered')); },
+  reset: () => { const lang = S.lang; S = {...fresh(), ...TRANSIENT, lang}; try { localStorage.removeItem(KEY); } catch {} if (pinMk) { pinMk.remove(); pinMk = null; } mapCentred = false; tFor = null; render(); toast(t('resetDone')); },
 };
-/* "place" is used both for the place-search result and for placing an order: split by element */
-const placeOrderClick = () => { if (S.mode!=='pickup' && S.street.trim().length < 3) { S.error = t('needStreet'); render(); document.getElementById('street')?.focus(); return; }
-  if (S.pay === 'cod') return placeOrder(); S.error = null; S.gw = 'ready'; render(); };
+const placeOrderClick = () => {
+  if (S.mode!=='pickup' && S.street.trim().length < 3) { S.error = t('needStreet'); render(); document.getElementById('street')?.focus(); return; }
+  if (S.mode!=='pickup' && S.forOther && (S.rName.trim().length < 2 || !/^5\d{8}$/.test(toLatin(S.rPhone).replace(/\D/g,'').replace(/^0/,'')))) { S.error = t('needRecv'); render(); return; }
+  if (total() === 0 || S.pay === 'cod') return placeOrder(); S.error = null; S.gw = 'ready'; render(); };
 
 app.addEventListener('click', e => { const el = e.target.closest('[data-a]'); if (!el) return;
   const a = el.dataset.a;
-  if (a === 'close') { if (e.target === el || el.tagName === 'BUTTON') { S.sheet = null; render(); } return; }
+  if (a === 'close') { if (e.target === el || el.tagName === 'BUTTON') { S.sheet = null; S.inv = null; render(); } return; }
   if (a === 'place' && el.dataset.i === undefined) { e.preventDefault(); placeOrderClick(); return; }
   const f = A[a]; if (!f) return; e.preventDefault(); f(el); });
 app.addEventListener('input', e => { const id = e.target.id, v = e.target.value;
-  if (id==='q') S.q = v; else if (id==='pq') S.pq = v; else if (id==='street') S.street = v; else if (id==='notes') S.notes = v;
-  else if (id==='coupon') S.couponIn = v; else if (id==='rcomment') S.rcomment = v;
+  if (id==='q') { S.q = v; if (S.screen==='home' || S.screen==='search') render(); }
+  else if (id==='pq') S.pq = v; else if (id==='street') S.street = v; else if (id==='notes') S.notes = v;
+  else if (id==='coupon') S.couponIn = v; else if (id==='rcomment') S.rcomment = v; else if (id==='rName') S.rName = v; else if (id==='rPhone') S.rPhone = v;
+  else if (id==='listName') S.listName = v; else if (id==='refIn') S.refIn = v;
   else if (id==='phone') S.phone = v.replace(/[^\d\u0660-\u0669 ]/g,''); save(); });
-const toLatin = s => s.replace(/[\u0660-\u0669]/g, c => c.charCodeAt(0)-0x660);
 app.addEventListener('submit', async e => { e.preventDefault(); const f = e.target.dataset.f;
   if (f==='psearch') { if (S.q.trim()) { if (S.screen==='search') render(); else go('search'); } }
   if (f==='phone') { const digits = toLatin(S.phone).replace(/\D/g,'').replace(/^0/,'');
@@ -701,12 +958,17 @@ app.addEventListener('submit', async e => { e.preventDefault(); const f = e.targ
     S.user = S.otpFor; S.otpFor = null; const next = S.next; S.next = null; S.stack = next==='checkout' ? ['cart'] : []; S.screen = next || 'account'; S.error = null;
     let gift = false; if (!S.bonus) { S.points += RULES.welcomePts; S.bonus = true; gift = true; } render(); if (gift) toast(t('bonus')); }
   if (f==='coupon') { const code = S.couponIn.trim().toUpperCase(); if (!code) return; if (COUPONS[code]) { S.coupon = code; S.cpErr = null; } else S.cpErr = t('cpBad'); render(); }
+  if (f==='savelist') { const name = S.listName.trim(); if (!name || !cartCount()) return; S.lists.unshift({id:'l'+Date.now(), name, items:{...S.cart}}); S.listName = ''; render(); toast(t('listSaved')); }
+  if (f==='ref') { const code = S.refIn.trim().toUpperCase();
+    if (!/^FD\d{4}$/.test(code)) S.error = t('refBad'); else if (code === myCode()) S.error = t('refOwn');
+    else { S.wallet += 1000; S.refUsed = true; S.error = null; render(); toast(t('refOk')); return; } render(); }
   if (f==='place') { const q = S.pq.trim(); if (!q) return; S.searching = true; S.places = null; render();
     try { const u = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&bounded=1&viewbox=43.80,26.48,44.15,26.18&accept-language=${S.lang}&q=${encodeURIComponent(q)}`;
       const j = await (await fetch(u)).json(); S.places = j.map(r => ({name: r.display_name.split(',').slice(0,2).join('،').trim(), lat:+r.lat, lng:+r.lon})); }
     catch { S.places = []; }
     S.searching = false; render(); } });
-setInterval(() => { if ((S.screen==='track' || S.screen==='orders') && !S.sheet && document.activeElement?.id !== 'rcomment') render(); }, 3000);
+setInterval(() => { if ((S.screen==='track' || S.screen==='orders') && !S.sheet && !S.inv && document.activeElement?.id !== 'rcomment') render(); }, 2000);
+setTimeout(() => { const sp = document.getElementById('splash'); if (sp) { sp.classList.add('hide'); setTimeout(() => sp.remove(), 500); } }, 750);
 
 render();
 }
