@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FOODNG فودينج — نسخة تجريبية</title>
+<meta name="theme-color" content="#FF3131">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* FOODNG brand (design/tokens.json, brand book v1.0 DRAFT). Light theme only, as decided for the brand. */
+:root{--red:#FF3131;--deep:#B3121B;--ink:#1B1D21;--yellow:#FFC93C;--green:#1F9D57;--green-t:#167A43;--white:#fff;--warm:#F7F4EF;--line:#E6E4E0;--mid:#6B6E75;
+  --ar:'Cairo','Poppins',system-ui,sans-serif;--en:'Poppins','Cairo',system-ui,sans-serif;--num:'Poppins',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color-scheme:light;background:var(--ink);color:var(--ink);font:16px/1.55 var(--ar);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+html[lang=en] body{font-family:var(--en)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.num{font-family:var(--num);font-weight:700;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+
+/* Phone frame: full screen on a phone, a phone-width column on a wide screen */
+#shell{height:100%;display:flex;justify-content:center}
+#app{position:relative;width:100%;max-width:440px;height:100%;background:var(--warm);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:600px){#shell{padding:20px 0}#app{border-radius:28px;height:min(900px,100%);box-shadow:0 20px 60px rgba(0,0,0,.45)}}
+.demo{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:4px 12px;padding-top:max(4px,env(safe-area-inset-top))}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.pad{padding:16px}
+
+/* Header */
+.top{background:var(--red);color:#fff;padding:12px 16px 14px}
+.top-row{display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:baseline;gap:8px;font-weight:900;font-size:22px;line-height:1}
+.logo .l{font-family:var(--num);font-weight:800;letter-spacing:.02em}
+.spacer{flex:1}
+.icon-btn{background:none;border:0;color:inherit;width:44px;height:44px;display:grid;place-items:center;border-radius:12px}
+.icon-btn svg{width:24px;height:24px}
+.where{display:flex;align-items:center;gap:8px;margin-top:10px;background:rgba(0,0,0,.16);border:0;color:#fff;border-radius:12px;padding:8px 12px;width:100%;text-align:start;min-height:48px}
+.where svg{width:22px;height:22px;flex:none}
+.where small{display:block;font-size:13px;opacity:.9}
+.where b{font-size:19px;font-weight:700;line-height:1.2}
+.search{margin-top:10px;display:flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border-radius:12px;padding:0 12px;min-height:48px}
+.search input{border:0;outline:0;flex:1;font-size:16px;background:none;min-height:46px}
+.search svg{width:20px;height:20px;color:var(--mid)}
+
+/* Bar title for inner screens */
+.bar{display:flex;align-items:center;gap:6px;background:#fff;border-bottom:1px solid var(--line);padding:6px 8px;min-height:56px}
+.bar h1{font-size:19px;margin:0;font-weight:700}
+html[dir=rtl] .back svg{transform:scaleX(-1)}
+
+/* Bottom navigation */
+nav.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{background:none;border:0;padding:8px 0 6px;display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--mid);position:relative;min-height:56px}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button[aria-current=page]{color:var(--deep);font-weight:700}
+.badge-dot{position:absolute;top:4px;inset-inline-start:calc(50% + 6px);background:var(--red);color:#fff;font:700 12px/18px var(--num);min-width:18px;height:18px;border-radius:9px;padding:0 4px}
+
+/* Sections */
+h2{font-size:20px;margin:20px 0 10px;line-height:1.3}
+.row-head{display:flex;align-items:baseline;justify-content:space-between}
+.link{background:none;border:0;color:var(--deep);font-weight:700;padding:8px 0;min-height:44px}
+.muted{color:var(--mid)}
+.small{font-size:14px}
+
+/* Offers carousel */
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 8px;margin:0 -16px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.promo{flex:0 0 86%;scroll-snap-align:center;background:var(--ink);color:#fff;border-radius:20px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;gap:10px;min-height:150px;border:0;text-align:start}
+.promo h3{margin:0 0 6px;font-size:22px;line-height:1.2;font-weight:900}
+.promo p{margin:0;font-size:14px;opacity:.9}
+.promo .tag{display:inline-block;background:var(--yellow);color:var(--ink);border-radius:8px;padding:2px 10px;font-weight:800;margin-top:10px;font-family:var(--num)}
+.promo.r{background:var(--red)}
+.promo.r p{opacity:1}
+.promo .art{width:96px;height:96px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.promo .art svg{width:64px;height:64px}
+
+/* Categories */
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cat{background:#fff;border:0;border-radius:16px;padding:10px 4px;display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:600;line-height:1.3;min-height:100px}
+.cat .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
+.cat .ic svg{width:34px;height:34px}
+
+/* Products */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#fff;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px;position:relative}
+.card .pic{border:0;border-radius:12px;aspect-ratio:4/3;display:grid;place-items:center;padding:0}
+.card .pic svg{width:56%;height:56%}
+.card .name{font-weight:600;font-size:15px;line-height:1.35;min-height:2.7em}
+.card .unit{font-size:13px;color:var(--mid)}
+.price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price .now{font:800 17px var(--num)}
+.price .was{font:500 13px var(--num);color:var(--mid);text-decoration:line-through}
+.off{position:absolute;top:14px;inset-inline-start:14px;background:var(--yellow);color:var(--ink);font:800 13px var(--num);border-radius:8px;padding:2px 8px}
+.add{margin-top:auto;background:var(--red);color:#fff;border:0;border-radius:12px;min-height:44px;font-size:19px;font-weight:700}
+.add:disabled{background:var(--line);color:var(--mid);font-size:16px}
+.stepper{margin-top:auto;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;background:var(--warm);border-radius:12px}
+.stepper button{background:#fff;border:1px solid var(--line);border-radius:12px;height:44px;font:700 22px var(--num);color:var(--deep)}
+.stepper span{text-align:center;font:800 17px var(--num)}
+
+/* Forms */
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px;margin-bottom:14px}
+.input{border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:50px;padding:10px 14px;font-size:16px;width:100%}
+.input:focus{border-color:var(--ink);outline:0}
+.phone{display:flex;direction:ltr;border:1.5px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.phone span{display:grid;place-items:center;padding:0 12px;background:var(--warm);font:700 16px var(--num);border-inline-end:1.5px solid var(--line)}
+.phone input{border:0;outline:0;flex:1;min-height:50px;padding:0 12px;font:600 18px var(--num);letter-spacing:.04em}
+.otp{font:800 28px var(--num);letter-spacing:.5em;text-align:center;direction:ltr}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;min-height:54px;font-size:19px;font-weight:700;background:var(--red);color:#fff}
+.btn.dark{background:var(--ink)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink);font-size:17px}
+.btn:disabled{background:var(--line);color:var(--mid)}
+.err{color:var(--deep);font-weight:600;font-size:15px;margin:-6px 0 12px}
+.note{background:#fff;border-radius:14px;padding:12px 14px;font-size:14px;border:1.5px dashed var(--line)}
+
+/* Panels */
+.panel{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px}
+.panel h3{margin:0 0 10px;font-size:17px}
+.sum{display:grid;gap:6px}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum .total{border-top:1px solid var(--line);padding-top:8px;margin-top:4px;font-weight:800;font-size:18px}
+.choice{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;background:#fff;width:100%;text-align:start;min-height:56px}
+.choice[aria-checked=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.choice .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--mid);flex:none;display:grid;place-items:center}
+.choice[aria-checked=true] .dot{border-color:var(--ink)}
+.choice[aria-checked=true] .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.choice b{display:block;font-size:16px}
+.choice small{display:block;color:var(--mid);font-size:13px}
+.pm{font:700 13px var(--num);border:1px solid var(--line);border-radius:6px;padding:2px 6px;margin-inline-start:auto;white-space:nowrap}
+.progress{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0 4px}
+.progress i{display:block;height:100%;background:var(--green);border-radius:5px}
+.progress.warn i{background:var(--red)}
+
+/* Cart lines */
+.line{display:grid;grid-template-columns:56px minmax(0,1fr) 132px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.line .pic{width:56px;height:56px;border-radius:12px;display:grid;place-items:center}
+.line .pic svg{width:34px;height:34px}
+.line .stepper{margin:0}
+
+/* Zone diagram */
+.map{background:#fff;border-radius:18px;padding:8px;position:relative}
+.map svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.map .cap{font-size:13px;color:var(--mid);text-align:center;padding:4px 0 2px}
+.d{cursor:pointer}
+.d circle{transition:r .15s}
+.zone-card{background:var(--ink);color:#fff;border-radius:18px;padding:16px;margin-top:12px}
+.zone-card h3{margin:0;font-size:22px;font-weight:900}
+.zone-card .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.zone-card .kv div{background:rgba(255,255,255,.08);border-radius:12px;padding:8px}
+.zone-card .kv small{display:block;font-size:13px;opacity:.8}
+.zone-card .kv b{font:800 16px var(--num)}
+.zone-card.out{background:#fff;color:var(--ink);border:2px solid var(--deep)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;min-height:44px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* Sheet & gateway */
+.scrim{position:absolute;inset:0;background:rgba(27,29,33,.55);display:flex;align-items:flex-end;z-index:20}
+.sheet{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));max-height:92%;overflow-y:auto}
+.grip{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sheet .pic{border-radius:16px;aspect-ratio:16/9;display:grid;place-items:center;margin-bottom:12px}
+.sheet .pic svg{width:30%;height:60%}
+.gw{border:2px solid var(--ink);border-radius:16px;padding:16px;text-align:center}
+.gw .amt{font:800 34px var(--num);margin:6px 0}
+.gw-test{background:var(--yellow);color:var(--ink);font-weight:800;border-radius:8px;padding:4px 10px;display:inline-block;font-size:14px}
+.spin{width:40px;height:40px;border:4px solid var(--line);border-top-color:var(--red);border-radius:50%;margin:16px auto;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* Tracking */
+.hero-ok{background:var(--green);color:#fff;border-radius:20px;padding:18px;text-align:center}
+.hero-ok h2{margin:6px 0 4px;font-size:24px;font-weight:900}
+.hero-ok svg{width:56px;height:56px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding-bottom:16px;position:relative}
+.steps li::before{content:"";position:absolute;inset-inline-start:15px;top:30px;bottom:0;width:2px;background:var(--line)}
+.steps li:last-child::before{display:none}
+.steps .s{width:32px;height:32px;border-radius:50%;background:var(--line);display:grid;place-items:center;color:#fff;font:700 14px var(--num);z-index:1}
+.steps li.done .s{background:var(--green)}
+.steps li.now .s{background:var(--red);box-shadow:0 0 0 5px rgba(255,49,49,.2)}
+.steps li.done::before{background:var(--green)}
+.steps b{display:block}
+.steps small{color:var(--mid);font-size:13px}
+.order-row{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;width:100%;border:0;text-align:start}
+.pill{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.pill.go{background:#FFE3E3;color:var(--deep)}
+.pill.ok{background:#E3F4EA;color:var(--green-t)}
+
+/* Welcome */
+.welcome{flex:1;display:flex;flex-direction:column;background:var(--red);color:#fff;overflow-y:auto}
+.welcome .art{flex:1;display:grid;place-items:center;padding:24px 16px 0;min-height:260px}
+.welcome .art svg{width:min(320px,86%);height:auto}
+.welcome .txt{padding:8px 24px 24px}
+.welcome h1{font-size:40px;line-height:1.05;font-weight:900;margin:0 0 8px}
+.welcome p{margin:0 0 18px;font-size:17px}
+.welcome .btn{background:#fff;color:var(--ink)}
+.welcome .lang{background:none;border:1.5px solid #fff;color:#fff;border-radius:10px;min-height:44px;padding:0 14px;font-weight:700}
+.toast{position:absolute;left:16px;right:16px;bottom:76px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px;z-index:30;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.empty{text-align:center;padding:40px 16px;color:var(--mid)}
+.empty svg{width:80px;height:80px;color:var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="shell"><div id="app" aria-live="polite"><div class="demo">نسخة تجريبية · بيانات وأسعار وهمية · لا يتم أي دفع حقيقي</div><main><div class="pad">جارٍ التحميل…</div></main></div></div>
+<script>
+{
+/* ── Icons (inline SVG, no external images) ── */
+const I = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+  cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>',
+  bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>',
+};
+/* Category art: simple flat drawings, one light direction (top-left) */
+const ART = {
+  fresh:'<svg viewBox="0 0 64 64"><path d="M32 18c-4-6-12-6-16 0-6 9-2 30 8 34 3 1 5 0 8-1 3 1 5 2 8 1 10-4 14-25 8-34-4-6-12-6-16 0z" fill="#FF3131"/><path d="M40 20c6 1 9 9 6 20-2 7-6 11-11 12 6-5 9-21 5-32z" fill="#B3121B"/><path d="M32 18c0-6 3-10 8-12" stroke="#1B1D21" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 12c6-6 14-4 16 0-6 4-12 4-16 0z" fill="#1F9D57"/><ellipse cx="22" cy="28" rx="3" ry="6" fill="#fff" opacity=".45"/></svg>',
+  dairy:'<svg viewBox="0 0 64 64"><path d="M20 20l6-10h12l6 10v34H20z" fill="#fff" stroke="#1B1D21" stroke-width="2.5" stroke-linejoin="round"/><path d="M44 20v34h-6V20l-6-10h6z" fill="#E6E4E0"/><rect x="20" y="30" width="24" height="14" fill="#2E7BD6"/><path d="M26 37c2-3 4-3 6 0s4 3 6 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M20 20h24" stroke="#1B1D21" stroke-width="2.5"/></svg>',
+  bakery:'<svg viewBox="0 0 64 64"><path d="M10 34c0-12 10-18 22-18s22 6 22 18c0 3-2 5-5 5v11H15V39c-3 0-5-2-5-5z" fill="#E9A54B"/><path d="M49 39v11H40c5-3 7-7 7-11z" fill="#C7812C"/><path d="M22 24l4 8M32 22l2 9M42 24l-1 8" stroke="#C7812C" stroke-width="3" stroke-linecap="round"/><path d="M14 30c2-6 8-10 16-10" stroke="#F6CF8E" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+  meat:'<svg viewBox="0 0 64 64"><path d="M38 12c10 0 16 8 14 18-2 9-11 14-19 12l-9 9a5 5 0 1 1-7-7l9-9c-2-8 3-17 12-23z" fill="#C8553D"/><path d="M50 26c-2 8-10 12-17 11 8-3 13-8 17-11z" fill="#9E3B28"/><circle cx="17" cy="47" r="5" fill="#fff" stroke="#1B1D21" stroke-width="2"/><path d="M36 18c5-2 10 0 12 4" stroke="#E98A73" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+  drinks:'<svg viewBox="0 0 64 64"><path d="M27 6h10v8c6 4 8 9 8 15v25a4 4 0 0 1-4 4H23a4 4 0 0 1-4-4V29c0-6 2-11 8-15z" fill="#7CC4E8"/><path d="M45 29v25a4 4 0 0 1-4 4h-4a4 4 0 0 0 4-4V29c0-6-2-11-8-15V6h4v8c6 4 8 9 8 15z" fill="#4FA3CF"/><rect x="26" y="3" width="12" height="6" rx="2" fill="#1B1D21"/><rect x="19" y="32" width="26" height="12" fill="#FF3131"/><path d="M24 22c1-3 3-5 5-6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/></svg>',
+  pantry:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="14" rx="16" ry="5" fill="#C9CCD1"/><path d="M16 14v36c0 3 7 5 16 5s16-2 16-5V14c0 3-7 5-16 5s-16-2-16-5z" fill="#E6E4E0"/><path d="M40 18c5-1 8-2 8-4v36c0 2-3 4-8 5z" fill="#C9CCD1"/><path d="M16 26c0 3 7 5 16 5s16-2 16-5v14c0 3-7 5-16 5s-16-2-16-5z" fill="#1F9D57"/><path d="M21 31v10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></svg>',
+  clean:'<svg viewBox="0 0 64 64"><path d="M24 22h16l4 10v22a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V32z" fill="#9B6BDE"/><path d="M40 22l4 10v22a4 4 0 0 1-4 4h-5a4 4 0 0 0 4-4V32l-4-10z" fill="#7A49C2"/><path d="M26 22V12h14l6 4v4H34v2" fill="#1B1D21"/><rect x="24" y="36" width="16" height="12" rx="2" fill="#fff"/><path d="M50 12l4-2M50 17h5M50 22l4 2" stroke="#1B1D21" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  snacks:'<svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="20" fill="#D99A4E"/><path d="M52 34a20 20 0 0 1-20 20c8-4 13-11 13-20s-5-16-13-20a20 20 0 0 1 20 20z" fill="#B97B34"/><circle cx="25" cy="28" r="3" fill="#5B3518"/><circle cx="36" cy="25" r="2.5" fill="#5B3518"/><circle cx="38" cy="38" r="3" fill="#5B3518"/><circle cx="26" cy="41" r="2.5" fill="#5B3518"/><path d="M20 24c2-4 6-7 10-8" stroke="#F0C48A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+};
+const CATS = [
+  {id:'fresh',ar:'خضار وفواكه',en:'Fruit & veg',bg:'#FFE8E5'},
+  {id:'dairy',ar:'ألبان وبيض',en:'Dairy & eggs',bg:'#E7F0FB'},
+  {id:'bakery',ar:'مخبوزات',en:'Bakery',bg:'#FBF0DF'},
+  {id:'meat',ar:'لحوم ودواجن',en:'Meat & poultry',bg:'#F8E4DF'},
+  {id:'drinks',ar:'مشروبات',en:'Drinks',bg:'#E4F3FA'},
+  {id:'pantry',ar:'أرز ومعلبات',en:'Rice & pantry',bg:'#E6F4EC'},
+  {id:'clean',ar:'منظفات',en:'Cleaning',bg:'#F0E9FA'},
+  {id:'snacks',ar:'سناكات',en:'Snacks',bg:'#F8EEDF'},
+];
+/* Demo catalogue: prices in halalas, VAT included */
+const P = [
+  ['p1','fresh','طماطم محلية','Local tomatoes','1 كجم','1 kg',595,750],
+  ['p2','fresh','موز','Bananas','1 كجم','1 kg',795],
+  ['p3','fresh','تفاح أحمر','Red apples','1 كجم','1 kg',995,1295],
+  ['p4','fresh','خيار','Cucumbers','1 كجم','1 kg',450],
+  ['p5','fresh','بطاطس','Potatoes','2 كجم','2 kg',890],
+  ['p6','dairy','حليب طازج كامل الدسم','Fresh full-fat milk','2 لتر','2 L',1150],
+  ['p7','dairy','لبن','Laban','1.75 لتر','1.75 L',899,1050],
+  ['p8','dairy','بيض أبيض','White eggs','30 حبة','30 pcs',2195],
+  ['p9','dairy','جبنة شيدر شرائح','Cheddar slices','400 جم','400 g',1495],
+  ['p10','bakery','خبز صامولي','Samoli bread','6 حبات','6 pcs',300],
+  ['p11','bakery','خبز توست أبيض','White toast bread','600 جم','600 g',595],
+  ['p12','bakery','كرواسون زبدة','Butter croissants','4 حبات','4 pcs',1250,1500],
+  ['p13','meat','دجاج كامل طازج','Fresh whole chicken','1.1 كجم','1.1 kg',2095],
+  ['p14','meat','لحم غنم مفروم','Minced lamb','500 جم','500 g',3495,3995],
+  ['p15','meat','صدور دجاج','Chicken breasts','1 كجم','1 kg',3295],
+  ['p16','drinks','مياه شرب','Drinking water','12 × 330 مل','12 × 330 ml',650],
+  ['p17','drinks','عصير برتقال طازج','Fresh orange juice','1.4 لتر','1.4 L',1195,1395],
+  ['p18','drinks','قهوة عربية','Arabic coffee','500 جم','500 g',4500],
+  ['p19','pantry','أرز بسمتي','Basmati rice','5 كجم','5 kg',5495,6495],
+  ['p20','pantry','زيت دوار الشمس','Sunflower oil','1.5 لتر','1.5 L',1795],
+  ['p21','pantry','فول مدمس','Fava beans','400 جم','400 g',350],
+  ['p22','pantry','معكرونة','Pasta','500 جم','500 g',495],
+  ['p23','clean','سائل غسيل صحون','Dish soap','1 لتر','1 L',995],
+  ['p24','clean','مسحوق غسيل','Laundry powder','2.5 كجم','2.5 kg',3295,3895],
+  ['p25','clean','مناديل','Tissues','5 علب','5 boxes',1595],
+  ['p26','snacks','بسكويت شوكولاتة','Chocolate biscuits','12 حبة','12 pcs',995],
+  ['p27','snacks','مكسرات مشكلة','Mixed nuts','300 جم','300 g',2495,2895],
+  ['p28','snacks','رقائق بطاطس','Potato chips','6 أكياس','6 bags',1095],
+].map(([id,cat,ar,en,uAr,uEn,price,was])=>({id,cat,ar,en,uAr,uEn,price,was:was||null}));
+const byId = Object.fromEntries(P.map(p=>[p.id,p]));
+
+/* Demo branches and districts (not real locations). x/y are positions on the schematic diagram. */
+const BR = [
+  {id:'b1',ar:'فودينج | الريان',en:'FOODNG | Al Rayyan',x:305,y:78},
+  {id:'b2',ar:'فودينج | الصفراء',en:'FOODNG | Al Safra',x:152,y:126},
+  {id:'b3',ar:'فودينج | الخليج',en:'FOODNG | Al Khaleej',x:318,y:196},
+  {id:'b4',ar:'فودينج | النهضة',en:'FOODNG | Al Nahda',x:120,y:262},
+  {id:'b5',ar:'فودينج | الإسكان',en:'FOODNG | Al Iskan',x:250,y:286},
+  {id:'b6',ar:'فودينج | الفايزية',en:'FOODNG | Al Fayziyah',x:212,y:212},
+];
+const D = [
+  {id:'rayyan',ar:'الريان',en:'Al Rayyan',x:262,y:66,b:'b1',ring:1},
+  {id:'akhdar',ar:'الأخضر',en:'Al Akhdar',x:318,y:118,b:'b1',ring:1},
+  {id:'safra',ar:'الصفراء',en:'Al Safra',x:110,y:100,b:'b2',ring:1},
+  {id:'shimas',ar:'الشماس',en:'Al Shimas',x:62,y:150,b:'b2',ring:2},
+  {id:'khaleej',ar:'الخليج',en:'Al Khaleej',x:336,y:236,b:'b3',ring:1},
+  {id:'rehab',ar:'الرحاب',en:'Al Rehab',x:360,y:170,b:'b3',ring:2},
+  {id:'nahda',ar:'النهضة',en:'Al Nahda',x:70,y:270,b:'b4',ring:1},
+  {id:'salmiya',ar:'السالمية',en:'Al Salmiya',x:120,y:310,b:'b4',ring:2},
+  {id:'iskan',ar:'الإسكان',en:'Al Iskan',x:236,y:330,b:'b5',ring:1},
+  {id:'rabwa',ar:'الربوة',en:'Al Rabwa',x:290,y:290,b:'b5',ring:2},
+  {id:'fayziya',ar:'الفايزية',en:'Al Fayziyah',x:180,y:206,b:'b6',ring:1},
+  {id:'muntazah',ar:'المنتزه',en:'Al Muntazah',x:220,y:150,b:'b6',ring:1},
+  {id:'hilaliya',ar:'الهلالية',en:'Al Hilaliya',x:36,y:356,b:null,ring:0},
+  {id:'naqaa',ar:'النقع',en:'Al Naqaa',x:390,y:350,b:null,ring:0},
+];
+const byD = Object.fromEntries(D.map(d=>[d.id,d]));
+const byB = Object.fromEntries(BR.map(b=>[b.id,b]));
+const RULES = {minOrder:5000, freeOver:15000, fee:{1:900,2:1400}, eta:{1:'35–50',2:'50–70'}, vat:0.15};
+
+/* ── Text ── */
+const T = {
+ ar:{demo:'نسخة تجريبية · بيانات وأسعار وهمية · لا يتم أي دفع حقيقي',welcomeT:'بقالتك تصل إلى بابك',welcomeP:'تسوّق احتياجاتك من أقرب فرع فودينج إليك، وتابع طلبك حتى يصل.',start:'ابدأ التسوق',lang:'English',
+  where:'التوصيل إلى',pick:'اختر منطقتك',locT:'أين نوصل طلبك؟',locP:'اختر حيّك من المخطط أو من القائمة. نوجّه طلبك تلقائيًا إلى أقرب فرع يخدمه.',diagram:'مخطط توضيحي للمناطق والفروع التجريبية — ليس خريطة حقيقية',branchKey:'فرع',branch:'الفرع',fee:'التوصيل',eta:'الوقت',min:'دقيقة',confirmLoc:'التوصيل إلى هذا الحي',outT:'خارج نطاق التوصيل حاليًا',outP:'لا يغطي أي فرع هذا الحي بعد. يمكنك اختيار حي قريب أو الاستلام من الفرع.',pickup:'استلام من أقرب فرع',searchD:'ابحث عن حيّك',zone1:'نطاق قريب',zone2:'نطاق أبعد',
+  search:'ابحث عن منتج',offers:'عروض الأسبوع',cats:'الأقسام',popular:'الأكثر طلبًا',all:'عرض الكل',add:'أضف',home:'الرئيسية',catsTab:'الأقسام',cartTab:'السلة',orders:'طلباتي',account:'حسابي',
+  promo1:'خصم على الخضار والفواكه',promo1p:'أسعار مخفّضة على منتجات مختارة هذا الأسبوع',promo2:'توصيل مجاني',promo2p:'للطلبات فوق 150 ر.س',promo3:'أرز بسمتي 5 كجم',promo3p:'بسعر العرض لفترة محدودة',
+  cart:'السلة',emptyCart:'سلتك فارغة',browse:'تصفّح المنتجات',subtotal:'المنتجات',delivery:'التوصيل',free:'مجاني',total:'الإجمالي',vatIncl:'شامل ضريبة القيمة المضافة 15%:',minNeed:'أضف بقيمة {x} للوصول إلى الحد الأدنى للطلب',freeNeed:'أضف بقيمة {x} لتحصل على توصيل مجاني',freeGot:'طلبك مؤهل للتوصيل المجاني',checkout:'إتمام الطلب',
+  loginT:'سجّل الدخول برقم جوالك',loginP:'نرسل لك رمز تحقق. في هذه النسخة لا تصل رسالة: الرمز التجريبي هو 1234.',phone:'رقم الجوال',sendCode:'إرسال الرمز',codeT:'أدخل رمز التحقق',codeP:'أرسلنا الرمز إلى',code:'الرمز',verify:'تأكيد',badPhone:'أدخل رقم جوال سعودي صحيح يبدأ بـ 5',badCode:'الرمز غير صحيح. الرمز التجريبي 1234',
+  coT:'إتمام الطلب',addr:'عنوان التوصيل',street:'الشارع ورقم المبنى',notes:'ملاحظات للمندوب (اختياري)',change:'تغيير',slot:'وقت التوصيل',asap:'أسرع وقت',asapS:'خلال {x} دقيقة',sched:'موعد محدد',payT:'طريقة الدفع',cod:'الدفع عند الاستلام',codS:'نقدًا أو بالشبكة عند وصول الطلب',card:'بطاقة ائتمانية',cardS:'فيزا أو ماستركارد',mada:'مدى',madaS:'بطاقة مدى البنكية',apple:'Apple Pay',appleS:'من جهازك',stc:'STC Pay',stcS:'محفظة STC Pay',place:'تأكيد الطلب ودفع {x}',placeCod:'تأكيد الطلب',needStreet:'أدخل الشارع ورقم المبنى',orderSum:'ملخص الطلب',items:'{x} منتجات',
+  gwT:'بوابة الدفع',gwTest:'وضع تجريبي — لا يُخصم أي مبلغ',gwP:'في التطبيق الحقيقي تفتح هنا صفحة مزوّد الدفع المرخّص، ويُدخل العميل بياناته لديه، ولا يرى التطبيق بيانات البطاقة.',gwOk:'محاكاة دفع ناجح',gwFail:'محاكاة رفض الدفع',gwCancel:'إلغاء',gwWait:'جارٍ التحقق من الدفع…',payFailed:'رُفض الدفع. لم يُنشأ الطلب. جرّب طريقة أخرى أو أعد المحاولة.',
+  okT:'تم استلام طلبك',okP:'رقم الطلب',trackT:'حالة الطلب',st0:'تم استلام الطلب',st1:'جارٍ تجهيز الطلب',st2:'الطلب جاهز',st3:'المندوب في الطريق',st4:'تم التوصيل',st0s:'أُرسل إلى',st1s:'نجهّز منتجاتك ونتحقق من توفرها',st2s:'بانتظار المندوب',st2p:'جاهز للاستلام من الفرع',st3s:'سيصل خلال دقائق',st4s:'بالهناء والعافية',paid:'مدفوع',payOnDel:'الدفع عند الاستلام',backHome:'متابعة التسوق',noOrders:'لا توجد طلبات بعد',order:'طلب',
+  accT:'حسابي',guest:'زائر',signIn:'تسجيل الدخول',signOut:'تسجيل الخروج',myArea:'منطقة التوصيل',language:'اللغة',reset:'إعادة ضبط النسخة التجريبية',resetDone:'تمت إعادة الضبط',about:'عن هذه النسخة',aboutP:'نموذج تفاعلي لتطبيق عملاء فودينج للتجربة. الفروع والأحياء المعروضة ستة فروع تجريبية؛ التشغيل الفعلي 16 فرعًا في بريدة ستُضاف من بيانات الإدارة. الأسعار والمنتجات للتوضيح. الدفع محاكاة فقط إلى أن يُربط مزوّد دفع مرخّص.',
+  added:'أُضيف إلى السلة',unitPrice:'السعر',back:'رجوع',inCart:'في السلة',close:'إغلاق',today:'اليوم',tomorrow:'غدًا',sar:'ر.س',results:'نتائج البحث',noResults:'لا توجد نتائج'},
+ en:{demo:'Demo version · sample data and prices · no real payment',welcomeT:'Your groceries, at your door',welcomeP:'Shop from the FOODNG branch nearest to you and follow your order until it arrives.',start:'Start shopping',lang:'العربية',
+  where:'Deliver to',pick:'Choose your area',locT:'Where should we deliver?',locP:'Pick your district on the diagram or in the list. Your order goes automatically to the nearest branch that serves it.',diagram:'Schematic of demo areas and branches — not a real map',branchKey:'Branch',branch:'Branch',fee:'Delivery',eta:'Time',min:'min',confirmLoc:'Deliver to this district',outT:'Outside the delivery area for now',outP:'No branch covers this district yet. Pick a nearby district or collect from a branch.',pickup:'Collect from nearest branch',searchD:'Search your district',zone1:'Near zone',zone2:'Outer zone',
+  search:'Search products',offers:'This week’s offers',cats:'Categories',popular:'Most ordered',all:'See all',add:'Add',home:'Home',catsTab:'Categories',cartTab:'Cart',orders:'Orders',account:'Account',
+  promo1:'Fruit & veg deals',promo1p:'Lower prices on selected items this week',promo2:'Free delivery',promo2p:'On orders over SAR 150',promo3:'Basmati rice 5 kg',promo3p:'Offer price for a limited time',
+  cart:'Cart',emptyCart:'Your cart is empty',browse:'Browse products',subtotal:'Items',delivery:'Delivery',free:'Free',total:'Total',vatIncl:'Includes 15% VAT:',minNeed:'Add {x} more to reach the minimum order',freeNeed:'Add {x} more for free delivery',freeGot:'Your order gets free delivery',checkout:'Checkout',
+  loginT:'Sign in with your mobile number',loginP:'We send you a code. In this demo no SMS is sent: the demo code is 1234.',phone:'Mobile number',sendCode:'Send code',codeT:'Enter the code',codeP:'We sent the code to',code:'Code',verify:'Confirm',badPhone:'Enter a valid Saudi mobile number starting with 5',badCode:'Wrong code. The demo code is 1234',
+  coT:'Checkout',addr:'Delivery address',street:'Street and building number',notes:'Notes for the driver (optional)',change:'Change',slot:'Delivery time',asap:'As soon as possible',asapS:'Within {x} minutes',sched:'Scheduled',payT:'Payment method',cod:'Pay on receipt',codS:'Cash or card when you receive the order',card:'Credit card',cardS:'Visa or Mastercard',mada:'mada',madaS:'mada bank card',apple:'Apple Pay',appleS:'From your device',stc:'STC Pay',stcS:'STC Pay wallet',place:'Place order and pay {x}',placeCod:'Place order',needStreet:'Enter the street and building number',orderSum:'Order summary',items:'{x} items',
+  gwT:'Payment gateway',gwTest:'Test mode — nothing is charged',gwP:'In the real app the licensed payment provider’s page opens here; the customer enters card details there and the app never sees them.',gwOk:'Simulate successful payment',gwFail:'Simulate declined payment',gwCancel:'Cancel',gwWait:'Checking payment…',payFailed:'Payment declined. No order was created. Try another method or try again.',
+  okT:'Order received',okP:'Order number',trackT:'Order status',st0:'Order received',st1:'Preparing your order',st2:'Order ready',st3:'Driver on the way',st4:'Delivered',st0s:'Sent to',st1s:'Picking your items and checking stock',st2s:'Waiting for the driver',st2p:'Ready to collect at the branch',st3s:'Arriving in a few minutes',st4s:'Enjoy!',paid:'Paid',payOnDel:'Pay on receipt',backHome:'Keep shopping',noOrders:'No orders yet',order:'Order',
+  accT:'Account',guest:'Guest',signIn:'Sign in',signOut:'Sign out',myArea:'Delivery area',language:'Language',reset:'Reset the demo',resetDone:'Demo reset',about:'About this demo',aboutP:'An interactive prototype of the FOODNG customer app. It shows six demo branches; the real 16 Buraydah branches will come from management’s data. Products and prices are illustrative. Payment is simulated until a licensed payment provider is connected.',
+  added:'Added to cart',unitPrice:'Price',back:'Back',inCart:'In cart',close:'Close',today:'Today',tomorrow:'Tomorrow',sar:'SAR',results:'Search results',noResults:'No results'},
+};
+
+/* ── State (kept in this browser only) ── */
+const KEY = 'foodng.proto.v1';
+const fresh = () => ({lang:'ar',screen:'welcome',stack:[],district:null,mode:'delivery',cart:{},user:null,phone:'',otpFor:null,cat:null,q:'',street:'',notes:'',slot:'asap',sched:null,pay:'mada',orders:[],sheet:null,gw:null,error:null,orderId:null});
+let S = fresh();
+try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) S = {...S, ...saved, sheet:null, gw:null, error:null}; } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({...S, sheet:null, gw:null})); } catch {} };
+
+const app = document.getElementById('app');
+const t = (k, x) => (T[S.lang][k] ?? k).replace('{x}', x ?? '');
+const nm = o => S.lang === 'ar' ? o.ar : o.en;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = h => { const v = (h/100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); return `<span class="num">${S.lang==='ar' ? v+' ر.س' : 'SAR '+v}</span>`; };
+const cartCount = () => Object.values(S.cart).reduce((a,b)=>a+b,0);
+const subtotal = () => Object.entries(S.cart).reduce((a,[id,q])=>a+byId[id].price*q,0);
+const dist = () => S.district ? byD[S.district] : null;
+const fee = () => { const d = dist(); if (!d || S.mode==='pickup') return 0; return subtotal() >= RULES.freeOver ? 0 : RULES.fee[d.ring]; };
+const total = () => subtotal() + fee();
+const vatOf = h => Math.round(h - h/(1+RULES.vat));
+
+/* ── Navigation ── */
+const go = (screen, extra={}) => { S.stack.push(S.screen); Object.assign(S, extra, {screen}); S.error=null; render(); app.querySelector('main')?.scrollTo(0,0); };
+const back = () => { S.screen = S.stack.pop() || 'home'; S.error=null; render(); };
+const tab = s => { S.stack=[]; S.screen=s; S.error=null; render(); };
+
+/* ── Pieces ── */
+const pic = (p, cls='pic') => { const c = CATS.find(c=>c.id===p.cat); return `<button class="${cls}" style="background:${c.bg}" data-a="open" data-id="${p.id}" aria-label="${esc(nm(p))}">${ART[p.cat]}</button>`; };
+const stepper = id => `<div class="stepper"><button data-a="dec" data-id="${id}" aria-label="−">−</button><span>${S.cart[id]}</span><button data-a="inc" data-id="${id}" aria-label="+">+</button></div>`;
+const card = p => `<div class="card">${p.was?`<span class="off">-${Math.round(100-p.price*100/p.was)}%</span>`:''}${pic(p)}
+  <div class="name">${esc(nm(p))}</div><div class="unit">${esc(S.lang==='ar'?p.uAr:p.uEn)}</div>
+  <div class="price"><span class="now">${money(p.price)}</span>${p.was?`<span class="was">${money(p.was)}</span>`:''}</div>
+  ${S.cart[p.id] ? stepper(p.id) : `<button class="add" data-a="inc" data-id="${p.id}">${t('add')}</button>`}</div>`;
+const bar = title => `<div class="bar"><button class="icon-btn back" data-a="back" aria-label="${t('back')}">${I.back}</button><h1>${esc(title)}</h1></div>`;
+const tabs = () => { const it=[['home','home',I.home],['cats','catsTab',I.grid],['cart','cartTab',I.cart],['orders','orders',I.bag],['account','account',I.user]];
+  const cur = {home:'home',cats:'cats',category:'cats',search:'home',cart:'cart',orders:'orders',track:'orders',account:'account'}[S.screen];
+  return `<nav class="tabs">${it.map(([s,k,ic])=>`<button data-a="tab" data-s="${s}" ${cur===s?'aria-current="page"':''}>${ic}<span>${t(k)}</span>${s==='cart'&&cartCount()?`<span class="badge-dot">${cartCount()}</span>`:''}</button>`).join('')}</nav>`; };
+const whereBtn = () => { const d = dist(); return `<button class="where" data-a="loc">${I.pin}<span style="flex:1"><small>${t('where')}</small><b>${d ? esc(nm(d)) + (S.mode==='pickup'?' · '+t('pickup'):'') : t('pick')}</b></span>${I.down}</button>`; };
+
+/* ── Screens ── */
+const V = {};
+V.welcome = () => `<div class="welcome"><div class="pad" style="display:flex;justify-content:space-between;align-items:center"><span class="logo"><span>فودينج</span><span class="l">FOODNG</span></span><button class="lang" data-a="lang">${t('lang')}</button></div>
+  <div class="art"><svg viewBox="0 0 320 240" aria-hidden="true">
+    <ellipse cx="160" cy="214" rx="130" ry="14" fill="#B3121B" opacity=".55"/>
+    <path d="M70 96h180l-18 108a10 10 0 0 1-10 8H98a10 10 0 0 1-10-8z" fill="#fff"/>
+    <path d="M250 96l-18 108a10 10 0 0 1-10 8h-26c6 0 10-4 11-8l16-108z" fill="#E6E4E0"/>
+    <path d="M112 96c0-30 20-50 48-50s48 20 48 50" stroke="#1B1D21" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <g transform="translate(78 30) scale(1.3)">${ART.bakery.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
+    <g transform="translate(150 16) scale(1.25)">${ART.drinks.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
+    <g transform="translate(190 46) scale(1.05)">${ART.fresh.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>
+    <rect x="96" y="128" width="128" height="40" rx="8" fill="#FF3131"/>
+    <text x="160" y="155" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="22" fill="#fff">FOODNG</text>
+  </svg></div>
+  <div class="txt"><h1>${t('welcomeT')}</h1><p>${t('welcomeP')}</p><button class="btn" data-a="start">${t('start')}</button></div></div>`;
+
+V.location = () => {
+  const d = dist();
+  const near = id => D.filter(x=>x.b===id);
+  const svg = `<svg viewBox="0 0 420 390" role="img" aria-label="${t('diagram')}">
+    <rect x="4" y="4" width="412" height="382" rx="16" fill="#F7F4EF"/>
+    ${D.filter(x=>x.b).map(x=>`<line x1="${x.x}" y1="${x.y}" x2="${byB[x.b].x}" y2="${byB[x.b].y}" stroke="${S.district===x.id?'#FF3131':'#E6E4E0'}" stroke-width="${S.district===x.id?3:2}" stroke-dasharray="${x.ring===2?'5 5':'0'}"/>`).join('')}
+    ${BR.map(b=>`<g><rect x="${b.x-9}" y="${b.y-9}" width="18" height="18" rx="4" fill="#1B1D21"/><path d="M${b.x-4} ${b.y+1}l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/></g>`).join('')}
+    ${D.map(x=>{const on=S.district===x.id; const out=!x.b; return `<g class="d" data-a="dist" data-id="${x.id}" tabindex="0" role="button" aria-pressed="${on}">
+      <circle cx="${x.x}" cy="${x.y}" r="${on?18:14}" fill="${out?'#fff':on?'#FF3131':'#fff'}" stroke="${out?'#6B6E75':on?'#B3121B':'#1B1D21'}" stroke-width="2.5" stroke-dasharray="${out?'4 3':'0'}"/>
+      <text x="${x.x}" y="${x.y+(x.y>340?-24:34)}" text-anchor="middle" font-family="Cairo,sans-serif" font-size="18" font-weight="${on?900:700}" fill="${out?'#6B6E75':'#1B1D21'}">${esc(nm(x))}</text></g>`;}).join('')}
+  </svg>`;
+  let info = '';
+  if (d && d.b) { const b = byB[d.b];
+    info = `<div class="zone-card"><small style="opacity:.8">${t(d.ring===1?'zone1':'zone2')}</small><h3>${esc(nm(d))}</h3>
+      <div class="kv"><div><small>${t('branch')}</small><b style="font-family:var(--ar);font-size:14px">${esc(nm(b))}</b></div><div><small>${t('fee')}</small><b>${money(RULES.fee[d.ring])}</b></div><div><small>${t('eta')}</small><b>${RULES.eta[d.ring]} ${t('min')}</b></div></div>
+      <button class="btn" data-a="setloc" data-mode="delivery">${t('confirmLoc')}</button></div>`;
+  } else if (d) { const nb = BR.reduce((a,b)=>Math.hypot(b.x-d.x,b.y-d.y)<Math.hypot(a.x-d.x,a.y-d.y)?b:a);
+    info = `<div class="zone-card out"><h3 style="color:var(--deep)">${t('outT')}</h3><p style="margin:6px 0 12px">${t('outP')}</p>
+      <button class="btn ghost" data-a="setloc" data-mode="pickup" data-b="${nb.id}">${t('pickup')}: ${esc(nm(nb))}</button></div>`;
+  }
+  const q = S.q.trim();
+  const list = D.filter(x=>!q || x.ar.includes(q) || x.en.toLowerCase().includes(q.toLowerCase()));
+  return `${S.stack.length?bar(t('locT')):`<div class="bar"><h1 style="padding:0 8px">${t('locT')}</h1></div>`}<main><div class="pad">
+    <p class="muted" style="margin:0 0 12px">${t('locP')}</p>
+    <div class="map">${svg}<div class="cap"><svg viewBox="0 0 18 18" width="14" height="14" style="vertical-align:-2px"><rect width="18" height="18" rx="4" fill="#1B1D21"/></svg> ${t('branchKey')} · ${t('diagram')}</div></div>${info}
+    <h2>${t('searchD')}</h2><div class="search" style="border:1.5px solid var(--line)">${I.search}<input id="dq" value="${esc(S.q)}" placeholder="${t('searchD')}" aria-label="${t('searchD')}"></div>
+    <div class="chips" style="margin-top:12px">${list.map(x=>`<button class="chip" data-a="dist" data-id="${x.id}" aria-pressed="${S.district===x.id}">${esc(nm(x))}</button>`).join('')}</div>
+  </div></main>`;
+};
+
+V.home = () => `<div class="top"><div class="top-row"><span class="logo"><span>فودينج</span><span class="l">FOODNG</span></span><span class="spacer"></span><button class="icon-btn" data-a="lang" aria-label="${t('lang')}" style="font-weight:700;font-size:15px;width:auto;padding:0 8px">${t('lang')}</button></div>
+  ${whereBtn()}<label class="search">${I.search}<input id="q" value="${esc(S.q)}" placeholder="${t('search')}" aria-label="${t('search')}" enterkeyhint="search"></label></div>
+  <main><div class="pad">
+   <h2 style="margin-top:4px">${t('offers')}</h2>
+   <div class="rail">
+     <button class="promo r" data-a="cat" data-c="fresh"><div><h3>${t('promo1')}</h3><p>${t('promo1p')}</p><span class="tag">-20%</span></div><div class="art">${ART.fresh}</div></button>
+     <button class="promo" data-a="tab" data-s="cart"><div><h3>${t('promo2')}</h3><p>${t('promo2p')}</p><span class="tag">150+</span></div><div class="art">${I.bag.replace('stroke="currentColor"','stroke="#fff"')}</div></button>
+     <button class="promo r" data-a="open" data-id="p19"><div><h3>${t('promo3')}</h3><p>${t('promo3p')}</p><span class="tag">${(byId.p19.price/100).toFixed(2)}</span></div><div class="art">${ART.pantry}</div></button>
+   </div>
+   <div class="row-head"><h2>${t('cats')}</h2><button class="link" data-a="tab" data-s="cats">${t('all')}</button></div>
+   <div class="cats">${CATS.map(c=>`<button class="cat" data-a="cat" data-c="${c.id}"><span class="ic" style="background:${c.bg}">${ART[c.id]}</span>${esc(nm(c))}</button>`).join('')}</div>
+   <h2>${t('popular')}</h2><div class="grid">${['p13','p6','p10','p1','p16','p8','p19','p2'].map(id=>card(byId[id])).join('')}</div>
+   <p class="muted small" style="text-align:center;margin:20px 0 4px">${t('demo')}</p>
+  </div></main>${tabs()}`;
+
+V.cats = () => `<div class="bar"><h1 style="padding:0 8px">${t('cats')}</h1></div><main><div class="pad"><div class="cats" style="grid-template-columns:repeat(3,minmax(0,1fr))">${CATS.map(c=>`<button class="cat" data-a="cat" data-c="${c.id}" style="min-height:120px"><span class="ic" style="background:${c.bg};width:64px;height:64px">${ART[c.id]}</span>${esc(nm(c))}</button>`).join('')}</div></div></main>${tabs()}`;
+V.category = () => { const c = CATS.find(c=>c.id===S.cat); return `${bar(nm(c))}<main><div class="pad"><div class="chips" style="flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:0 16px">${CATS.map(x=>`<button class="chip" style="flex:none" data-a="cat" data-c="${x.id}" data-replace="1" aria-pressed="${x.id===S.cat}">${esc(nm(x))}</button>`).join('')}</div>
+  <div class="grid">${P.filter(p=>p.cat===S.cat).map(card).join('')}</div></div></main>${tabs()}`; };
+V.search = () => { const q = S.q.trim().toLowerCase(); const r = P.filter(p=>p.ar.includes(S.q.trim()) || p.en.toLowerCase().includes(q));
+  return `${bar(t('results'))}<main><div class="pad"><label class="search" style="border:1.5px solid var(--line);margin:0 0 12px">${I.search}<input id="q" value="${esc(S.q)}" placeholder="${t('search')}" aria-label="${t('search')}"></label>
+  ${r.length?`<div class="grid">${r.map(card).join('')}</div>`:`<div class="empty">${I.search}<p>${t('noResults')}</p></div>`}</div></main>${tabs()}`; };
+
+V.cart = () => { const ids = Object.keys(S.cart);
+  if (!ids.length) return `<div class="bar"><h1 style="padding:0 8px">${t('cart')}</h1></div><main><div class="empty">${I.cart}<p>${t('emptyCart')}</p><button class="btn" style="max-width:260px;margin:auto" data-a="tab" data-s="home">${t('browse')}</button></div></main>${tabs()}`;
+  const sub = subtotal(), minLeft = RULES.minOrder - sub, freeLeft = RULES.freeOver - sub;
+  return `<div class="bar"><h1 style="padding:0 8px">${t('cart')}</h1></div><main><div class="pad">
+   <div class="panel" style="padding-block:4px">${ids.map(id=>{const p=byId[id];const c=CATS.find(c=>c.id===p.cat);return `<div class="line"><span class="pic" style="background:${c.bg}">${ART[p.cat]}</span><div><div style="font-weight:600;line-height:1.35">${esc(nm(p))}</div><div class="small muted">${esc(S.lang==='ar'?p.uAr:p.uEn)}</div><div>${money(p.price*S.cart[id])}</div></div>${stepper(id)}</div>`;}).join('')}</div>
+   <div class="panel">${minLeft>0?`<b>${t('minNeed',(minLeft/100).toFixed(2))}</b><div class="progress warn"><i style="width:${Math.min(100,sub*100/RULES.minOrder)}%"></i></div>`
+     : S.mode==='pickup'?'' : freeLeft>0?`<b>${t('freeNeed',(freeLeft/100).toFixed(2))}</b><div class="progress"><i style="width:${Math.min(100,sub*100/RULES.freeOver)}%"></i></div>`:`<b style="color:var(--green-t)">${t('freeGot')}</b>`}
+     <div class="sum" style="margin-top:10px"><div><span>${t('subtotal')}</span>${money(sub)}</div><div><span>${t('delivery')}</span>${S.mode==='pickup'?t('pickup'):fee()?money(fee()):`<b style="color:var(--green-t)">${t('free')}</b>`}</div>
+     <div class="total"><span>${t('total')}</span>${money(total())}</div><div class="small muted"><span>${t('vatIncl')}</span>${money(vatOf(total()))}</div></div></div>
+   <button class="btn" data-a="checkout" ${minLeft>0?'disabled':''}>${t('checkout')} · ${money(total())}</button>
+  </div></main>${tabs()}`; };
+
+V.login = () => S.otpFor ? `${bar(t('codeT'))}<main><div class="pad"><p>${t('codeP')} <span class="num">+966 ${esc(S.otpFor)}</span></p>
+   <div class="note" style="margin-bottom:14px">${t('loginP')}</div>
+   <form data-f="otp"><label class="f">${t('code')}<input id="otp" class="input otp" inputmode="numeric" autocomplete="one-time-code" maxlength="4" required></label>
+   ${S.error?`<p class="err" role="alert">${S.error}</p>`:''}<button class="btn">${t('verify')}</button></form></div></main>`
+ : `${bar(t('loginT'))}<main><div class="pad"><p class="muted">${t('loginP')}</p>
+   <form data-f="phone"><label class="f">${t('phone')}<div class="phone"><span>+966</span><input id="phone" inputmode="tel" autocomplete="tel-national" placeholder="5X XXX XXXX" value="${esc(S.phone)}" maxlength="12" required></div></label>
+   ${S.error?`<p class="err" role="alert">${S.error}</p>`:''}<button class="btn">${t('sendCode')}</button></form></div></main>`;
+
+const slots = () => { const n = new Date(); const out = []; for (let day=0; day<2; day++) for (let h=9; h<=22; h+=2) { const s = new Date(n); s.setDate(n.getDate()+day); s.setHours(h,0,0,0); if (s - n > 90*60000) out.push({id:`${day}-${h}`,day,h}); } return out.slice(0,8); };
+V.checkout = () => { const d = dist(), b = S.mode==='pickup' ? byB[S.pickupB] : byB[d.b];
+  const methods = [['mada','mada','madaS','mada'],['apple','apple','appleS','Apple Pay'],['stc','stc','stcS','STC Pay'],['card','card','cardS','VISA · MC'],['cod','cod','codS','']];
+  return `${bar(t('coT'))}<main><div class="pad">
+   <div class="panel"><div class="row-head"><h3>${S.mode==='pickup'?t('pickup'):t('addr')}</h3><button class="link" data-a="loc">${t('change')}</button></div>
+     <p style="margin:0 0 10px"><b>${esc(nm(d))}</b> · <span class="muted">${esc(nm(b))}</span></p>
+     ${S.mode==='pickup'?'':`<label class="f">${t('street')}<input id="street" class="input" value="${esc(S.street)}" autocomplete="street-address"></label>
+     <label class="f" style="margin:0">${t('notes')}<input id="notes" class="input" value="${esc(S.notes)}"></label>`}</div>
+   <div class="panel"><h3>${t('slot')}</h3>
+     <button class="choice" role="radio" aria-checked="${S.slot==='asap'}" data-a="slot" data-v="asap"><span class="dot"></span><span><b>${t('asap')}</b><small>${t('asapS', S.mode==='pickup'?'20–30':RULES.eta[d.ring])}</small></span></button>
+     <button class="choice" role="radio" aria-checked="${S.slot==='sched'}" data-a="slot" data-v="sched"><span class="dot"></span><span><b>${t('sched')}</b></span></button>
+     ${S.slot==='sched'?`<div class="chips">${slots().map(s=>`<button class="chip" data-a="sched" data-v="${s.id}" aria-pressed="${S.sched===s.id}">${t(s.day?'tomorrow':'today')} <span class="num">${String(s.h).padStart(2,'0')}:00–${String(s.h+2).padStart(2,'0')}:00</span></button>`).join('')}</div>`:''}</div>
+   <div class="panel"><h3>${t('payT')}</h3>${methods.map(([id,k,s,mark])=>`<button class="choice" role="radio" aria-checked="${S.pay===id}" data-a="pay" data-v="${id}"><span class="dot"></span><span><b>${t(k)}</b><small>${t(s)}</small></span>${mark?`<span class="pm">${mark}</span>`:''}</button>`).join('')}</div>
+   <div class="panel"><h3>${t('orderSum')}</h3><div class="sum"><div><span>${t('subtotal')} (${t('items',cartCount())})</span>${money(subtotal())}</div><div><span>${t('delivery')}</span>${fee()?money(fee()):`<b style="color:var(--green-t)">${S.mode==='pickup'?t('pickup'):t('free')}</b>`}</div><div class="total"><span>${t('total')}</span>${money(total())}</div><div class="small muted"><span>${t('vatIncl')}</span>${money(vatOf(total()))}</div></div></div>
+   ${S.error?`<p class="err" role="alert" style="margin:0 0 12px">${S.error}</p>`:''}
+   <button class="btn" data-a="place">${S.pay==='cod'?t('placeCod'):t('place',(total()/100).toFixed(2))}</button>
+  </div></main>`; };
+
+const STAGES = [0, 10, 25, 40, 60]; // seconds after placing (sped up for the demo)
+const stageOf = o => { const s = (Date.now()-o.at)/1000; let i=0; STAGES.forEach((v,k)=>{ if (s>=v) i=k; }); return o.mode==='pickup' ? Math.min(i,2) : i; };
+V.track = () => { const o = S.orders.find(o=>o.id===S.orderId); if (!o) return V.orders(); const st = stageOf(o), b = byB[o.b];
+  const names = o.mode==='pickup' ? ['st0','st1','st2'] : ['st0','st1','st2','st3','st4'];
+  return `${bar(t('order')+' '+o.id)}<main><div class="pad">
+   <div class="hero-ok">${I.check}<h2>${t('okT')}</h2><div>${t('okP')}: <span class="num">${o.id}</span></div></div>
+   <div class="panel" style="margin-top:12px"><h3>${t('trackT')}</h3><ol class="steps">${names.map((k,i)=>`<li class="${i<st?'done':i===st?'now':''}"><span class="s">${i<st?'✓':i+1}</span><span><b>${t(k)}</b><small>${i===0?t('st0s')+' '+esc(nm(b)):(o.mode==='pickup'&&k==='st2')?t('st2p'):t(k+'s')}</small></span></li>`).join('')}</ol></div>
+   <div class="panel"><div class="sum"><div><span>${t('subtotal')}</span>${money(o.sub)}</div><div><span>${t('delivery')}</span>${o.fee?money(o.fee):t('free')}</div><div class="total"><span>${t('total')}</span>${money(o.total)}</div>
+   <div><span class="muted">${t('payT')}</span><b>${t(o.pay)} · ${o.pay==='cod'?t('payOnDel'):t('paid')}</b></div></div></div>
+   <button class="btn dark" data-a="tab" data-s="home">${t('backHome')}</button></div></main>${tabs()}`; };
+
+V.orders = () => `<div class="bar"><h1 style="padding:0 8px">${t('orders')}</h1></div><main><div class="pad">${S.orders.length ? S.orders.map(o=>{const done=stageOf(o)===(o.mode==='pickup'?2:4);return `<button class="order-row" data-a="track" data-id="${o.id}"><span style="flex:1"><b class="num">${o.id}</b><br><span class="small muted">${esc(nm(byD[o.d]))} · ${t('items',o.n)}</span></span><span style="text-align:end">${money(o.total)}<br><span class="pill ${done?'ok':'go'}">${t((o.mode==='pickup'?['st0','st1','st2']:['st0','st1','st2','st3','st4'])[stageOf(o)])}</span></span></button>`;}).join('') : `<div class="empty">${I.bag}<p>${t('noOrders')}</p></div>`}</div></main>${tabs()}`;
+
+V.account = () => `<div class="bar"><h1 style="padding:0 8px">${t('accT')}</h1></div><main><div class="pad">
+  <div class="panel" style="display:flex;align-items:center;gap:12px"><span style="width:52px;height:52px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center">${I.user}</span><span style="flex:1"><b>${S.user?`<span class="num">+966 ${esc(S.user)}</span>`:t('guest')}</b></span>${S.user?`<button class="link" data-a="logout">${t('signOut')}</button>`:`<button class="link" data-a="login">${t('signIn')}</button>`}</div>
+  <div class="panel"><div class="row-head"><h3 style="margin:0">${t('myArea')}</h3><button class="link" data-a="loc">${t('change')}</button></div><p style="margin:4px 0 0">${dist()?esc(nm(dist())):'—'}</p></div>
+  <div class="panel"><div class="row-head"><h3 style="margin:0">${t('language')}</h3><button class="link" data-a="lang">${t('lang')}</button></div></div>
+  <div class="panel"><h3>${t('about')}</h3><p class="small" style="margin:0">${t('aboutP')}</p></div>
+  <button class="btn ghost" data-a="reset">${t('reset')}</button></div></main>${tabs()}`;
+
+/* Sheets: product detail and payment gateway */
+const sheetHtml = () => {
+  if (S.gw) { return `<div class="scrim"><div class="sheet" role="dialog" aria-label="${t('gwT')}"><div class="grip"></div>
+    <div class="gw"><span class="gw-test">${t('gwTest')}</span><h3 style="margin:12px 0 0">${t('gwT')} · ${t(S.pay)}</h3><div class="amt">${money(total())}</div>
+    ${S.gw==='wait'?`<div class="spin" role="status" aria-label="${t('gwWait')}"></div><p>${t('gwWait')}</p>`:`<p class="small muted">${t('gwP')}</p>
+    <div style="display:grid;gap:10px;margin-top:12px"><button class="btn" data-a="gwok">${t('gwOk')}</button><button class="btn ghost" data-a="gwfail">${t('gwFail')}</button><button class="link" data-a="gwcancel">${t('gwCancel')}</button></div>`}</div></div></div>`; }
+  if (S.sheet) { const p = byId[S.sheet], c = CATS.find(c=>c.id===p.cat);
+    return `<div class="scrim" data-a="close"><div class="sheet" role="dialog" aria-label="${esc(nm(p))}"><div class="grip"></div>
+      <div class="pic" style="background:${c.bg}">${ART[p.cat]}</div><h2 style="margin:0 0 4px">${esc(nm(p))}</h2><div class="muted">${esc(S.lang==='ar'?p.uAr:p.uEn)} · ${esc(nm(c))}</div>
+      <div class="price" style="margin:10px 0 16px"><span class="now" style="font-size:24px">${money(p.price)}</span>${p.was?`<span class="was">${money(p.was)}</span><span class="off" style="position:static">-${Math.round(100-p.price*100/p.was)}%</span>`:''}</div>
+      ${S.cart[p.id]?stepper(p.id):`<button class="add" style="width:100%;min-height:54px" data-a="inc" data-id="${p.id}">${t('add')}</button>`}
+      <button class="btn ghost" style="margin-top:10px" data-a="close">${t('close')}</button></div></div>`; }
+  return '';
+};
+
+let toastTimer;
+const toast = msg => { clearTimeout(toastTimer); app.querySelector('.toast')?.remove(); const el = document.createElement('div'); el.className='toast'; el.setAttribute('role','status'); el.textContent=msg; app.appendChild(el); toastTimer = setTimeout(()=>el.remove(), 2200); };
+
+let lastScreen = null;
+function render() {
+  document.documentElement.lang = S.lang; document.documentElement.dir = S.lang==='ar' ? 'rtl' : 'ltr';
+  if (!S.district && !['welcome','location'].includes(S.screen)) S.screen = 'location';
+  const v = (V[S.screen] || V.home)();
+  const focusId = document.activeElement?.id, pos = document.activeElement?.selectionStart;
+  // Same screen: keep the scroll positions, so adding to the cart does not jump to the top.
+  const same = S.screen === lastScreen, y = app.querySelector('main')?.scrollTop || 0, rx = app.querySelector('.rail')?.scrollLeft || 0;
+  app.innerHTML = `<div class="demo">${t('demo')}</div>${v}${sheetHtml()}`;
+  if (same) { app.querySelector('main')?.scrollTo(0, y); const r = app.querySelector('.rail'); if (r) r.scrollLeft = rx; }
+  lastScreen = S.screen;
+  if (focusId) { const el = document.getElementById(focusId); if (el) { el.focus(); try { el.setSelectionRange(pos,pos); } catch {} } }
+  save();
+}
+
+/* ── Actions ── */
+const placeOrder = () => { const d = dist(); const id = 'FD-' + String(Date.now()).slice(-6);
+  S.orders.unshift({id, at:Date.now(), d:d.id, b:S.mode==='pickup'?S.pickupB:d.b, mode:S.mode, n:cartCount(), sub:subtotal(), fee:fee(), total:total(), pay:S.pay, items:{...S.cart}});
+  S.cart = {}; S.gw = null; S.stack = []; S.orderId = id; S.screen = 'track'; render(); };
+const A = {
+  start: () => go('location'), lang: () => { S.lang = S.lang==='ar'?'en':'ar'; render(); }, back, tab: e => tab(e.dataset.s),
+  loc: () => go('location', {q:''}), dist: e => { S.district = e.dataset.id; render(); },
+  setloc: e => { S.mode = e.dataset.mode; if (e.dataset.b) S.pickupB = e.dataset.b; S.q=''; S.stack=[]; S.screen='home'; render(); },
+  cat: e => { if (e.dataset.replace) { S.cat = e.dataset.c; render(); } else go('category', {cat:e.dataset.c}); },
+  open: e => { S.sheet = e.dataset.id; render(); }, close: e => { if (e === e.closest('[data-a="close"]') ) { S.sheet = null; render(); } },
+  inc: e => { const id = e.dataset.id, first = !S.cart[id]; S.cart[id] = (S.cart[id]||0)+1; render(); if (first) toast(t('added')); },
+  dec: e => { const id = e.dataset.id; if (S.cart[id] > 1) S.cart[id]--; else delete S.cart[id]; render(); },
+  checkout: () => S.user ? go('checkout') : go('login', {otpFor:null, next:'checkout'}),
+  login: () => go('login', {otpFor:null, next:null}),
+  logout: () => { S.user = null; render(); },
+  slot: e => { S.slot = e.dataset.v; if (S.slot==='sched' && !S.sched) S.sched = slots()[0]?.id; render(); }, sched: e => { S.sched = e.dataset.v; render(); },
+  pay: e => { S.pay = e.dataset.v; S.error=null; render(); },
+  place: () => { if (S.mode!=='pickup' && S.street.trim().length < 3) { S.error = t('needStreet'); render(); document.getElementById('street')?.focus(); return; }
+    if (S.pay === 'cod') return placeOrder(); S.error = null; S.gw = 'ready'; render(); },
+  gwok: () => { S.gw = 'wait'; render(); setTimeout(placeOrder, 1400); },
+  gwfail: () => { S.gw = 'wait'; render(); setTimeout(()=>{ S.gw = null; S.error = t('payFailed'); render(); }, 1400); },
+  gwcancel: () => { S.gw = null; render(); },
+  track: e => go('track', {orderId:e.dataset.id}),
+  reset: () => { const lang = S.lang; S = fresh(); S.lang = lang; try { localStorage.removeItem(KEY); } catch {} render(); toast(t('resetDone')); },
+};
+app.addEventListener('click', e => { const el = e.target.closest('[data-a]'); if (!el) return; const f = A[el.dataset.a]; if (!f) return;
+  if (el.dataset.a === 'close') { if (e.target === el || el.tagName === 'BUTTON') { S.sheet = null; render(); } return; }
+  e.preventDefault(); f(el); });
+app.addEventListener('keydown', e => { if ((e.key==='Enter'||e.key===' ') && e.target.matches('g[data-a]')) { e.preventDefault(); A[e.target.dataset.a](e.target); }
+  if (e.key==='Enter' && e.target.id==='q' && S.screen!=='search' && S.q.trim()) go('search'); });
+app.addEventListener('input', e => { const id = e.target.id;
+  if (id==='q') { S.q = e.target.value; if (S.screen==='search') render(); }
+  else if (id==='dq') { S.q = e.target.value; render(); }
+  else if (id==='street') S.street = e.target.value; else if (id==='notes') S.notes = e.target.value;
+  else if (id==='phone') S.phone = e.target.value.replace(/[^\d\u0660-\u0669 ]/g,''); save(); });
+app.addEventListener('submit', e => { e.preventDefault(); const f = e.target.dataset.f;
+  if (f==='phone') { const digits = S.phone.replace(/[\u0660-\u0669]/g, c=>c.charCodeAt(0)-0x660).replace(/\D/g,'').replace(/^0/,'');
+    if (!/^5\d{8}$/.test(digits)) { S.error = t('badPhone'); render(); return; } S.otpFor = digits; S.error=null; render(); document.getElementById('otp')?.focus(); }
+  if (f==='otp') { const v = document.getElementById('otp').value.replace(/[\u0660-\u0669]/g, c=>c.charCodeAt(0)-0x660);
+    if (v !== '1234') { S.error = t('badCode'); render(); return; } S.user = S.otpFor; S.otpFor = null; const next = S.next; S.next = null; S.stack = []; S.screen = next || 'account'; if (next==='checkout') S.stack=['cart']; S.error=null; render(); } });
+setInterval(() => { if ((S.screen==='track' || S.screen==='orders') && !S.sheet) render(); }, 3000);
+
+render();
+}
+</script>
+</body>
+</html>
