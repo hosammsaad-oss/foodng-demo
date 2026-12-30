@@ -267,6 +267,37 @@ textarea.input{resize:vertical;min-height:70px}
 @keyframes pop{50%{transform:scale(1.45)}}
 .badge-dot.pop{animation:pop .4s}
 .btn:active,.add:active,.chip:active,.cat:active{transform:scale(.97)}
+.speed{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:14px;line-height:1.4}
+.speed b{font-size:15px}
+.speed .bolt{width:36px;height:36px;border-radius:10px;background:var(--yellow);color:var(--ink);display:grid;place-items:center;flex:none}
+.speed .bolt svg{width:20px;height:20px}
+.eta{background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;margin-top:12px;display:flex;align-items:center;gap:12px}
+.eta>svg{width:30px;height:30px;flex:none}
+.eta b{font:800 26px var(--num)}
+.remind{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.remind:last-child{border-bottom:0}
+.remind .add{margin:0;min-height:40px;font-size:15px;padding:0 14px;flex:none}
+h3 .hic{width:20px;height:20px;vertical-align:-4px;margin-inline-end:4px}
+.season{border-radius:20px;padding:18px;color:#fff;margin-bottom:12px}
+.season h2{margin:0 0 4px;font-size:24px;font-weight:900}
+.s-ramadan{background:linear-gradient(135deg,#1B1D21,#3d4048)!important}
+.s-eid{background:linear-gradient(135deg,#B3121B,#FF3131)!important}
+.s-national{background:linear-gradient(135deg,#167A43,#1F9D57)!important}
+.promo .art svg.ic{width:56px;height:56px;color:var(--yellow)}
+.inbox-row{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;width:100%;border:0;border-inline-start:4px solid transparent;text-align:start}
+.inbox-row.new{border-inline-start-color:var(--red)}
+.inbox-row>svg{width:22px;height:22px;flex:none;margin-top:2px}
+.scanbox{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/3;margin-bottom:10px}
+.scanbox video{width:100%;height:100%;object-fit:cover;display:block}
+.scanbox::after{content:"";position:absolute;inset:30% 10%;border:3px solid var(--red);border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none}
+.search .sbtn{background:none;border:0;width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:10px;padding:0}
+.search .sbtn svg{width:22px;height:22px;color:var(--ink)}
+.search .sbtn.on{background:var(--red)}
+.search .sbtn.on svg{color:#fff}
+html.big{--mid:#4A4D53}
+html.big main,html.big nav.tabs,html.big .top,html.big .bar,html.big .sheet{zoom:1.18}
+html.big .mapbox,html.big .trackmap,html.big .scanbox{zoom:.8475}
+html.big .card .name,html.big .muted{font-weight:600}
 @media print{body{background:#fff}#shell{display:block;padding:0}#app{max-width:none;height:auto;box-shadow:none;border-radius:0;overflow:visible}.demo,nav.tabs,.bar,main,.no-print,.toast{display:none!important}.scrim{position:static;background:none}.sheet{max-height:none;border-radius:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -370,7 +401,7 @@ const T = {
   rateT:'قيّم طلبك',rateC:'ملاحظاتك (اختياري)',rateSend:'إرسال التقييم',rateThanks:'شكرًا لتقييمك',
   accT:'حسابي',guest:'زائر',signIn:'تسجيل الدخول',signOut:'تسجيل الخروج',myArea:'موقع التوصيل',language:'اللغة',favs:'المفضلة',noFavs:'لم تضف منتجات إلى المفضلة بعد. اضغط على القلب في أي منتج.',fav:'المفضلة',
   ptsBal:'رصيد النقاط',ptsRule:'تكسب نقطة عن كل 1 ر.س، وكل 100 نقطة = 5 ر.س خصم عند الدفع.',ptsSign:'سجّل الدخول لتبدأ بجمع النقاط',
-  reset:'إعادة ضبط النسخة التجريبية',resetDone:'تمت إعادة الضبط',about:'عن هذه النسخة',aboutP:'نموذج تفاعلي لتطبيق عملاء فودينج. الفروع الستة عشر المعروضة تجريبية بمواقع تقريبية، أسماء المنتجات وأسعارها من ملف قاعدة البيانات للتجربة، وتصنيفها تلقائي تقريبي، والمخزون والكوبونات والنقاط للتوضيح. الدفع محاكاة فقط إلى أن يُربط مزوّد دفع مرخّص. الخريطة من OpenStreetMap، وعند تحديد موقعك يُرسل الموقع إلى خدمة OpenStreetMap لمعرفة اسم الحي. بياناتك في هذه النسخة تبقى على جهازك.',
+  reset:'إعادة ضبط النسخة التجريبية',resetDone:'تمت إعادة الضبط',about:'عن هذه النسخة',aboutP:'نموذج تفاعلي لتطبيق عملاء فودينج. الفروع الستة عشر المعروضة تجريبية بمواقع تقريبية، أسماء المنتجات وأسعارها من ملف قاعدة البيانات للتجربة، وتصنيفها تلقائي تقريبي، والمخزون والكوبونات والنقاط للتوضيح. الدفع محاكاة فقط إلى أن يُربط مزوّد دفع مرخّص. الخريطة من OpenStreetMap، وعند تحديد موقعك يُرسل الموقع إلى خدمة OpenStreetMap لمعرفة اسم الحي. البحث الصوتي يستخدم خدمة التعرّف على الكلام في متصفحك، ومسح الباركود يعمل بالكاميرا في المتصفحات التي تدعمه. بياناتك في هذه النسخة تبقى على جهازك.',
   added:'أُضيف إلى السلة',back:'رجوع',close:'إغلاق',today:'اليوم',tomorrow:'غدًا',sar:'ر.س',results:'نتائج البحث',noResults:'لا توجد نتائج',addHome:'لتجربة أفضل: من قائمة المتصفح اختر "إضافة إلى الشاشة الرئيسية".'},
  en:{demo:'Demo version · prices for testing · no real payment',welcomeT:'Your groceries, at your door',welcomeP:'Shop from the FOODNG branch nearest to you and follow your order until it arrives.',start:'Start shopping',lang:'العربية',
   where:'Deliver to',pick:'Choose your location',locT:'Where should we deliver?',locP:'Tap "My location", or tap the map to drop the pin on your address; you can drag it. We pick the nearest branch for you.',mapFail:'The map could not load (it needs an internet connection). Pick a branch from the list below.',
@@ -394,7 +425,7 @@ const T = {
   rateT:'Rate your order',rateC:'Your comments (optional)',rateSend:'Send rating',rateThanks:'Thanks for your rating',
   accT:'Account',guest:'Guest',signIn:'Sign in',signOut:'Sign out',myArea:'Delivery location',language:'Language',favs:'Favourites',noFavs:'No favourites yet. Tap the heart on any product.',fav:'Favourite',
   ptsBal:'Points balance',ptsRule:'Earn 1 point per SAR 1; every 100 points = SAR 5 off at checkout.',ptsSign:'Sign in to start collecting points',
-  reset:'Reset the demo',resetDone:'Demo reset',about:'About this demo',aboutP:'An interactive prototype of the FOODNG customer app. The 16 branches shown are demo branches at approximate positions; product names and prices come from the product file for testing, categories were assigned automatically, and stock, coupons and points are illustrative. Payment is simulated until a licensed payment provider is connected. The map is from OpenStreetMap; when you set your location it is sent to OpenStreetMap’s service to find the district name. Your data in this demo stays on your device.',
+  reset:'Reset the demo',resetDone:'Demo reset',about:'About this demo',aboutP:'An interactive prototype of the FOODNG customer app. The 16 branches shown are demo branches at approximate positions; product names and prices come from the product file for testing, categories were assigned automatically, and stock, coupons and points are illustrative. Payment is simulated until a licensed payment provider is connected. The map is from OpenStreetMap; when you set your location it is sent to OpenStreetMap’s service to find the district name. Voice search uses your browser’s speech recognition service, and barcode scanning uses the camera where the browser supports it. Your data in this demo stays on your device.',
   added:'Added to cart',back:'Back',close:'Close',today:'Today',tomorrow:'Tomorrow',sar:'SAR',results:'Search results',noResults:'No results',addHome:'Tip: choose "Add to Home Screen" in your browser menu.'},
 };
 
@@ -407,6 +438,25 @@ Object.assign(I, {
   crown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
   map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
 });
+Object.assign(I, {
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+  scan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V4h3M18 4h3v3M21 17v3h-3M6 20H3v-3"/><path d="M7 8v8M10 8v8M13.5 8v8M17 8v8"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0" stroke-linecap="round"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+  moon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 15A8 8 0 1 1 10 4a7 7 0 0 0 10 11z"/></svg>',
+  star:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.5 4.8 4"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+});
+RULES.expFee = 500; RULES.expEta = '20–30';
+const SEASONS = [
+  {id:'ramadan', ar:'تشكيلة رمضان', en:'Ramadan picks', pAr:'كل ما تحتاجه لسفرة الإفطار والسحور', pEn:'Everything for iftar and suhoor', ic:'moon', q:['تمر','قهوة','هيل','فيمتو','شوربة','سمبوسة','لبن','عصير','زعفران','قمر الدين']},
+  {id:'eid', ar:'تشكيلة العيد', en:'Eid picks', pAr:'حلويات ومعمول وضيافة العيد', pEn:'Sweets, maamoul and Eid hosting', ic:'star', q:['معمول','شوكولاتة','حلاوة','مكسرات','كيك','قهوة','تمر','عصير','بالون']},
+  {id:'national', ar:'اليوم الوطني', en:'National Day', pAr:'تشكيلة لجلسات الاحتفال مع العائلة', pEn:'Picks for celebrating with the family', ic:'star', q:['عصير','مياه','رقائق','كيك','شوكولاتة','بالون','مكسرات','جيلي']},
+];
+const EVT = ['evFamily','evParty','evOffice','evOther'];
+const DAY = 86400000;
 const TPL = [
   {id:'t-week', ar:'مقاضي الأسبوع', en:'Weekly shop', q:[['حليب',2,'dairy'],['خبز',1,'bakery'],['بيض',1,'dairy'],['طماطم',1,'fresh'],['خيار',1,'fresh'],['ارز',1,'pantry'],['دجاج',1,'meat'],['مياه',1,'drinks']]},
   {id:'t-bf', ar:'فطور العائلة', en:'Family breakfast', q:[['بيض',1,'dairy'],['خبز',1,'bakery'],['جبنه',1,'dairy'],['لبنه',1,'dairy'],['زيتون',1],['شاي',1,'drinks']]},
@@ -438,10 +488,25 @@ Object.assign(T.en, {more:'Show more',nItems:'{x} products',descT:'Description',
   invoice:'Tax invoice',invT:'Simplified tax invoice',invSample:'Sample — not valid',legalName:'Company legal name',vatNo:'VAT number',tbd:'Added once approved',invNo:'Invoice no.',invDate:'Date',item:'Item',qty:'Qty',amount:'Amount',exVat:'Total excluding VAT',vatL:'VAT 15%',inclVat:'Total including VAT',print:'Print / save PDF',
   tierL:'Membership level',earnRate:'Points rate',toNext:'Spend SAR {x} more to reach',topTier:'You’re at the top level. Thanks for your loyalty!',tierInfo:'Silver: 1 point per SAR · Gold (from SAR 500 spent): points ×1.5 · Platinum (from SAR 1,500): points ×2 and free delivery.'});
 
+Object.assign(T.ar, {express:'توصيل سريع',expressS:'خلال 20–30 دقيقة من الفرع القريب',expressShort:'سريع',speedT:'يصلك طلبك خلال {x} دقيقة',speedExp:'التوصيل السريع متاح لموقعك، اختره عند الدفع',etaT:'الوصول المتوقع خلال',etaP:'جاهز للاستلام خلال',etaDemo:'الوقت مسرّع في النسخة التجريبية: يكتمل الطلب خلال دقيقة.',
+  remindT:'تذكير ذكي',remindP:'مرّ {x} يومًا على آخر شراء لـ',remindN:'حان وقت إعادة الشراء؟',warp:'محاكاة مرور أسبوعين (لتجربة التذكير الذكي)',warpDone:'أصبحت طلباتك السابقة قبل أسبوعين. شاهد التذكير في الرئيسية.',likesT:'قد يعجبك',seasonNote:'تشكيلة موسمية من منتجات الفرع بالأسعار المعتادة',seasonsT:'المواسم',
+  famShare:'شارك السلة مع العائلة',famNote:'يرسل رابطًا لأفراد العائلة، فيضيفون منتجات السلة إلى سلتهم ويكملون عليها. في النسخة الحقيقية تكون السلة مشتركة وتتحدث لحظيًا.',famMsg:'هذه سلتي في تطبيق فودينج، افتح الرابط لإضافتها:',famCopied:'نُسخ رابط السلة',famInT:'وصلتك سلة مشتركة',famInP:'أرسل لك أحد أفراد العائلة هذه المنتجات:',famAdd:'أضفها إلى سلتي',famNo:'تجاهل',famAdded:'أُضيفت السلة المشتركة إلى سلتك',
+  evT:'طلبات المناسبات والكميات الكبيرة',evShort:'عزايم وحفلات ومكاتب، بموعد مسبق',evP:'حدّد المناسبة والموعد وعدد الضيوف. يتواصل معك الفرع لتأكيد الكميات والسعر قبل التجهيز.',evType:'نوع المناسبة',evFamily:'عزيمة عائلية',evParty:'حفلة',evOffice:'شركة أو مكتب',evOther:'أخرى',evDay:'التاريخ',evTime:'الوقت',evMorning:'صباحًا',evNoon:'ظهرًا',evEve:'مساءً',evGuests:'عدد الضيوف',evGuestsN:'{x} ضيف',evNotes:'تفاصيل الطلب',evNotesPh:'مثال: 10 كراتين مياه، 5 كيلو تمر، ضيافة قهوة لـ 50 شخصًا',evCart:'سنرفق منتجات سلتك ({x} منتج) مع الطلب',evNoCart:'سلتك فارغة. اكتب ما تحتاجه في التفاصيل، أو أضف المنتجات إلى السلة أولًا.',evNeed:'اختر التاريخ، وأدخل عدد الضيوف، وأضف منتجات أو اكتب التفاصيل.',evSend:'أرسل طلب المناسبة',evDemo:'طلب تجريبي: لا يُرسل إلى أي فرع.',evSent:'أُرسل طلب المناسبة، وسيتواصل معك الفرع للتأكيد',evList:'طلبات المناسبات',evPending:'بانتظار تأكيد الفرع',
+  display:'العرض',bigT:'خط أكبر وأزرار أوضح',bigS:'لكبار السن وضعاف النظر',voice:'البحث بالصوت',voiceSay:'تحدّث الآن…',voiceDenied:'اسمح للمتصفح باستخدام الميكروفون',voiceNone:'لم نسمع شيئًا، حاول مرة أخرى',noVoice:'البحث بالصوت غير مدعوم في هذا المتصفح',
+  scanT:'امسح باركود المنتج',scanP:'وجّه الكاميرا إلى الباركود على العبوة.',scanNoCam:'المسح بالكاميرا غير مدعوم في هذا المتصفح (يعمل في Chrome على أندرويد). أدخل رقم الباركود يدويًا.',camErr:'تعذّر فتح الكاميرا. اسمح للمتصفح باستخدامها، أو أدخل الرقم يدويًا.',scanNone:'لا يوجد منتج بالباركود {x}',scanFound:'وجدنا المنتج',bcPh:'رقم الباركود',find:'بحث',bcTry:'للتجربة:',
+  inboxT:'الإشعارات',noInbox:'لا توجد إشعارات بعد',inboxNote:'في النسخة الحقيقية تصلك هذه الإشعارات على الجوال حتى والتطبيق مغلق.'});
+Object.assign(T.en, {express:'Express delivery',expressS:'Within 20–30 minutes from the nearby branch',expressShort:'Express',speedT:'Your order arrives in {x} min',speedExp:'Express delivery is available for your location at checkout',etaT:'Arriving in about',etaP:'Ready to collect in about',etaDemo:'Time is sped up in the demo: the order completes within a minute.',
+  remindT:'Smart reminder',remindP:'{x} days since you last bought',remindN:'Time to buy again?',warp:'Simulate two weeks passing (to try smart reminders)',warpDone:'Your past orders are now two weeks old. See the reminder on Home.',likesT:'You may like',seasonNote:'Seasonal selection from the branch at regular prices',seasonsT:'Seasons',
+  famShare:'Share the cart with family',famNote:'Sends a link to family members so they can add these items to their cart and build on it. In the real app the cart is shared and updates live.',famMsg:'Here is my FOODNG cart, open the link to add it:',famCopied:'Cart link copied',famInT:'A shared cart for you',famInP:'A family member sent you these items:',famAdd:'Add them to my cart',famNo:'Ignore',famAdded:'The shared cart was added to yours',
+  evT:'Events and bulk orders',evShort:'Gatherings, parties and offices, booked ahead',evP:'Choose the occasion, date and number of guests. The branch contacts you to confirm quantities and price before preparing.',evType:'Occasion',evFamily:'Family gathering',evParty:'Party',evOffice:'Company or office',evOther:'Other',evDay:'Date',evTime:'Time',evMorning:'Morning',evNoon:'Afternoon',evEve:'Evening',evGuests:'Number of guests',evGuestsN:'{x} guests',evNotes:'Order details',evNotesPh:'e.g. 10 cases of water, 5 kg dates, coffee for 50 people',evCart:'Your cart items ({x}) will be attached',evNoCart:'Your cart is empty. Write what you need in the details, or add products to the cart first.',evNeed:'Choose a date, enter the number of guests, and add products or write the details.',evSend:'Send event request',evDemo:'Demo request: it is not sent to any branch.',evSent:'Event request sent; the branch will contact you to confirm',evList:'Event requests',evPending:'Awaiting branch confirmation',
+  display:'Display',bigT:'Larger text and buttons',bigS:'For older users and low vision',voice:'Voice search',voiceSay:'Speak now…',voiceDenied:'Allow the browser to use the microphone',voiceNone:'We didn’t hear anything, try again',noVoice:'Voice search isn’t supported in this browser',
+  scanT:'Scan a product barcode',scanP:'Point the camera at the barcode on the pack.',scanNoCam:'Camera scanning isn’t supported in this browser (it works in Chrome on Android). Enter the barcode number instead.',camErr:'Could not open the camera. Allow camera access, or enter the number instead.',scanNone:'No product with barcode {x}',scanFound:'Product found',bcPh:'Barcode number',find:'Find',bcTry:'To try:',
+  inboxT:'Notifications',noInbox:'No notifications yet',inboxNote:'In the real app these arrive on your phone even when the app is closed.'});
+
 /* ── State (kept in this browser only) ── */
 const KEY = 'foodng.proto.v3';
-const fresh = () => ({lang:'ar',screen:'welcome',stack:[],loc:null,mode:'delivery',pickupB:null,cart:{},favs:{},notify:{},lists:[],addrs:[],user:null,phone:'',otpFor:null,cat:null,q:'',pq:'',street:'',notes:'',slot:'asap',sched:null,pay:'mada',subst:'similar',coupon:null,couponIn:'',usePoints:false,useWallet:false,points:0,wallet:0,bonus:false,plus:null,refUsed:false,refIn:'',tip:0,door:false,forOther:false,rName:'',rPhone:'',listName:'',listId:null,orders:[],orderId:null,rate:0,rcomment:''});
-const TRANSIENT = {lim:60,sheet:null,gw:null,inv:null,error:null,cpErr:null,places:null,searching:false,locating:false,locErr:null};
+const fresh = () => ({lang:'ar',screen:'welcome',stack:[],loc:null,mode:'delivery',pickupB:null,cart:{},favs:{},notify:{},lists:[],addrs:[],user:null,phone:'',otpFor:null,cat:null,q:'',pq:'',street:'',notes:'',slot:'asap',sched:null,pay:'mada',subst:'similar',coupon:null,couponIn:'',usePoints:false,useWallet:false,points:0,wallet:0,bonus:false,plus:null,refUsed:false,refIn:'',tip:0,door:false,forOther:false,rName:'',rPhone:'',listName:'',listId:null,orders:[],orderId:null,rate:0,rcomment:'',big:false,events:[],seenAt:0,evType:'evFamily',evDay:null,evTime:'evEve',evGuests:'',evNotes:'',season:null});
+const TRANSIENT = {lim:60,sheet:null,gw:null,inv:null,error:null,cpErr:null,places:null,searching:false,locating:false,locErr:null,scan:false,scanErr:null,scanIn:'',listening:false,incoming:null,seenPrev:0};
 let S = {...fresh(), ...TRANSIENT};
 try { const saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved) S = {...S, ...saved, ...TRANSIENT}; } catch {}
 const save = () => { try { const o = {...S}; Object.keys(TRANSIENT).forEach(k=>delete o[k]); localStorage.setItem(KEY, JSON.stringify(o)); } catch {} };
@@ -472,7 +537,9 @@ const coupon = () => { const c = S.coupon && COUPONS[S.coupon]; if (!c) return {
   return {disc:0, ship:true}; };
 const shipBase = () => { const l = S.loc; if (!l || S.mode==='pickup' || !l.ring) return 0; return RULES.fee[l.ring]; };
 const freeShip = () => !!S.plus || !!tier().freeDel;
-const fee = () => (subtotal() >= RULES.freeOver || coupon().ship || freeShip()) ? 0 : shipBase();
+const expOk = () => S.mode!=='pickup' && S.loc?.ring===1;
+const expressOn = () => S.slot==='express' && expOk();
+const fee = () => ((subtotal() >= RULES.freeOver || coupon().ship || freeShip()) ? 0 : shipBase()) + (expressOn() ? RULES.expFee : 0);
 const ptsValue = () => { if (!S.usePoints || !S.user) return 0; const room = subtotal() - coupon().disc; const blocks = Math.min(Math.floor(S.points/RULES.ptsBlock), Math.floor(room/RULES.ptsValue)); return Math.max(0, blocks) * RULES.ptsValue; };
 const goods = () => subtotal() - coupon().disc - ptsValue() + fee();
 const tipAmt = () => S.mode==='pickup' ? 0 : S.tip;
@@ -523,14 +590,15 @@ const card = p => `<div class="card">${p.was?`<span class="off">-${Math.round(10
 const bar = title => `<div class="bar"><button class="icon-btn back" data-a="back" aria-label="${t('back')}">${I.back}</button><h1>${esc(title)}</h1></div>`;
 const plainBar = title => `<div class="bar"><h1 style="padding:0 8px">${esc(title)}</h1></div>`;
 const tabs = () => { const it=[['home','home',I.home],['cats','catsTab',I.grid],['cart','cartTab',I.cart],['orders','orders',I.bag],['account','account',I.user]];
-  const cur = {home:'home',search:'home',lists:'home',list:'home',cats:'cats',category:'cats',cart:'cart',orders:'orders',track:'orders',account:'account',favs:'account',plus:'account',wallet:'account'}[S.screen];
+  const cur = {home:'home',search:'home',lists:'home',list:'home',cats:'cats',category:'cats',cart:'cart',orders:'orders',track:'orders',account:'account',favs:'account',plus:'account',wallet:'account',season:'home',inbox:'home',event:'home'}[S.screen];
   return `<nav class="tabs">${it.map(([s,k,ic])=>`<button data-a="tab" data-s="${s}" ${cur===s?'aria-current="page"':''}>${ic}<span>${t(k)}</span>${s==='cart'&&cartCount()?`<span class="badge-dot">${cartCount()}</span>`:''}</button>`).join('')}</nav>`; };
 const whereBtn = () => { const l = S.loc; return `<button class="where" data-a="loc">${I.pin}<span style="flex:1"><small>${S.mode==='pickup'?t('pickup'):t('where')}</small><b>${l ? esc(S.mode==='pickup' ? nm(byB[S.pickupB]) : nm(l)) : t('pick')}</b></span>${I.down}</button>`; };
-const summary = () => { const cp = coupon(), pv = ptsValue(), f = fee(), wu = walletUse(), tip = tipAmt();
+const summary = () => { const cp = coupon(), pv = ptsValue(), ex = expressOn() ? RULES.expFee : 0, f = fee() - ex, wu = walletUse(), tip = tipAmt();
   return `<div class="sum"><div><span>${t('subtotal')} (${t('items',cartCount())})</span>${money(subtotal())}</div>
    ${cp.disc?`<div class="save"><span>${t('discount')} · <span class="num">${S.coupon}</span></span><span>−${money(cp.disc)}</span></div>`:''}
    ${pv?`<div class="save"><span>${t('ptsDisc')}</span><span>−${money(pv)}</span></div>`:''}
    <div><span>${t('delivery')}${!f&&shipBase()&&freeShip()?` <span class="plusb">${S.plus?'PLUS':esc(nm(tier()))}</span>`:''}</span>${S.mode==='pickup'?`<b>${t('pickup')}</b>`:f?money(f):`<b style="color:var(--green-t)">${t('free')}</b>`}</div>
+   ${ex?`<div><span>${t('express')}</span>${money(ex)}</div>`:''}
    ${tip?`<div><span>${t('tipL')}</span>${money(tip)}</div>`:''}
    ${wu?`<div class="save"><span>${t('walletL')}</span><span>−${money(wu)}</span></div>`:''}
    <div class="total"><span>${t('total')}</span>${money(total())}</div><div class="small muted"><span>${t('vatIncl')}</span>${money(vatOf(goods()))}</div></div>`; };
@@ -543,6 +611,31 @@ let tplReady = false;
 const allListsInit = () => { if (tplReady) return; tplReady = true; TPL.forEach(l => { l.items = {}; l.q.forEach(([w,n,c]) => { const p = firstOf(w, c); if (p) l.items[p.id] = n; }); }); };
 let POP = null;
 const popular = () => POP ||= [['حليب','dairy'],['خبز','bakery'],['بيض','dairy'],['ارز','pantry'],['دجاج','meat'],['مياه','drinks'],['شاي','drinks'],['طماطم','fresh']].map(([w,c])=>firstOf(w,c)).filter(Boolean);
+const reminders = () => { const last = {}; S.orders.forEach(o => Object.keys(o.items).forEach(id => { if (!last[id] || o.at > last[id]) last[id] = o.at; }));
+  return Object.entries(last).map(([id,at])=>({p:byId[id], at, d:Math.floor((Date.now()-at)/DAY)})).filter(r=>r.p && r.d>=7 && !S.cart[r.p.id] && stockOf(r.p.id)!=='out').sort((a,b)=>b.d-a.d).slice(0,3); };
+const likes = () => { const w = {}; const bump = (id,n) => { const p = byId[id]; if (p) w[p.cat] = (w[p.cat]||0)+n; };
+  Object.keys(S.favs).forEach(id=>bump(id,3)); S.orders.forEach(o=>Object.keys(o.items).forEach(id=>bump(id,1)));
+  const cats = Object.keys(w).sort((a,b)=>w[b]-w[a]).slice(0,3); if (!cats.length) return [];
+  const had = new Set([...Object.keys(S.favs), ...S.orders.flatMap(o=>Object.keys(o.items)), ...Object.keys(S.cart)]), seed = hash(S.user||'guest') + S.orders.length, out = [];
+  cats.forEach((c,ci) => { const pool = byCat[c]||[]; let got = 0; for (let k=0; k<16 && got < (ci?2:4); k++) { const p = pool[(seed + k*104729 + ci*31) % pool.length]; if (p && !had.has(p.id) && !out.includes(p) && stockOf(p.id)!=='out') { out.push(p); got++; } } });
+  return out.slice(0,8); };
+const SEAS = {};
+const seasonItems = id => SEAS[id] ||= (() => { const s = SEASONS.find(x=>x.id===id), seen = new Set(), out = []; s.q.forEach(w => searchP(w).slice(0,5).forEach(p => { if (!seen.has(p.id)) { seen.add(p.id); out.push(p); } })); return out; })();
+const hijri = () => { try { const p = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {month:'numeric', day:'numeric'}).formatToParts(new Date()); return {m:+p.find(x=>x.type==='month').value, d:+p.find(x=>x.type==='day').value}; } catch { return {m:0, d:0}; } };
+const featured = () => { const g = new Date(), h = hijri(); if (g.getMonth()===8 && g.getDate()>=5) return SEASONS[2]; if ((h.m===10 && h.d<=10) || (h.m===12 && h.d<=15)) return SEASONS[1]; return SEASONS[0]; };
+const inbox = () => { const out = [];
+  S.orders.forEach(o => { const st = stageOf(o), names = stageNames(o); for (let i=0; i<=st; i++) out.push({at:o.at+STAGES[i]*1000, ic:'bag', title:`${t('order')} ${o.id}`, body:t(names[i]), a:'track', id:o.id});
+    if (o.swap && o.swap.state==='pending' && st>=1) out.push({at:o.at+STAGES[1]*1000+1, ic:'redo', title:t('subReview'), body:esc(nm(byId[o.swap.from])), a:'track', id:o.id}); });
+  S.events.forEach(ev => out.push({at:ev.at, ic:'cal', title:ev.id, body:t('evSent'), a:'tab', s:'orders'}));
+  reminders().forEach(r => out.push({at:r.at+7*DAY, ic:'clock', title:t('remindN'), body:`${t('remindP', r.d)} ${esc(nm(r.p))}`, a:'open', id:r.p.id}));
+  return out.filter(n=>n.at<=Date.now()).sort((a,b)=>b.at-a.at).slice(0,30); };
+const unread = () => inbox().filter(n=>n.at > S.seenAt).length;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const sBtns = () => `${SR?`<button type="button" class="sbtn ${S.listening?'on':''}" data-a="voice" aria-label="${t('voice')}">${I.mic}</button>`:''}<button type="button" class="sbtn" data-a="scan" aria-label="${t('scanT')}">${I.scan}</button>`;
+const bcKey = s => { s = String(s).replace(/[\u0660-\u0669]/g, c => c.charCodeAt(0)-0x660).trim(); return /^\d+$/.test(s) ? s.replace(/^0+/,'') : s.toUpperCase(); };
+let BC = null;
+const findBc = code => { if (!BC) { BC = {}; P.forEach(p => { const k = p.bc && bcKey(p.bc); if (k && k.length >= 4) BC[k] ||= p; }); } const k = bcKey(code); return k.length >= 4 ? BC[k] : null; };
+const cartCode = items => Object.entries(items).map(([id,q])=>id.slice(1)+'x'+q).join('.');
 const myCode = () => 'FD' + String(S.user||'0000').slice(-4);
 const dateStr = at => new Date(at).toLocaleString('en-GB', {year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
 
@@ -634,21 +727,26 @@ V.location = () => {
   </div></main>`;
 };
 
-V.home = () => { const usual = usualItems(), showSugg = S.q.trim().length >= 2, sug = showSugg ? searchP(S.q).slice(0,5) : [];
-  return `<div class="top"><div class="top-row"><span class="logo"><span>فودينج</span><span class="l">FOODNG</span></span>${S.plus?'<span class="plusb">PLUS</span>':''}<span class="spacer"></span><button class="icon-btn" data-a="lang" aria-label="${t('lang')}" style="font-weight:700;font-size:15px;width:auto;padding:0 8px">${t('lang')}</button></div>
-  ${whereBtn()}<form data-f="psearch" class="search">${I.search}<input id="q" value="${esc(S.q)}" placeholder="${t('search')}" aria-label="${t('search')}" enterkeyhint="search" autocomplete="off"></form>
+V.home = () => { const usual = usualItems(), rem = reminders(), lk = likes(), fs = featured(), unr = unread(), l = S.loc, showSugg = S.q.trim().length >= 2, sug = showSugg ? searchP(S.q).slice(0,5) : [];
+  return `<div class="top"><div class="top-row"><span class="logo"><span>فودينج</span><span class="l">FOODNG</span></span>${S.plus?'<span class="plusb">PLUS</span>':''}<span class="spacer"></span><button class="icon-btn" data-a="inbox" aria-label="${t('inboxT')}" style="position:relative">${I.bell}${unr?`<span class="badge-dot">${unr}</span>`:''}</button><button class="icon-btn" data-a="lang" aria-label="${t('lang')}" style="font-weight:700;font-size:15px;width:auto;padding:0 8px">${t('lang')}</button></div>
+  ${whereBtn()}<form data-f="psearch" class="search">${I.search}<input id="q" value="${esc(S.q)}" placeholder="${t('search')}" aria-label="${t('search')}" enterkeyhint="search" autocomplete="off">${sBtns()}</form>
   ${showSugg?`<div class="sugg">${sug.length?sug.map(p=>`<button data-a="open" data-id="${p.id}"><span class="mini" style="background:${catOf(p).bg}">${ART[p.cat]}</span><span style="flex:1">${esc(nm(p))}<br><span class="small muted">${esc(unitOf(p))}</span></span>${money(p.price)}</button>`).join('')+`<button class="all" data-a="dosearch">${t('allResults')}</button>`:`<div class="muted" style="padding:12px">${t('noResults')}</div>`}</div>`:''}</div>
   <main><div class="pad">
+   ${l && S.mode!=='pickup' && l.ring ? `<div class="speed"><span class="bolt">${I.bolt}</span><span style="flex:1"><b>${t('speedT', l.ring===1?RULES.expEta:RULES.eta[l.ring])}</b><br><span class="small muted">${l.ring===1?t('speedExp'):esc(nm(byB[l.b]))}</span></span></div>`:''}
    ${S.plus?'':`<button class="plus-banner" data-a="goplus"><span><b>FOODNG PLUS</b><small>${t('plusPitch')}</small></span><span class="plusb">${t('plusTry')}</span></button>`}
+   ${rem.length?`<div class="panel" style="margin:12px 0 0"><h3>${I.clock.replace('<svg ','<svg class="hic" ')}${t('remindT')}</h3>${rem.map(r=>`<div class="remind"><span class="mini" style="background:${catOf(r.p).bg}">${ART[r.p.cat]}</span><span style="flex:1" class="small">${t('remindP', r.d)} <b>${esc(nm(r.p))}</b></span><button class="add" data-a="inc" data-id="${r.p.id}">${t('add')}</button></div>`).join('')}</div>`:''}
    <h2 style="margin-top:12px">${t('offers')}</h2>
    <div class="rail">
+     <button class="promo s-${fs.id}" data-a="season" data-v="${fs.id}"><div><h3>${esc(nm(fs))}</h3><p>${esc(S.lang==='ar'?fs.pAr:fs.pEn)}</p></div><div class="art">${I[fs.ic]}</div></button>
      <button class="promo r" data-a="cat" data-c="fresh"><div><h3>${t('promo1')}</h3><p>${t('promo1p')}</p></div><div class="art">${ART.fresh}</div></button>
      <button class="promo" data-a="tab" data-s="cart"><div><h3>${t('promo2')}</h3><p>${t('promo2p')}</p><span class="tag">150+</span></div><div class="art">${I.bag.replace('stroke="currentColor"','stroke="#fff"')}</div></button>
      <button class="promo r" data-a="tab" data-s="cart"><div><h3>${t('promo3')}</h3><p>${t('promo3p')}</p><span class="tag">-15</span></div><div class="art">${ART.pantry}</div></button>
    </div>
    ${usual.length?`<h2>${t('usual')}</h2><div class="hrail">${usual.map(card).join('')}</div>`:''}
+   ${lk.length?`<h2>${t('likesT')}</h2><div class="hrail">${lk.map(card).join('')}</div>`:''}
    <div class="row-head"><h2>${t('listsT')}</h2><button class="link" data-a="lists">${t('all')}</button></div>
    <div class="chips">${allLists().slice(0,4).map(l=>`<button class="chip" data-a="openlist" data-id="${l.id}">${I.list.replace('<svg ','<svg width="18" height="18" style="vertical-align:-4px" ')} ${esc(listName(l))}</button>`).join('')}</div>
+   <button class="menu-row" data-a="event" style="margin:14px 0 0">${I.cal}<b>${t('evT')}<br><span class="small muted" style="font-weight:400">${t('evShort')}</span></b></button>
    <div class="row-head"><h2>${t('cats')}</h2><button class="link" data-a="tab" data-s="cats">${t('all')}</button></div>
    <div class="cats">${CATS.slice(0,8).map(c=>`<button class="cat" data-a="cat" data-c="${c.id}"><span class="ic" style="background:${c.bg}">${ART[c.id]}</span>${esc(nm(c))}</button>`).join('')}</div>
    <h2>${t('popular')}</h2><div class="grid">${popular().map(card).join('')}</div>
@@ -658,7 +756,7 @@ V.cats = () => `${plainBar(t('cats'))}<main><div class="pad"><div class="cats" s
 V.category = () => { const c = CATS.find(c=>c.id===S.cat); return `${bar(nm(c))}<main><div class="pad"><div class="chips" style="flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:0 16px">${CATS.map(x=>`<button class="chip" style="flex:none" data-a="cat" data-c="${x.id}" data-replace="1" aria-pressed="${x.id===S.cat}">${esc(nm(x))}</button>`).join('')}</div>
   <p class="small muted" style="margin:0 0 10px">${t('nItems', (byCat[S.cat]||[]).length)}</p><div class="grid">${(byCat[S.cat]||[]).slice(0,S.lim).map(card).join('')}</div>${(byCat[S.cat]||[]).length > S.lim ? `<button class="btn ghost" style="margin-top:14px" data-a="more">${t('more')} · <span class="num">${(byCat[S.cat]||[]).length - S.lim}</span></button>` : ''}</div></main>${tabs()}`; };
 V.search = () => { const r = searchP(S.q);
-  return `${bar(t('results'))}<main><div class="pad"><form data-f="psearch" class="search" style="border:1.5px solid var(--line);margin:0 0 12px">${I.search}<input id="q" value="${esc(S.q)}" placeholder="${t('search')}" aria-label="${t('search')}" autocomplete="off"></form>
+  return `${bar(t('results'))}<main><div class="pad"><form data-f="psearch" class="search" style="border:1.5px solid var(--line);margin:0 0 12px">${I.search}<input id="q" value="${esc(S.q)}" placeholder="${t('search')}" aria-label="${t('search')}" autocomplete="off">${sBtns()}</form>
   ${r.length?`<p class="small muted" style="margin:0 0 10px">${t('nResults', r.length)}</p><div class="grid">${r.slice(0,S.lim).map(card).join('')}</div>${r.length > S.lim ? `<button class="btn ghost" style="margin-top:14px" data-a="more">${t('more')} · <span class="num">${r.length - S.lim}</span></button>` : ''}`:`<div class="empty">${I.search}<p>${t('noResults')}</p></div>`}</div></main>${tabs()}`; };
 V.favs = () => { const r = P.filter(p=>S.favs[p.id]); return `${bar(t('favs'))}<main><div class="pad">${r.length?`<div class="grid">${r.slice(0,S.lim).map(card).join('')}</div>${r.length > S.lim ? `<button class="btn ghost" style="margin-top:14px" data-a="more">${t('more')} · <span class="num">${r.length - S.lim}</span></button>` : ''}`:`<div class="empty">${I.heart}<p>${t('noFavs')}</p></div>`}</div></main>${tabs()}`; };
 V.lists = () => `${bar(t('listsT'))}<main><div class="pad">${allLists().map(l=>`<button class="menu-row" data-a="openlist" data-id="${l.id}">${I.list}<b>${esc(listName(l))}<br><span class="small muted" style="font-weight:400">${t('items', Object.values(l.items).reduce((a,b)=>a+b,0))}</span></b>${l.ar?`<span class="pill ok">${t('ready')}</span>`:''}</button>`).join('')}<p class="small muted">${t('listHint')}</p></div></main>${tabs()}`;
@@ -674,6 +772,25 @@ V.wallet = () => !S.user ? `${bar(t('walletT'))}<main><div class="pad"><div clas
   <div class="panel"><h3>${t('refUseT')}</h3>${S.refUsed?`<p class="small" style="margin:0;color:var(--green-t);font-weight:700">${t('refDone')}</p>`:`<form data-f="ref" class="row2"><input id="refIn" class="input" placeholder="FD1234" value="${esc(S.refIn)}" autocapitalize="characters" autocomplete="off"><button class="btn dark">${t('apply')}</button></form>${S.error?`<p class="err" style="margin:8px 0 0">${S.error}</p>`:''}`}</div>
   <div class="panel"><h3>${t('walletHow')}</h3><p class="small" style="margin:0">${t('walletHowP')}</p></div></div></main>${tabs()}`;
 
+V.season = () => { const s = SEASONS.find(x=>x.id===S.season) || SEASONS[0], r = seasonItems(s.id).filter(p=>stockOf(p.id)!=='out');
+  return `${bar(t('seasonsT'))}<main><div class="pad"><div class="chips" style="margin-bottom:12px">${SEASONS.map(x=>`<button class="chip" data-a="season" data-v="${x.id}" data-replace="1" aria-pressed="${x.id===s.id}">${esc(nm(x))}</button>`).join('')}</div>
+  <div class="season s-${s.id}"><h2>${esc(nm(s))}</h2><p style="margin:0">${esc(S.lang==='ar'?s.pAr:s.pEn)}</p></div>
+  <p class="small muted" style="margin:0 0 10px">${t('seasonNote')} · ${t('nItems', r.length)}</p><div class="grid">${r.slice(0,S.lim).map(card).join('')}</div>${r.length>S.lim?`<button class="btn ghost" style="margin-top:14px" data-a="more">${t('more')}</button>`:''}</div></main>${tabs()}`; };
+V.inbox = () => { const r = inbox();
+  return `${bar(t('inboxT'))}<main><div class="pad">${r.length?r.map(n=>`<button class="inbox-row ${n.at>S.seenPrev?'new':''}" data-a="${n.a||''}" data-id="${n.id||''}" data-s="${n.s||''}">${I[n.ic]}<span style="flex:1"><b>${esc(n.title)}</b><br><span class="small">${n.body}</span><br><span class="small muted num">${dateStr(n.at)}</span></span></button>`).join(''):`<div class="empty">${I.bell}<p>${t('noInbox')}</p></div>`}
+  <p class="small muted" style="text-align:center">${t('inboxNote')}</p></div></main>${tabs()}`; };
+V.event = () => { if (!S.user) return `${bar(t('evT'))}<main><div class="pad"><div class="note" style="margin-bottom:12px">${t('signFirst')}</div><button class="btn" data-a="login">${t('signIn')}</button></div></main>${tabs()}`;
+  const days = [1,2,3,4,5,6,7].map(d => { const x = new Date(); x.setDate(x.getDate()+d); return {d, s:x.toLocaleDateString(S.lang==='ar'?'ar-SA-u-nu-latn-ca-gregory':'en-GB', {weekday:'short', day:'numeric', month:'numeric'})}; }), n = cartCount();
+  return `${bar(t('evT'))}<main><div class="pad"><p class="muted" style="margin:0 0 12px">${t('evP')}</p>
+   <div class="panel"><h3>${t('evType')}</h3><div class="chips">${EVT.map(k=>`<button class="chip" data-a="evtype" data-v="${k}" aria-pressed="${S.evType===k}">${t(k)}</button>`).join('')}</div></div>
+   <div class="panel"><h3>${t('evDay')}</h3><div class="chips">${days.map(x=>`<button class="chip" data-a="evday" data-v="${x.d}" aria-pressed="${S.evDay===x.d}">${esc(x.s)}</button>`).join('')}</div>
+     <h3 style="margin-top:14px">${t('evTime')}</h3><div class="chips">${['evMorning','evNoon','evEve'].map(k=>`<button class="chip" data-a="evtime" data-v="${k}" aria-pressed="${S.evTime===k}">${t(k)}</button>`).join('')}</div></div>
+   <div class="panel"><label class="f">${t('evGuests')}<input id="evGuests" class="input num" inputmode="numeric" maxlength="5" value="${esc(S.evGuests)}" placeholder="50" autocomplete="off"></label>
+     <label class="f" style="margin:0">${t('evNotes')}<textarea id="evNotes" class="input" rows="3" placeholder="${t('evNotesPh')}">${esc(S.evNotes)}</textarea></label></div>
+   <div class="note" style="margin-bottom:12px">${n?t('evCart', n)+' · '+money(subtotal()):t('evNoCart')}</div>
+   ${S.error?`<p class="err" role="alert">${S.error}</p>`:''}
+   <button class="btn" data-a="evsend">${t('evSend')}</button><p class="small muted" style="text-align:center">${t('evDemo')}</p></div></main>${tabs()}`; };
+
 const waText = () => [t('waHead'), ...Object.entries(S.cart).map(([id,q])=>`${q} × ${nm(byId[id])}`), `${t('total')}: ${sar(total())} ${t('sar')}`, `${S.mode==='pickup'?t('pickup'):t('where')}: ${S.loc?(S.mode==='pickup'?nm(byB[S.pickupB]):nm(S.loc)):''}`].join('\n');
 V.cart = () => { const ids = Object.keys(S.cart);
   if (!ids.length) return `${plainBar(t('cart'))}<main><div class="empty">${I.cart}<p>${t('emptyCart')}</p><button class="btn" style="max-width:260px;margin:auto" data-a="tab" data-s="home">${t('browse')}</button></div></main>${tabs()}`;
@@ -686,6 +803,8 @@ V.cart = () => { const ids = Object.keys(S.cart);
      <div style="margin-top:10px">${summary()}</div></div>
    <button class="btn" data-a="checkout" ${minLeft>0?'disabled':''}>${t('checkout')} · ${money(total())}</button>
    <form data-f="savelist" class="row2" style="margin-top:12px"><input id="listName" class="input" placeholder="${t('listNamePh')}" value="${esc(S.listName)}" autocomplete="off"><button class="btn dark">${t('saveList')}</button></form>
+   <button class="btn ghost" style="margin-top:10px" data-a="famshare">${I.users} ${t('famShare')}</button>
+   <p class="small muted" style="margin:6px 2px 0">${t('famNote')}</p>
    <a class="btn ghost" style="margin-top:10px" href="https://wa.me/?text=${encodeURIComponent(waText())}" target="_blank" rel="noopener">${I.chat} ${t('wa')}</a>
    <p class="small muted" style="margin:6px 2px 0">${t('waNote')}</p>
   </div></main>${tabs()}`; };
@@ -701,7 +820,7 @@ V.login = () => S.otpFor ? `${bar(t('codeT'))}<main><div class="pad"><p>${t('cod
 const slots = () => { const n = new Date(); const out = []; for (let day=0; day<2; day++) for (let h=9; h<=22; h+=2) { const s = new Date(n); s.setDate(n.getDate()+day); s.setHours(h,0,0,0); if (s - n > 90*60000) out.push({id:`${day}-${h}`,day,h}); } return out.slice(0,8); };
 const radio = (a, v, cur, title, sub, mark='') => `<button class="choice" role="radio" aria-checked="${cur===v}" data-a="${a}" data-v="${v}"><span class="dot"></span><span><b>${title}</b>${sub?`<small>${sub}</small>`:''}</span>${mark?`<span class="pm">${mark}</span>`:''}</button>`;
 const check = (a, on, title, sub, dis) => `<button class="choice" role="checkbox" aria-checked="${!!on}" data-a="${a}" ${dis?'disabled':''}><span class="dot"></span><span><b>${title}</b>${sub?`<small>${sub}</small>`:''}</span></button>`;
-V.checkout = () => { const l = S.loc, pick = S.mode==='pickup', b = pick ? byB[S.pickupB] : byB[l.b], cp = coupon(), covered = total()===0;
+V.checkout = () => { if (S.slot==='express' && !expOk()) S.slot = 'asap'; const l = S.loc, pick = S.mode==='pickup', b = pick ? byB[S.pickupB] : byB[l.b], cp = coupon(), covered = total()===0;
   const methods = [['mada','mada','madaS','mada'],['apple','apple','appleS','Apple Pay'],['stc','stc','stcS','STC Pay'],['card','card','cardS','VISA · MC'],['cod','cod','codS','']];
   return `${bar(t('coT'))}<main><div class="pad">
    <div class="panel"><div class="row-head"><h3>${pick?t('pickup'):t('addr')}</h3><button class="link" data-a="loc">${t('change')}</button></div>
@@ -713,6 +832,7 @@ V.checkout = () => { const l = S.loc, pick = S.mode==='pickup', b = pick ? byB[S
    ${pick?'':`<div class="panel"><h3>${t('recvT')}</h3>${check('door', S.door, t('door'), t('doorS'))}${check('forother', S.forOther, t('forOther'), t('forOtherS'))}
      ${S.forOther?`<label class="f">${t('rName')}<input id="rName" class="input" value="${esc(S.rName)}" autocomplete="off"></label><label class="f" style="margin:0">${t('rPhone')}<div class="phone"><span>+966</span><input id="rPhone" inputmode="tel" placeholder="5X XXX XXXX" value="${esc(S.rPhone)}" maxlength="12" autocomplete="off"></div></label>`:''}</div>`}
    <div class="panel"><h3>${t('slot')}</h3>
+     ${expOk()?radio('slot','express',S.slot,t('express'),t('expressS'),'+'+sar(RULES.expFee)):''}
      ${radio('slot','asap',S.slot,t('asap'),t('asapS', pick?'20–30':RULES.eta[l.ring]))}
      ${radio('slot','sched',S.slot,t('sched'))}
      ${S.slot==='sched'?`<div class="chips">${slots().map(s=>`<button class="chip" data-a="sched" data-v="${s.id}" aria-pressed="${S.sched===s.id}">${t(s.day?'tomorrow':'today')} <span class="num">${String(s.h).padStart(2,'0')}:00–${String(s.h+2).padStart(2,'0')}:00</span></button>`).join('')}</div>`:''}</div>
@@ -735,6 +855,7 @@ const STAGES = [0, 10, 25, 40, 60]; // seconds after placing (sped up for the de
 const lastStage = o => o.mode==='pickup' ? 2 : 4;
 const stageOf = o => { const s = (Date.now()-o.at)/1000; let i=0; STAGES.forEach((v,k)=>{ if (s>=v) i=k; }); return Math.min(i, lastStage(o)); };
 const stageNames = o => o.mode==='pickup' ? ['st0','st1','st2'] : ['st0','st1','st2','st3','st4'];
+const etaLeft = o => { const s = (Date.now()-o.at)/1000, end = STAGES[lastStage(o)]; return Math.max(1, Math.ceil((o.eta||45) * (1 - s/end))); };
 const subPanel = o => { const s = o.swap, f = byId[s.from], to = byId[s.to];
   if (o.subst==='call') return `<div class="panel"><h3>${t('subT')}</h3><p style="margin:0">${t('subCallMsg', esc(nm(f)))}</p></div>`;
   if (o.subst==='remove') return `<div class="panel"><h3>${t('subT')}</h3><p style="margin:0">${t('subRemMsg', esc(nm(f)))} ${money(s.refund)}</p></div>`;
@@ -744,6 +865,7 @@ V.track = () => { const o = S.orders.find(o=>o.id===S.orderId); if (!o) return V
   const subst = {call:'subCall',similar:'subSim',remove:'subDel'}[o.subst];
   return `${bar(t('order')+' '+o.id)}<main><div class="pad">
    <div class="hero-ok">${I.check}<h2>${t('okT')}</h2><div>${t('okP')}: <span class="num">${o.id}</span></div>${o.earned?`<div style="margin-top:4px">${t('earned', o.earned)}</div>`:''}</div>
+   ${!done?`<div class="eta">${I.clock}<span style="flex:1"><small>${t(deliv?'etaT':'etaP')}</small><br><b>${etaLeft(o)}</b> ${t('min')}</span>${o.express?`<span class="plusb">${t('expressShort')}</span>`:''}</div><p class="small muted" style="margin:6px 2px 0">${t('etaDemo')}</p>`:''}
    ${deliv?`<div class="panel" style="margin-top:12px"><div class="trackmap" id="trackslot"></div>
      ${st>=2?`<div class="driver"><span class="avatar">${I.user}</span><span style="flex:1"><b>${esc(o.driver)}</b> <span class="small muted">(${t('demoDriver')})</span><br><span class="small"><span class="num">★ ${o.drate}</span> · ${t(st>=4?'delivered':st===3?'onWay':'assigned')}</span></span><button class="icon-btn" style="background:var(--ink);color:#fff" data-a="call" aria-label="${t('call')}">${I.phone}</button></div>`:`<p class="small muted" style="margin:0">${t('noDriverYet')}</p>`}
      ${o.door?`<p class="small" style="margin:8px 0 0"><b>${t('door')}</b></p>`:''}${o.rName?`<p class="small" style="margin:4px 0 0">${t('recvBy')}: <b>${esc(o.rName)}</b> · <span class="num">+966 ${esc(o.rPhone)}</span></p>`:''}</div>`:''}
@@ -758,7 +880,7 @@ V.track = () => { const o = S.orders.find(o=>o.id===S.orderId); if (!o) return V
    <button class="btn" style="margin-top:10px" data-a="reorder" data-id="${o.id}">${I.redo} ${t('reorder')}</button>
    <button class="btn dark" style="margin-top:10px" data-a="tab" data-s="home">${t('backHome')}</button></div></main>${tabs()}`; };
 
-V.orders = () => `${plainBar(t('orders'))}<main><div class="pad">${S.orders.length ? S.orders.map(o=>{const st=stageOf(o), done=st===lastStage(o);return `<button class="order-row" data-a="track" data-id="${o.id}"><span style="flex:1"><b class="num">${o.id}</b><br><span class="small muted">${esc(o.dName)} · ${t('items',o.n)}</span></span><span style="text-align:end">${money(o.total)}<br><span class="pill ${done?'ok':'go'}">${t(stageNames(o)[st])}</span></span></button>`;}).join('') : `<div class="empty">${I.bag}<p>${t('noOrders')}</p></div>`}</div></main>${tabs()}`;
+V.orders = () => `${plainBar(t('orders'))}<main><div class="pad">${S.events.length?`<h2 style="margin-top:0">${t('evList')}</h2>${S.events.map(ev=>`<div class="order-row"><span class="avatar">${I.cal}</span><span style="flex:1"><b class="num">${ev.id}</b><br><span class="small muted">${t(ev.type)} · ${t('evGuestsN', ev.guests)} · ${esc(ev.dayS)}</span></span><span class="pill go">${t('evPending')}</span></div>`).join('')}<h2>${t('orders')}</h2>`:''}${S.orders.length ? S.orders.map(o=>{const st=stageOf(o), done=st===lastStage(o);return `<button class="order-row" data-a="track" data-id="${o.id}"><span style="flex:1"><b class="num">${o.id}</b><br><span class="small muted">${esc(o.dName)} · ${t('items',o.n)}</span></span><span style="text-align:end">${money(o.total)}<br><span class="pill ${done?'ok':'go'}">${t(stageNames(o)[st])}</span></span></button>`;}).join('') : `<div class="empty">${I.bag}<p>${t('noOrders')}</p></div>`}</div></main>${tabs()}`;
 
 V.account = () => { const tr = tier(), nx = nextTier(), sp = spent();
   return `${plainBar(t('accT'))}<main><div class="pad">
@@ -771,10 +893,14 @@ V.account = () => { const tr = tier(), nx = nextTier(), sp = spent();
   <button class="menu-row" data-a="wallet">${I.wallet}<b>${t('walletT')}</b><span class="num muted">${sar(S.wallet)}</span></button>
   <button class="menu-row" data-a="lists">${I.list}<b>${t('listsT')}</b><span class="num muted">${allLists().length}</span></button>
   <button class="menu-row" data-a="favs">${I.heart}<b>${t('favs')}</b><span class="num muted">${Object.keys(S.favs).length}</span></button>
+  <button class="menu-row" data-a="event">${I.cal}<b>${t('evT')}</b><span class="num muted">${S.events.length}</span></button>
+  <button class="menu-row" data-a="inbox">${I.bell}<b>${t('inboxT')}</b><span class="num muted">${unread()}</span></button>
+  <div class="panel"><h3>${t('display')}</h3>${check('big', S.big, t('bigT'), t('bigS'))}</div>
   <div class="panel"><h3>${t('addresses')}</h3>${S.addrs.length?S.addrs.map(a=>`<div class="row-head" style="padding:4px 0"><span><b>${t(a.label)}</b> · ${esc(a.name)}<br><span class="small muted">${esc(a.street)}</span></span><button class="link" data-a="deladdr" data-id="${a.id}">${t('del')}</button></div>`).join(''):`<p class="small muted" style="margin:0">${t('noAddr')}</p>`}</div>
   <div class="panel"><div class="row-head"><h3 style="margin:0">${t('myArea')}</h3><button class="link" data-a="loc">${t('change')}</button></div><p style="margin:4px 0 0">${S.loc?esc(S.mode==='pickup'?t('pickup')+': '+nm(byB[S.pickupB]):nm(S.loc)):'—'}</p></div>
   <div class="panel"><div class="row-head"><h3 style="margin:0">${t('language')}</h3><button class="link" data-a="lang">${t('lang')}</button></div></div>
   <div class="panel"><h3>${t('about')}</h3><p class="small" style="margin:0">${t('aboutP')}</p></div>
+  ${S.orders.length?`<button class="btn ghost" style="margin-bottom:10px" data-a="warp">${I.clock} ${t('warp')}</button>`:''}
   <button class="btn ghost" data-a="reset">${t('reset')}</button></div></main>${tabs()}`; };
 
 /* ZATCA-style QR (TLV, base64). Sample only: the legal name and VAT number are placeholders until approved. */
@@ -795,6 +921,18 @@ const sheetHtml = () => {
     <div class="gw"><span class="gw-test">${t('gwTest')}</span><h3 style="margin:12px 0 0">${t('gwT')} · ${t(S.pay)}</h3><div class="amt">${money(total())}</div>
     ${S.gw==='wait'?`<div class="spin" role="status" aria-label="${t('gwWait')}"></div><p>${t('gwWait')}</p>`:`<p class="small muted">${t('gwP')}</p>
     <div style="display:grid;gap:10px;margin-top:12px"><button class="btn" data-a="gwok">${t('gwOk')}</button><button class="btn ghost" data-a="gwfail">${t('gwFail')}</button><button class="link" data-a="gwcancel">${t('gwCancel')}</button></div>`}</div></div></div>`; }
+  if (S.incoming) { const ids = Object.keys(S.incoming), sum = ids.reduce((a,id)=>a+byId[id].price*S.incoming[id],0);
+    return `<div class="scrim"><div class="sheet" role="dialog" aria-label="${t('famInT')}"><div class="grip"></div><h2 style="margin:0 0 6px">${t('famInT')}</h2><p class="muted" style="margin:0 0 10px">${t('famInP')}</p>
+     <div class="panel" style="background:var(--warm);padding-block:4px">${ids.map(id=>`<div class="row-head" style="padding:6px 0"><span>${esc(nm(byId[id]))}</span><span class="num">× ${S.incoming[id]}</span></div>`).join('')}</div>
+     <div class="row-head" style="margin:0 0 12px"><b>${t('total')}</b>${money(sum)}</div>
+     <button class="btn" data-a="famadd">${t('famAdd')}</button><button class="btn ghost" style="margin-top:10px" data-a="famno">${t('famNo')}</button></div></div>`; }
+  if (S.scan) { const demo = P.find(p=>p.bc && /^\d{13}$/.test(p.bc));
+    return `<div class="scrim"><div class="sheet" role="dialog" aria-label="${t('scanT')}"><div class="grip"></div><h2 style="margin:0 0 8px">${t('scanT')}</h2>
+     ${canScan()?`<div class="scanbox" id="scanslot"></div><p class="small muted" style="margin:0 0 10px">${t('scanP')}</p>`:`<div class="note" style="margin-bottom:12px">${t('scanNoCam')}</div>`}
+     ${S.scanErr?`<p class="err" role="alert" style="margin:0 0 10px">${S.scanErr}</p>`:''}
+     <form data-f="bc" class="row2"><input id="scanIn" class="input num" inputmode="numeric" placeholder="${t('bcPh')}" value="${esc(S.scanIn)}" autocomplete="off"><button class="btn dark">${t('find')}</button></form>
+     ${demo?`<button class="link" data-a="bctry" data-v="${esc(demo.bc)}">${t('bcTry')} <span class="num">${esc(demo.bc)}</span></button>`:''}
+     <button class="btn ghost" style="margin-top:8px" data-a="scanoff">${t('close')}</button></div></div>`; }
   if (S.inv) { const o = S.orders.find(x=>x.id===S.inv); if (o) return invoiceHtml(o); }
   if (S.sheet) { const p = byId[S.sheet], c = catOf(p), tg = together([p.id]).slice(0,4);
     return `<div class="scrim" data-a="close"><div class="sheet" role="dialog" aria-label="${esc(nm(p))}"><div class="grip"></div>
@@ -802,7 +940,7 @@ const sheetHtml = () => {
       <div class="price" style="margin:10px 0 16px"><span class="now" style="font-size:24px">${money(p.price)}</span>${p.was?`<span class="was">${money(p.was)}</span><span class="off" style="position:static">-${Math.round(100-p.price*100/p.was)}%</span>`:''}</div>
       ${p.desc?`<div class="panel" style="background:var(--warm);margin:0 0 14px"><h3 style="margin:0 0 4px">${t('descT')}</h3><p style="margin:0;line-height:1.7">${esc(p.desc)}</p></div>`:''}
       ${buyBtn(p, true)}
-      ${p.bc?`<p class="small muted" style="margin:10px 0 0">${t('barcode')}: <span class="num">${esc(p.bc)}</span></p>`:''}
+      ${p.bc&&bcKey(p.bc).length>=4?`<p class="small muted" style="margin:10px 0 0">${t('barcode')}: <span class="num">${esc(p.bc)}</span></p>`:''}
       ${tg.length?`<h3 style="margin:18px 0 8px">${t('togetherT')}</h3><div class="hrail">${tg.map(card).join('')}</div>`:''}
       <button class="btn ghost" style="margin-top:10px" data-a="close">${t('close')}</button></div></div>`; }
   return '';
@@ -811,19 +949,42 @@ const sheetHtml = () => {
 let toastTimer;
 const toast = msg => { clearTimeout(toastTimer); app.querySelector('.toast')?.remove(); const el = document.createElement('div'); el.className='toast'; el.setAttribute('role','status'); el.textContent=msg; app.appendChild(el); toastTimer = setTimeout(()=>el.remove(), 2400); };
 
+/* Barcode scanner: camera + the browser's BarcodeDetector where available (Chrome on Android); manual entry everywhere. */
+let scanVid = null, scanStream = null, scanTimer = null, detector = null, lastBad = null;
+const canScan = () => 'BarcodeDetector' in window && !!navigator.mediaDevices?.getUserMedia;
+function mountScan() { const slot = app.querySelector('#scanslot'); if (slot && scanVid && scanStream) { slot.appendChild(scanVid); scanVid.play().catch(()=>{}); } }
+async function startScan() { if (!canScan()) return;
+  try { detector ||= new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf']});
+    scanStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}, audio:false});
+    if (!S.scan) { stopScan(); return; }
+    if (!scanVid) { scanVid = document.createElement('video'); scanVid.muted = true; scanVid.setAttribute('playsinline',''); }
+    scanVid.srcObject = scanStream; mountScan();
+    scanTimer = setInterval(async () => { if (!scanVid || scanVid.readyState < 2) return; try { const r = await detector.detect(scanVid); if (r.length) gotCode(r[0].rawValue, true); } catch {} }, 350);
+  } catch { S.scanErr = t('camErr'); render(); } }
+function stopScan() { clearInterval(scanTimer); scanTimer = null; scanStream?.getTracks().forEach(tr=>tr.stop()); scanStream = null; if (scanVid) { scanVid.srcObject = null; scanVid.remove(); } }
+const gotCode = (code, cam) => { const p = findBc(code);
+  if (p) { stopScan(); S.scan = false; S.scanIn = ''; S.scanErr = null; lastBad = null; S.sheet = p.id; render(); toast(t('scanFound')); return; }
+  if (cam && lastBad === code) return; lastBad = code; S.scanErr = t('scanNone', esc(code)); render(); };
+let rec = null;
+const parseIncoming = () => { const m = location.hash.match(/^#c=([\dx.]+)$/); if (!m) return; const items = {};
+  m[1].split('.').forEach(x => { const [i,q] = x.split('x'), id = 'p'+i; if (byId[id] && +q > 0) items[id] = Math.min(99, +q); });
+  try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+  if (Object.keys(items).length) S.incoming = items; };
+
 let lastScreen = null;
 const tick = () => { for (const o of S.orders) { const s = o.swap; if (s && o.subst==='remove' && !s.credited && stageOf(o) >= 1) { S.wallet += s.refund; s.credited = true; } } };
 function render() {
   tick();
-  document.documentElement.lang = S.lang; document.documentElement.dir = S.lang==='ar' ? 'rtl' : 'ltr';
+  document.documentElement.lang = S.lang; document.documentElement.dir = S.lang==='ar' ? 'rtl' : 'ltr'; document.documentElement.classList.toggle('big', !!S.big);
   if (!S.loc && !['welcome','location'].includes(S.screen)) S.screen = 'location';
   const v = (V[S.screen] || V.home)();
   const ae = document.activeElement, focusId = ae?.id, pos = ae?.selectionStart;
   const same = S.screen === lastScreen, y = app.querySelector('main')?.scrollTop || 0, rx = app.querySelector('.rail')?.scrollLeft || 0, sy = app.querySelector('.sheet')?.scrollTop || 0;
-  [mapEl, tEl].forEach(el => { if (el && el.parentNode) el.parentNode.removeChild(el); });
+  [mapEl, tEl, scanVid].forEach(el => { if (el && el.parentNode) el.parentNode.removeChild(el); });
   app.innerHTML = `<div class="demo">${t('demo')}</div>${v}${sheetHtml()}`;
   const slot = app.querySelector('#mapslot'); if (slot) mountMap(slot);
   const ts = app.querySelector('#trackslot'); if (ts) { const o = S.orders.find(x=>x.id===S.orderId); if (o) mountTrack(ts, o); }
+  mountScan();
   const qe = app.querySelector('#qr'); if (qe && window.QRCode) { try { new QRCode(qe, {text:qe.dataset.text, width:280, height:280, correctLevel:QRCode.CorrectLevel.M}); } catch {} }
   if (same) { app.querySelector('main')?.scrollTo(0, y); const r = app.querySelector('.rail'); if (r) r.scrollLeft = rx; const sh = app.querySelector('.sheet'); if (sh) sh.scrollTop = sy; }
   lastScreen = S.screen;
@@ -843,7 +1004,8 @@ const placeOrder = () => { const l = S.loc, pick = S.mode==='pickup', cp = coupo
   const swapId = ids.find(i=>stockOf(i)==='low') || (ids.length>=3 ? ids[1] : null); let swap = null;
   if (swapId) { const f = byId[swapId], alts = P.filter(p=>p.cat===f.cat && p.id!==f.id && !S.cart[p.id]).sort((a,b)=>Math.abs(a.price-f.price)-Math.abs(b.price-f.price)), to = alts.find(p=>p.price<=f.price) || alts[0];
     if (to) { const q = S.cart[swapId]; swap = {from:f.id, to:to.id, qty:q, state:S.subst==='similar'?'pending':'info', refund:S.subst==='remove' ? f.price*q : 0}; } }
-  S.orders.unshift({id, at:Date.now(), dName: pick ? nm(br) : nm(l), b:bId, mode:S.mode, n:cartCount(), sub:subtotal(), disc:cp.disc, coupon:cp.disc?S.coupon:null, pts:pv, fee:fee(), tip, wallet:wu, goods:g, vat:vatOf(g), total:tot,
+  const exp = expressOn(), eta = pick ? 30 : exp ? 30 : +String(RULES.eta[l.ring]).split('–')[1];
+  S.orders.unshift({id, at:Date.now(), express:exp, eta, seenSt:0, dName: pick ? nm(br) : nm(l), b:bId, mode:S.mode, n:cartCount(), sub:subtotal(), disc:cp.disc, coupon:cp.disc?S.coupon:null, pts:pv, fee:fee(), tip, wallet:wu, goods:g, vat:vatOf(g), total:tot,
     pay: tot===0 ? 'walletPay' : S.pay, subst:S.subst, earned, items:{...S.cart}, from:[br.lat,br.lng], dest: pick ? [br.lat,br.lng] : [l.lat,l.lng],
     driver: DRIVERS[hash(id)%DRIVERS.length], drate:(4.7+(hash(id)%3)/10).toFixed(1), door:!pick&&S.door, rName:!pick&&S.forOther?S.rName.trim():'', rPhone:!pick&&S.forOther?toLatin(S.rPhone).replace(/\D/g,'').replace(/^0/,''):'', swap});
   S.points = S.points - pv/RULES.ptsValue*RULES.ptsBlock + earned; S.wallet -= wu;
@@ -904,6 +1066,30 @@ const A = {
   star: e => { S.rate = +e.dataset.v; render(); },
   rate: () => { const o = findOrder(S.orderId); if (!o || !S.rate) return; o.rating = S.rate; o.comment = S.rcomment; S.rate = 0; S.rcomment = ''; render(); toast(t('rateThanks')); },
   reorder: e => { const o = findOrder(e.dataset.id); if (!o) return; Object.entries(o.items).forEach(([id,q])=>{ if (byId[id] && stockOf(id)!=='out') S.cart[id] = (S.cart[id]||0)+q; }); tab('cart'); toast(t('reordered')); },
+  inbox: () => { S.seenPrev = S.seenAt; S.seenAt = Date.now(); go('inbox'); },
+  season: e => { if (e.dataset.replace) { S.season = e.dataset.v; S.lim = 60; render(); app.querySelector('main')?.scrollTo(0,0); } else go('season', {season:e.dataset.v}); },
+  event: () => go('event'),
+  evtype: e => { S.evType = e.dataset.v; render(); }, evday: e => { S.evDay = +e.dataset.v; render(); }, evtime: e => { S.evTime = e.dataset.v; render(); },
+  evsend: () => { const g = +toLatin(S.evGuests).replace(/\D/g,''), n = cartCount();
+    if (!S.evDay || !g || (!n && S.evNotes.trim().length < 5)) { S.error = t('evNeed'); render(); return; }
+    const x = new Date(); x.setDate(x.getDate()+S.evDay);
+    S.events.unshift({id:'EV-'+String(Date.now()).slice(-5), at:Date.now(), type:S.evType, day:S.evDay, dayS:x.toLocaleDateString('en-GB')+' · '+t(S.evTime), time:S.evTime, guests:g, notes:S.evNotes.trim(), items:{...S.cart}, sub:subtotal(), b:curBranch()});
+    Object.assign(S, {cart:{}, evDay:null, evGuests:'', evNotes:'', error:null}); tab('orders'); toast(t('evSent')); },
+  big: () => { S.big = !S.big; render(); },
+  warp: () => { S.orders.forEach(o => { o.at -= 14*DAY; }); S.events.forEach(ev => { ev.at -= 14*DAY; }); render(); toast(t('warpDone')); },
+  famshare: async () => { const text = t('famMsg') + '\n' + location.href.split('#')[0] + '#c=' + cartCode(S.cart);
+    try { if (navigator.share) { await navigator.share({text}); return; } await navigator.clipboard.writeText(text); toast(t('famCopied')); } catch {} },
+  famadd: () => { Object.entries(S.incoming||{}).forEach(([id,q]) => { S.cart[id] = (S.cart[id]||0)+q; }); S.incoming = null; if (S.loc) tab('cart'); else render(); toast(t('famAdded')); },
+  famno: () => { S.incoming = null; render(); },
+  voice: () => { if (!SR) { toast(t('noVoice')); return; } if (rec) { try { rec.stop(); } catch {} return; }
+    rec = new SR(); rec.lang = S.lang==='ar' ? 'ar-SA' : 'en-US'; rec.interimResults = false; rec.maxAlternatives = 1;
+    rec.onresult = ev => { const txt = (ev.results[0]?.[0]?.transcript || '').trim(); if (txt) { S.q = txt; S.lim = 60; S.listening = false; if (S.screen==='search') render(); else go('search'); } };
+    rec.onerror = ev => { S.listening = false; render(); toast(t(ev.error==='no-speech' ? 'voiceNone' : 'voiceDenied')); };
+    rec.onend = () => { rec = null; if (S.listening) { S.listening = false; render(); } };
+    S.listening = true; render(); toast(t('voiceSay')); try { rec.start(); } catch { rec = null; S.listening = false; render(); } },
+  scan: () => { S.scan = true; S.scanErr = null; S.scanIn = ''; lastBad = null; S.sheet = null; render(); startScan(); },
+  scanoff: () => { stopScan(); S.scan = false; S.scanErr = null; render(); },
+  bctry: e => gotCode(e.dataset.v),
   reset: () => { const lang = S.lang; S = {...fresh(), ...TRANSIENT, lang}; try { localStorage.removeItem(KEY); } catch {} if (pinMk) { pinMk.remove(); pinMk = null; } mapCentred = false; tFor = null; render(); toast(t('resetDone')); },
 };
 const placeOrderClick = () => {
@@ -920,7 +1106,8 @@ app.addEventListener('input', e => { const id = e.target.id, v = e.target.value;
   if (id==='q') { S.q = v; S.lim = 60; if (S.screen==='home' || S.screen==='search') render(); }
   else if (id==='pq') S.pq = v; else if (id==='street') S.street = v; else if (id==='notes') S.notes = v;
   else if (id==='coupon') S.couponIn = v; else if (id==='rcomment') S.rcomment = v; else if (id==='rName') S.rName = v; else if (id==='rPhone') S.rPhone = v;
-  else if (id==='listName') S.listName = v; else if (id==='refIn') S.refIn = v;
+  else if (id==='listName') S.listName = v; else if (id==='refIn') S.refIn = v; else if (id==='scanIn') S.scanIn = v;
+  else if (id==='evGuests') S.evGuests = v; else if (id==='evNotes') S.evNotes = v;
   else if (id==='phone') S.phone = v.replace(/[^\d\u0660-\u0669 ]/g,''); save(); });
 app.addEventListener('submit', async e => { e.preventDefault(); const f = e.target.dataset.f;
   if (f==='psearch') { if (S.q.trim()) { if (S.screen==='search') render(); else go('search'); } }
@@ -930,6 +1117,7 @@ app.addEventListener('submit', async e => { e.preventDefault(); const f = e.targ
     if (v !== '1234') { S.error = t('badCode'); render(); return; }
     S.user = S.otpFor; S.otpFor = null; const next = S.next; S.next = null; S.stack = next==='checkout' ? ['cart'] : []; S.screen = next || 'account'; S.error = null;
     let gift = false; if (!S.bonus) { S.points += RULES.welcomePts; S.bonus = true; gift = true; } render(); if (gift) toast(t('bonus')); }
+  if (f==='bc') { const v = S.scanIn.trim(); if (v) gotCode(v); }
   if (f==='coupon') { const code = S.couponIn.trim().toUpperCase(); if (!code) return; if (COUPONS[code]) { S.coupon = code; S.cpErr = null; } else S.cpErr = t('cpBad'); render(); }
   if (f==='savelist') { const name = S.listName.trim(); if (!name || !cartCount()) return; S.lists.unshift({id:'l'+Date.now(), name, items:{...S.cart}}); S.listName = ''; render(); toast(t('listSaved')); }
   if (f==='ref') { const code = S.refIn.trim().toUpperCase();
@@ -940,9 +1128,14 @@ app.addEventListener('submit', async e => { e.preventDefault(); const f = e.targ
       const j = await (await fetch(u)).json(); S.places = j.map(r => ({name: r.display_name.split(',').slice(0,2).join('،').trim(), lat:+r.lat, lng:+r.lon})); }
     catch { S.places = []; }
     S.searching = false; render(); } });
-setInterval(() => { if ((S.screen==='track' || S.screen==='orders') && !S.sheet && !S.inv && document.activeElement?.id !== 'rcomment') render(); }, 2000);
+setInterval(() => { const msgs = [];
+  S.orders.forEach(o => { const st = stageOf(o); if (o.seenSt === undefined) o.seenSt = st; else if (st !== o.seenSt) { o.seenSt = st; if (S.screen!=='track' || S.orderId!==o.id) msgs.push(`${o.id}: ${t(stageNames(o)[st])}`); } });
+  const quiet = !S.sheet && !S.inv && !S.scan && !S.gw && !S.incoming && document.activeElement?.id !== 'rcomment';
+  if (quiet && (S.screen==='track' || S.screen==='orders' || (msgs.length && S.screen==='home'))) render(); else if (msgs.length) save();
+  if (msgs.length) toast(msgs[msgs.length-1]); }, 2000);
 setTimeout(() => { const sp = document.getElementById('splash'); if (sp) { sp.classList.add('hide'); setTimeout(() => sp.remove(), 500); } }, 750);
 
+parseIncoming();
 render();
 }
 </script>
